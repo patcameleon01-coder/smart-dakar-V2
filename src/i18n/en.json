@@ -398,6 +398,8 @@
       "help": "Exports PUBLISHED listings (public fields only: no personal or payment data).",
       "json": "Download as JSON",
       "csv": "Download as CSV",
+      "category": "Category (reliability A-D included)",
+      "all": "All (published listings)",
       "count": "{{n}} listings exported."
     },
     "proHint": "A paid account is only activated after your explicit validation. The listing keeps its own publication and verification status.",

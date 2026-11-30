@@ -398,6 +398,8 @@
       "help": "Exporte les fiches PUBLIÉES (champs publics uniquement : aucune donnée personnelle ni de paiement).",
       "json": "Télécharger en JSON",
       "csv": "Télécharger en CSV",
+      "category": "Catégorie (fiabilité A-D incluse)",
+      "all": "Toutes (fiches publiées)",
       "count": "{{n}} fiches exportées."
     },
     "proHint": "Un compte payé n'est activé qu'après votre validation explicite. La fiche garde son propre statut de publication et de vérification.",

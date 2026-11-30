@@ -76,11 +76,9 @@ export function flagEmoji(code: string): string {
   return String.fromCodePoint(...[...code.toUpperCase()].map((c) => 0x1f1a5 + c.charCodeAt(0)))
 }
 
-export const COUNTRY_CODES = ['SN','FR','US','GB','CA','DE','ES','IT','PT','BE','CH','NL','MA','DZ','TN','EG','ML','MR','GM','GN','GW','CI','BF','NE','TG','BJ','NG','GH','CM','GA','CG','CD','CV','SL','LR','TD','SD','ET','KE','ZA','AO','MG','CN','JP','KR','IN','LB','SY','TR','SA','AE','QA','BR','MX','AR','HT','RU','UA','PL','SE','NO','DK','IE','AU']
+export { COUNTRY_CODES } from './countries'
 
-export function countryName(code: string, lang: string): string {
-  try { return new Intl.DisplayNames([lang], { type: 'region' }).of(code) ?? code } catch { return code }
-}
+export { countryName } from './countries'
 
 /** Raccourcis de l'accueil selon le profil (liens vers des pages et catégories existantes). */
 export const PROFILE_SHORTCUTS: Record<ProfileKind, { to: string; key: string; icon: string }[]> = {

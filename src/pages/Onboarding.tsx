@@ -1,8 +1,9 @@
 import { useMemo, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { COUNTRY_CODES, GOALS, PROFILES, ZONES, countryName, flagEmoji, getPrefs, savePrefs, type Goal, type ProfileKind, type Zone } from '../lib/prefs'
+import { COUNTRY_CODES, GOALS, PROFILES, ZONES, countryName, getPrefs, savePrefs, type Goal, type ProfileKind, type Zone } from '../lib/prefs'
 import { Flag } from '../components/Flag'
+import { CountryFlag } from '../components/CountryFlag'
 
 const ICON: Record<ProfileKind, string> = { student: '🎓', resident: '🏠', tourist: '🌴', entrepreneur: '💼' }
 
@@ -57,7 +58,7 @@ export function OnboardingPage({ editing = false, onDone }: { editing?: boolean;
             {countries.map(({ c, name }) => (
               <li key={c}>
                 <button className="item" style={country === c ? { outline: '3px solid var(--green)' } : undefined} aria-pressed={country === c} onClick={() => setCountry(country === c ? null : c)}>
-                  <span className="title"><span aria-hidden="true">{flagEmoji(c)}</span> {name}</span>
+                  <span className="title"><CountryFlag code={c} size={24} /> {name}</span>
                 </button>
               </li>
             ))}

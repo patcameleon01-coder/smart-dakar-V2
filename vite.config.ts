@@ -30,7 +30,13 @@ export default defineConfig({
       workbox: {
         navigateFallback: '/index.html',
         globPatterns: ['**/*.{js,css,html,svg,png,woff2}'],
+        globIgnores: ['flags/**'], // 245 drapeaux : chargés à la demande puis gardés en cache, pas pré-chargés
         runtimeCaching: [
+          {
+            urlPattern: ({ url }) => url.pathname.startsWith('/flags/'),
+            handler: 'CacheFirst',
+            options: { cacheName: 'flags', expiration: { maxEntries: 260, maxAgeSeconds: 60 * 60 * 24 * 365 }, cacheableResponse: { statuses: [200] } },
+          },
           {
             // Tuiles de carte : cache borné, jamais présenté comme « temps réel ».
             urlPattern: /^https:\/\/[abc]\.tile\.openstreetmap\.org\/.*/,

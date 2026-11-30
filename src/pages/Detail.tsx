@@ -1,3 +1,4 @@
+import { OrgMark } from '../components/OrgMark'
 import { useState, type FormEvent } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
@@ -124,7 +125,7 @@ export function Detail() {
     <article className="stack">
       {res.stale && <StaleNotice savedAt={res.savedAt} />}
       <header className="stack page-head">
-        <h1>{e.name}</h1>
+        <h1>{e.categories?.slug === 'ambassades' && <><OrgMark name={e.name} categorySlug="ambassades" />{' '}</>}{e.name}</h1>
         <div className="row">
           <span className="muted">{label(e.categories?.slug) ?? (lang === 'en' ? e.categories?.name_en : e.categories?.name_fr) ?? NA}</span>
           <VerificationBadge status={e.verification} />
