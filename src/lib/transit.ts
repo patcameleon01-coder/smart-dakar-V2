@@ -113,3 +113,20 @@ export async function listLines(): Promise<LineRow[]> {
   const num = (c: string) => { const n = parseInt(c.replace(/\D/g, ''), 10); return Number.isNaN(n) ? 1e6 : n }
   return rows.sort((a, b) => a.network.localeCompare(b.network) || num(a.code) - num(b.code) || a.code.localeCompare(b.code))
 }
+
+export interface HubLine { network: Network; code: string; matched: string | null }
+export interface Hub { name: string; lat: number; lng: number; dist_m: number; lines: HubLine[] }
+
+/** Pôles de transport proches (gares routières/terminus de l'annuaire) + lignes dont le terminus porte leur nom. */
+export async function nearestHubs(to: Point): Promise<Hub[]> {
+  if (!supabase) return []
+  const { data, error } = await supabase.rpc('nearest_hubs', { d_lat: to.lat, d_lng: to.lng })
+  if (error) throw error
+  const hubs = new Map<string, Hub>()
+  for (const r of (data ?? []) as Array<{ hub_name: string; hub_lat: number; hub_lng: number; dist_m: number; network: Network | null; code: string | null; matched: string | null }>) {
+    const h = hubs.get(r.hub_name) ?? { name: r.hub_name, lat: r.hub_lat, lng: r.hub_lng, dist_m: r.dist_m, lines: [] }
+    if (r.network && r.code && !h.lines.some((l) => l.network === r.network && l.code === r.code)) h.lines.push({ network: r.network, code: r.code, matched: r.matched })
+    hubs.set(r.hub_name, h)
+  }
+  return [...hubs.values()]
+}

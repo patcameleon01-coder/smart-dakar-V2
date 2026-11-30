@@ -8,7 +8,7 @@ import { directionsUrl, formatDistance } from '../lib/geo'
 import { useAsync, useDebounced } from '../lib/hooks'
 import { usePosition } from '../lib/position'
 import {
-  adviceForDistance, linesForPlace, nearestStations, placeTerms, planTrip, straight, walkMinutes,
+  adviceForDistance, linesForPlace, nearestHubs, nearestStations, placeTerms, planTrip, straight, walkMinutes,
   type Point, type TripOption,
 } from '../lib/transit'
 
@@ -32,6 +32,7 @@ export function TripPlanner({ dest }: { dest: Dest }) {
   const trips = useAsync(() => (origin ? planTrip(origin, D) : Promise.resolve([] as TripOption[])), [origin?.lat, origin?.lng, dest.lat, dest.lng])
   const area = useAsync(() => linesForPlace(placeTerms(dest)), [dest.neighborhood, dest.commune])
   const rail = useAsync(() => nearestStations(D), [dest.lat, dest.lng])
+  const hubs = useAsync(() => nearestHubs(D), [dest.lat, dest.lng])
 
   const dist = origin ? straight(origin, D) : null
   const advice = dist != null ? adviceForDistance(dist) : null
@@ -135,6 +136,25 @@ export function TripPlanner({ dest }: { dest: Dest }) {
             ))}
           </ul>
           <Link className="btn small" to="/lignes">{t('trip.allLines')}</Link>
+        </div>
+      )}
+
+      {(hubs.data ?? []).length > 0 && (
+        <div className="stack">
+          <h3>{t('trip.hubTitle')}</h3>
+          <p className="muted small">{t('trip.hubHelp')}</p>
+          <ul className="list">
+            {(hubs.data ?? []).map((h) => (
+              <li key={h.name} className="item">
+                <span className="title">{h.name}</span>
+                <span className="muted">{t('trip.hubFrom', { d: formatDistance(h.dist_m) ?? '' })}</span>
+                {h.lines.length > 0 ? (
+                  <span>{t('trip.hubLines')} : {h.lines.slice(0, 10).map((l) => `${netLabel(l.network)} ${l.code}`).join(', ')}</span>
+                ) : <span className="muted small">{t('trip.hubNoLine')}</span>}
+                <a className="btn small" target="_blank" rel="noopener noreferrer" href={directionsUrl({ lat: h.lat, lng: h.lng }, 'transit')}><Icon name="navigation" size={16} />{t('trip.toStation')}</a>
+              </li>
+            ))}
+          </ul>
         </div>
       )}
 

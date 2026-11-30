@@ -1,0 +1,2 @@
+-- Pôles de transport proches (gares routières/terminus publiés) + lignes dont le terminus porte leur nom (indicatif, non vérifié).
+-- Appliquée sur le projet via apply_migration (transit_nearest_hubs).
