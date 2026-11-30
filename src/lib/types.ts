@@ -1,0 +1,169 @@
+export type Lang = 'fr' | 'en'
+export type Verification = 'unverified' | 'pending' | 'verified' | 'rejected'
+export type ProTier = 'individual' | 'medium' | 'large'
+export type Role = 'user' | 'pro' | 'moderator' | 'admin'
+
+export interface Category {
+  id: string
+  slug: string
+  parent_id: string | null
+  icon: string
+  sort_order: number
+  name_fr: string
+  name_en: string
+}
+
+export interface Commune {
+  id: string
+  slug: string
+  name: string
+  department: string
+}
+
+export interface EmergencyNumber {
+  id: string
+  slug: string
+  number: string
+  label_fr: string
+  label_en: string
+  note_fr: string | null
+  note_en: string | null
+  source_name: string
+  source_url: string
+  consulted_on: string
+  sort_order: number
+}
+
+/** Ligne renvoyée par la fonction SQL search_establishments. */
+export interface SearchResult {
+  id: string
+  slug: string
+  name: string
+  category_slug: string
+  commune: string | null
+  neighborhood: string | null
+  address: string | null
+  lat: number | null
+  lng: number | null
+  phone: string | null
+  verification: Verification
+  price_min: number | null
+  price_max: number | null
+  price_as_of: string | null
+  updated_at: string
+  distance_m: number | null
+}
+
+export interface Source {
+  id: string
+  name: string
+  url: string | null
+  trust_level: number
+  consulted_on: string | null
+}
+
+export interface OpeningHour {
+  id: string
+  weekday: number
+  opens: string
+  closes: string
+}
+
+export interface PricePoint {
+  id: string
+  label: string
+  amount: number
+  currency: string
+  observed_on: string
+}
+
+export interface Photo {
+  id: string
+  storage_path: string
+  alt_text: string | null
+  caption?: string | null
+  is_primary?: boolean
+  position?: number
+  moderation?: 'open' | 'in_review' | 'accepted' | 'rejected'
+}
+
+export interface EstablishmentDetail {
+  id: string
+  slug: string
+  name: string
+  category_id: string
+  subcategory: string | null
+  description_fr: string | null
+  description_en: string | null
+  address: string | null
+  neighborhood: string | null
+  commune: string | null
+  lat: number | null
+  lng: number | null
+  phone: string | null
+  whatsapp: string | null
+  website: string | null
+  payment_methods: string[]
+  services: string[]
+  price_min: number | null
+  price_max: number | null
+  price_currency: string
+  price_as_of: string | null
+  status: 'draft' | 'published' | 'archived' | 'closed'
+  featured: boolean
+  verification: Verification
+  verified_at: string | null
+  source_checked_on: string | null
+  updated_at: string
+  owner_id: string | null
+  categories: Pick<Category, 'slug' | 'name_fr' | 'name_en' | 'icon'> | null
+  sources: Source | null
+  opening_hours: OpeningHour[]
+  price_history: PricePoint[]
+  photos: Photo[]
+}
+
+export interface Tip {
+  id: string
+  slug: string
+  topic: string
+  title_fr: string
+  title_en: string
+  body_fr: string
+  body_en: string
+  source_url: string | null
+  as_of: string
+}
+
+export interface ReportRow {
+  id: string
+  establishment_id: string | null
+  type: 'error' | 'closed' | 'duplicate' | 'fraud' | 'other'
+  message: string
+  status: 'open' | 'in_review' | 'accepted' | 'rejected'
+  resolution_note: string | null
+  created_at: string
+}
+
+export interface ProAccountRow {
+  id: string
+  establishment_id: string
+  tier: ProTier
+  status: 'pending_payment' | 'pending_review' | 'active' | 'suspended'
+  activated_at: string | null
+}
+
+export interface ProTierRow {
+  tier: ProTier
+  price_xof: number
+  label_fr: string
+  label_en: string
+}
+
+export interface Loaded<T> {
+  data: T
+  /** true si les données viennent du cache local (hors ligne ou réseau en échec). */
+  stale: boolean
+  /** Horodatage (ms) de l'enregistrement dans le cache, si stale. */
+  savedAt?: number
+}

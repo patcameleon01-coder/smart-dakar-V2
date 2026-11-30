@@ -1,0 +1,265 @@
+# ETAT — Smart Dakar v2 (checkpoint 2026-11-16 09:20 UTC)
+
+Accord de Mabanza : améliorer le code + corriger la base + enrichir les données. "Finalise" = livrer.
+Limite d'usage atteinte 2 fois quand 4 agents tournaient en parallèle → travailler UNE étape à la fois.
+
+## Base de départ (vérifiée)
+- typecheck OK, 69 tests OK (npm test), build OK (rapport 08/11).
+- Supabase v2 : dgcijuuxccuirsrqjids. 16 fiches TER/BRT en brouillon, 0 publiée.
+- NE PAS déplacer les extensions hors de public (casse des fonctions testées, cf. AUDIT-REPORT).
+- NE PAS révoquer has_role/is_staff pour anon (utilisées par la RLS).
+
+## Étapes
+- [x] 1. Migration DB appliquée en ligne 02:05 UTC (projet restauré). Vérifié : 17 index FK, 42 politiques, données intactes (16 fiches). Reste seulement 7 avertissements "multiple permissive" (non traités volontairement : risque de masquer les brouillons au personnel).
+- [~] 2. Code : carte OK (pas de XSS, clavier OK), index.html viewport OK. Reste : meta OG/apple-touch-icon, relecture pages.
+- [x] 3a. Santé : 14 fiches insérées en brouillon non vérifié (30 fiches en base au total, 0 publiée). Reste admin/ambassades etc. : à faire en session suivante (BRIEF + /tmp/gen2.py : régénérer, voir ETAT).
+- [x] 5. 16/11 15:50 UTC : 30 fiches publiées (non vérifiées), visibles anon via search_establishments. Manque : coordonnées GPS (29/30), communes, téléphones. Thèmes admin/éducation/banques fait (18-19/11, dpl_ELmDC1iC7M75xvpw3ycWH8kvr91C)s.
+- [x] 4. Build + tests + zip livré (smart-dakar-v2-final.zip). vercel.json ajouté (équivalent netlify.toml).
+
+## Données
+data/seed/sante-2026-11-15.csv OK. Autres thèmes fait (18-19/11, dpl_ELmDC1iC7M75xvpw3ycWH8kvr91C)s.
+- [x] 6. 16/11 22:00 UTC : 185 fiches publiées (non vérifiées) dont 155 avec GPS. 155 reprises de l'ancien projet v1 (pixqyaqpzrvlxqgiftdr, source "Base Smart Dakar v1", confiance 1). Écartés : 4 doublons, 4 exemples fictifs, tél +228 douteux. MapPage charge jusqu'à 6 pages. Non repris : horaires (110 lieux v1, jsonb), neighborhoods (12), transport_* v1 (24 lignes/25 terminaux sans GPS, "à vérifier").
+
+7. Mot de passe : minimum 10 caractères à l'inscription et au changement (Auth.tsx, fr/en.json, config.toml). Connexion : pas de minimum côté champ. Côté serveur, à régler dans le tableau de bord Supabase (Minimum password length = 10). Leaked-password protection : offre Pro uniquement.
+
+8. Horaires : 26 fiches ont maintenant des horaires structurés (opening_hours), repris de la v1 uniquement quand le texte était explicite (« Lun–Ven », « tous les jours », « 24h/24 »). Minuit saisi 23:59. Les ~75 autres textes (sans jours précis, « sur rendez-vous », « selon événements »…) ne sont pas repris pour ne rien inventer.
+
+9. Design : refonte visuelle (app.css) — en-tête avec liseré tricolore, hero vert dégradé, tuiles de catégories avec pastilles colorées, cartes élevées, navigation basse floutée avec indicateur actif, animations douces (désactivées si prefers-reduced-motion), thème sombre cohérent. Aucun changement de structure ni de texte.
+
+10. Refonte visuelle complète (nov. 2026) : tokens de design, en-tête avec accès SOS permanent et sélecteur FR/EN segmenté, hero d'accueil, tuiles de catégories, cartes, navigation basse (mobile) / flottante (ordinateur), états de chargement (squelettes) et résultats vides, fiche avec action principale « Appeler », thème sombre dédié. Vérifié sur captures mobile/ordinateur, clair/sombre, FR/EN (aucun débordement horizontal détecté). Non vérifié : rendu sur vrais appareils, Leaflet avec vraies tuiles, formulaires Pro/Admin avec vraies données.
+
+11. Drapeau + classification (18/11/2026) : drapeau SVG du Sénégal (src/components/Flag.tsx, étoile verte centrée, décoratif/aria optionnel) dans l'en-tête et l'accueil, favicon + icônes PWA régénérés. categories.ts : 11 catégories principales inchangées, 87 sous-catégories (50+ ajoutées, slugs existants conservés ; `artisans` renommé « Autres artisans et réparateurs », fourre-tout final). Services du quotidien détaillé en 8 sous-catégories ; garages, pneus, dépannage, lavage sous Transport. Sous-catégories = frères sous la catégorie principale (le filtre RPC ne descend que d'un niveau, pas de changement de schéma). gen-seed.ts : icône par sous-catégorie + mise à jour icône/ordre à la relecture. Seed régénéré via `npm run gen:seed`, appliqué en base v2 par upsert. Aucune fiche créée.
+
+12. (18/11/2026) Recherche v2 (SQL : plusieurs mots, synonymes, fautes légères, filtre quartier ; migration 20261118000001), flux de paiement protégé (migration 20261118000002 : paiement réel => « pending_review », validation admin via approve_pro_account, journal d'audit, plus d'UPDATE direct par le personnel), onglet admin « Comptes pro », bouton Urgence flottant (masqué sur urgences/connexion/contribuer/pro/admin), puces de sous-catégories, repères OrgMark (code pays/initiales, sans logo inventé), micro-interactions + retour haptique volontaire. BASE : appliqué en v2. FRONT : à redéployer sur Vercel (fait (18-19/11, dpl_ELmDC1iC7M75xvpw3ycWH8kvr91C) : fichiers modifiés volumineux).
+
+## 19/11 — Onglet admin « Fréquentation »
+- DB : table app_events, RPC track_app_event (anonyme) et admin_usage_stats (admin seul). Migration 20261119000001.
+- Front : src/lib/analytics.ts, src/components/UsageStats.tsx, onglet dans Admin.tsx, note dans Confidentialité.
+- Déployé : dpl_7yh65batTwJqKnvZPc8g5BkdEftJ (READY, alias smart-dakar-v2-final.vercel.app).
+- Limites : compte des appareils (pas des personnes) ; installs sous-estimées (iOS) ; désinstallation indétectable ; compteurs à zéro au départ.
+- Section 9 : seulement UCAD (site) + brouillon commissariat central de Dakar (non vérifié).
+
+## 19/11 — Audit sécurité
+- Audit : RLS active sur 20/20 tables, fonctions de paiement réservées à service_role, fonctions admin vérifient le rôle, aucun secret dans le code (seule la clé anon publique), 0 vulnérabilité npm, bucket photos limité (2 Mo, jpeg/png/webp, dossier propre).
+- Corrigé en base : quotas anti-spam, garde-fou audience, listing photos fermé.
+- Reste : en-têtes HSTS/COOP + CSP object-src (vercel.json, à déployer avec la prochaine version) ; mots de passe compromis = offre Pro Supabase ; has_role/is_staff exécutables par anon (nécessaire aux politiques RLS) ; extensions dans public (déplacement risqué, faible).
+- Prochaine étape demandée : dispositif de publicités payantes (admin seul).
+
+## 19/11 — Publicités payantes
+- Onglet admin « Publicités » : créer (prix calculé côté serveur selon la durée), enregistrer le paiement (réf. Wave/OM), publier, archiver. Tout est audité ; seul un admin connecté peut écrire.
+- Bandeau « Publicité » sur l'accueil : seulement annonces payées + publiées + en cours, lien https uniquement.
+- Forfaits (table ad_packs, fixés par Mabanza) : 1 jour 2000, 7 jours 10000, 30 jours 30000 FCFA ; prix = meilleure combinaison (8 j = 12000).
+- Déployé : dpl_GsVbh43mhLiYvNLZumim2hkq7aJo (READY) avec en-têtes HSTS, COOP, CSP object-src.
+- 19/11 : forfaits publicité déployés (dpl_35wZWs158jZ3uYonbFpY7LcuZe78, READY).
+- 19/11 : remises de durée (table ad_discounts : 30 j -10 %, 60 j -15 %, 90 j -20 %) ; prix monotone. Pas de redéploiement front (aperçu via RPC ad_quote).
+- 20/11 : texte d'aide publicités (remises) déployé : dpl_HXkPjsAHXNRRc8nukRxdduFHKZhH (READY).
+
+## 20/11 — Données sectorielles (formel/informel) : état
+- Recherche officielle : l'ANSD (SES 2019 santé ; RGE 2016) ne publie que des statistiques agrégées, pas de liste nominative. e-NINEA = plateforme d'immatriculation, pas un annuaire ouvert. Aucune fiche créée.
+- 3 sources enregistrées (table sources) : ANSD SES 2019 (4), ANSD RGE 2016 (4), BCEAO liste cliniques/pharmacies de référence (2, non datée, non importée).
+- Repères sourcés : Dakar 2019 = 10 EPS3, 1 EPS2, 3 EPS1, 24 centres de santé, 126 postes de santé, 65 cliniques privées ; RGE 2016 = 407 882 unités, informel ≈ 97 %.
+- Suite possible : lister les structures nominatives via le ministère de la Santé / carte sanitaire (à demander), ou le futur RGE-2.
+- 20/11 : Perplexity (outil connecté) = import de tableaux de bord uniquement, pas de recherche. Essai OpenStreetMap/Overpass (hôpitaux, cliniques de Dakar) : serveur public saturé (502) puis miroir injoignable ; arrêt volontaire (service bénévole, usage automatisé déconseillé). Piste : export OSM manuel (Geofabrik Sénégal, licence ODbL, attribution obligatoire) importé en brouillons non vérifiés, confiance 2.
+
+## Import OSM (2026-11-20)
+- Source: OpenStreetMap contributors (ODbL), confiance 2, extrait dakar_banlieues.pbf (4391 POI nommés parsés).
+- Lot 1 importé: 135 fiches en BROUILLON / non vérifiées (7 doublons ignorés sur 142 retenues): hôpitaux, commissariats/gendarmeries, universités/écoles sup., justice, mairies.
+- Écartés volontairement: entrées OSM douteuses (noms génériques, erreurs de tag). Téléphones normalisés (contrainte ^\+?[0-9 ]{8,18}$).
+- À faire (admin): valider/corriger les brouillons dans l'onglet Fiches. Lots restants possibles: pharmacies (~370), écoles, médecins, banques.
+
+## Import dossier d'enrichissement PDF (2026-11-20)
+- 87 fiches BROUILLON non vérifiées: 77 ambassades/consulats de Dakar (hors zone exclus, 21 déjà présents ignorés) + 10 magasins Auchan (Dakar/Pikine). Source EmbassyPages/Auchan, aucune adresse/GPS/tél. inventé pour les missions.
+- Non importé (pas de rubrique): ANSD, GéoSénégal, Sénégal Ouvert (catalogues); lignes Dem Dikk (pas de modèle ligne/arrêts, 7 fiches existantes conservées); Auchan Thiès/M'bour/Saly hors zone.
+
+## Dossier actualisé (2026-11-20, annexe audit)
+- 16 fiches existantes mises à jour (adresse/téléphone officiels; GPS seulement France et Belgique; Guinée: ancien GPS effacé, à re-géocoder): 11 ambassades, HPD, CESTI, CFJ, BEM, COUD(adresse).
+- Non appliqué: tél. Espagne (2 numéros officiels contradictoires), tél. COUD (diffère de la fiche), tél. Le Dantec (non vérifié), 15 Auchan (déjà importés, sans GPS), contact Dem Dikk direction (pas de fiche), catalogues. Fiches restent « non vérifiées ».
+
+## Pharmacies OSM (2026-11-20)
+- 283 fiches BROUILLON non vérifiées (OSM/ODbL): 28 avec téléphone, 31 avec adresse, toutes avec GPS. Exclus: entrées non nommées pharmacie, grossiste PNA.
+
+## Matrice CSV (2026-11-20)
+- 30 fiches: commune + site officiel ajoutés (20 fiches du CSV + 10 Auchan). Tél. COUD remplacé par +221 78 539 00 75 (source officielle; ancien n°non corroboré). Reste non appliqué: tél. Espagne (conflit), tél. Le Dantec (non vérifié), GPS OSM « à reconfirmer ».
+
+## Complétion hôpitaux (2026-11-20)
+- Recherche Firecrawl (18 hôpitaux). Appliqué seulement ce qui vient de sites officiels: Hôpital Militaire Ouakam, Institut Pasteur, HED Diamniadio (adresse/tél/site), HOGIP (site). Non appliqué (annuaires tiers medpages/dimomed/goafrica/yelu, peu fiables): Le Dantec, Fann, HPD, Abass Ndao, Dalal Jamm, Roi Baudouin, CHN Pikine, Y.M. Diop, Elisabeth Diouf. Introuvable: Albert Royer, Ph. M. Senghor, Keur Massar, Psy Thiaroye. ESANTE ne donne ni adresse ni tél.
+- Pharmacies: source Exphar (1032 entrées) inaccessible en bloc; en attente (export manuel ou agent payant).
+
+## Commissariats (2026-11-21)
+- 9 téléphones ajoutés (Point E, Médina, Dieuppeul, Bel-Air, Rebeuss, Grand Yoff, Parcelles, Gorée, HLM 5). Source: page officielle diplomatie.gouv.fr « En cas d urgence » (Dakar). Commissariat central: 2 numéros (fiche: 33 823 25 29; page FR: 33 842 33 41) non modifié. Non couverts: Sûreté urbaine, Plateau, COUD (pas de fiche), banlieue. DGPN: 33 889 36 61 (policenationale.gouv.sn).
+
+## Annuaires tiers acceptés (2026-11-21)
+- Source « Annuaires tiers » (trust 1, à confirmer) créée. 6 fiches complétées (Fann, CHN Pikine, Roi Baudouin, Y.M. Diop, Elisabeth Diouf, CS Dabakh; champs vides seulement) + 5 fiches créées en brouillon (Abass Ndao, Dalal Jamm, Sûreté urbaine, Commissariat Plateau, Commissariat COUD) + BNSP pompiers (urgences, brouillon).
+- 8 gendarmeries déplacées de commissariats vers la catégorie gendarmeries. Le Dantec: 2 tél. contradictoires, non modifié.
+- Constaté: Ambassades Brésil/Canada/Cap-Vert sont « verified »+publiées (action admin) avec source_id Annuaires tiers (étiquette à vérifier).
+- Reste à faire: pompiers (casernes), éducation, banques, pharmacies (Exphar).
+
+## Pharmacies — recherche par nom (2026-11-21)
+- 7 lots Firecrawl agent (≈285 noms + coordonnées GPS pour lever l'ambiguïté). Sources: annuaires tiers (dimomed, goafricaonline, medpages, annuaire-senegal, yandex, pharlix, ARP) = trust 1, "à confirmer".
+- Écrit uniquement dans les champs vides (adresse/téléphone), jamais d'écrasement. source_id OSM conservé. Tout reste draft / unverified.
+- Résultat: 192/285 avec adresse, 161/285 avec téléphone, 148 avec les deux.
+- Écartés (incohérence GPS/quartier ou doublon de numéro): Abdourahmane, Ahmed Achou Tidjani, Kermel, Seydina Mouhamed, Seydou Nourou Tall, Serigne Saliou Mbacke, Hann Yarakh (tél), Pape Keba Thiam (tél), de l'aéroport.
+- Reste ~90 pharmacies sans adresse (noms trop génériques / absentes des annuaires). Piste: export Exphar ou arp.sn/officines.
+
+## Sous-catégorie « Pharmacies de nuit » + enrichissement du reste (2026-11-21)
+- categories.ts: ajout `pharmacies-de-nuit` (sous Santé, icône moon) → `npm run gen:seed` → appliqué en base. Front non redéployé (catégorie lue depuis la base).
+- 3 fiches seulement, sources explicites 24h/24: Aimé Césaire + Demba Koïta (liste BCEAO), Mame Ndiaré (site officiel). Déplacées de `pharmacies`. Restent brouillon/non vérifiées. « Pharmacie 24h Sotrac » (Yandex seul, sans fiche en base) non créée.
+- Même méthode (agent Firecrawl par nom + GPS, champs vides seulement): banques (phone 55→18 manquants), universités, hôpitaux, justice, mairies, commissariats/gendarmerie.
+- Écartés: téléphones en doublon suspect (BDK = Afrika Banque), Pikine mairie (indicatif 32), adresses génériques (« Dakar, Sénégal »), ENO Dakar/Mermoz (GPS incohérent).
+- Reste: ambassades (77 sans adresse), supermarchés, TER/BRT, ~92 pharmacies sans adresse. Crédits Firecrawl bas (refresh ~3h).
+
+## Redéploiement front (2026-11-22)
+- Déploiement production dpl_HT9iG7zWfExRW3WMD6jWFi6YqW8H : READY, alias smart-dakar-v2-final.vercel.app. Inclut la sous-catégorie « Pharmacies de nuit ».
+- Tentatives précédentes en ERREUR (install non exécuté). Correctif : projectSettings explicites (rootDirectory src, installCommand npm install, buildCommand npm run build, outputDirectory dist, Node 22.x) + forceNew.
+
+## Ambassades — recherche par nom (2026-11-22)
+- 61 fiches ambassades/délégation/nonciature complétées (adresse, téléphone, site) depuis embassypages.com ; vides seulement remplis ; brouillon non vérifié conservé.
+- 6 téléphones non appliqués (format « a / b » ambigu). Irlande et Somalie : aucune adresse trouvée. Royaume-Uni : téléphone seul. Consulats (13) non traités.
+- Reste : consulats, mairies, commissariats, TER/BRT, ~92 pharmacies sans adresse, supermarchés.
+
+## Consulats, TER, BRT (2026-11-22)
+- 14 consulats/Ordre de Malte complétés (embassypages.com), brouillon non vérifié. BRT Petersen : adresse « Allées Papa Gueye Fall » (mapcarta).
+- TER (14 gares) : aucune adresse publique trouvée (seul le PDF d'horaires SETER) → laissées vides. BRT Préfecture de Guédiawaye : adresse trop vague, non appliquée.
+- Reste : mairies (23), commissariats (22), ~92 pharmacies, supermarchés.
+
+## Mairies et commissariats — recherche par nom (2026-11-22)
+- 22 fiches complétées (5 mairies : téléphone ; 17 postes de police : adresse et/ou téléphone). Sources : senegel.org, voyage-senegal.info, openalfa, ambassade d'Espagne (liste sécurité), cites-unies-france. Brouillon non vérifié conservé.
+- Non appliqués : adresses limitées au seul nom de commune, téléphone Wakhinane Nimzat (33 821 00 00, douteux). Reste sans info : ~18 mairies, ~5 commissariats.
+- Reste global : ~92 pharmacies sans adresse, supermarchés, gares TER.
+
+## Pharmacies — 2e passe (2026-11-22)
+- 65 pharmacies complétées (adresse et/ou téléphone) via annuaires (senpages, annuaire-senegal, goafricaonline, medpages, openalfa…). Adresses limitées à un nom de quartier/commune non appliquées. Brouillon non vérifié conservé.
+- Pharmacies : 31 sans adresse (sur 282), 82 sans téléphone.
+- Reste : supermarchés, ~18 mairies, gares TER. Alternative pour les pharmacies restantes : liste Exphar / registre ARP fournis par l'utilisateur.
+
+## Supermarchés (2026-11-22)
+- 15 fiches, toutes avec adresse. Téléphone ajouté : Auchan Scat Urbam 1 (+221 33 843 73 04, source Waze/auchan.sn). 9 Auchan restent sans téléphone (aucune source fiable trouvée).
+- Phase d'enrichissement terminée pour ce qui est trouvable ; reste : ~31 pharmacies sans adresse, ~18 mairies, gares TER (sources manquantes).
+
+## Transports : lignes AFTU/Dem Dikk/TER/BRT + « Comment s'y rendre » (22/11/2026)
+- Base : tables transit_lines / transit_stops / transit_line_stops (RLS en `(select auth.uid())`), RPC plan_trip, lines_for_place, nearest_stations, admin_set_transit_status. Les RPC lines_for_place et nearest_stations n'existent que comme migrations appliquées, pas en fichiers (à exporter).
+- Données : géométrie réelle (OSM/ODbL) pour Dem Dikk 1, 4, 7, 8, 9, 10, 23, 121, BRT B1 et 13 gares TER. AFTU : liste 2015 incomplète (terminus + via, sans coordonnées) -> repérage par texte seulement. Tout est en BROUILLON non vérifié.
+- Front : TripPlanner (fiche lieu + page Transports), page /lignes, onglet admin « Transports » (Publier / Repasser en brouillon par réseau). Estimations étiquetées (détour 1,3, marche 80 m/min), aucun tarif inventé.
+- Déployé : dpl_8YGzLmA8R4ZEXtnPYinJHVPRFnE7 (READY, production). Admin.tsx déployé sans saut de ligne final (hash différent, sans effet).
+- À faire par l'admin : Admin > Transports > Publier chaque réseau ; rien n'est public avant.
+- Suite possible : plus de géométrie OSM, autres sources AFTU, lien depuis l'accueil, adresses/coordonnées des gares TER.
+
+## AFTU : source officielle (23/11/2026)
+- Source trouvée : aftu-senegal.org/infos-pratiques/ (une page d'itinéraire par ligne, datée 2026, rues et repères dans l'ordre ; ~78 lignes : 1-5, 24-26, 28-35, 37-83 ; 27 et 36 sans page publique ; 84-91 sans page).
+- Importées en brouillon non vérifié (7 lignes complètes) : 1, 2, 3, 30, 57, 58, 59 (via = repères de l'itinéraire, source_url + date de la page). 3 et 30 remplacent la liste 2015.
+- Reste ~70 lignes : scrape page par page (outil query = 5 crédits/page, réponse parfois tronquée, ex. ligne 4) ou agent Firecrawl avec maxCredits plus élevé (reprise possible : threadId 01a204b0-5154-7767-9f55-0e08c852a35a). Les sous-agents ont buté sur la limite d'usage.
+- Lignes 4 et 5 : la liste 2015 (Petersen-Yoff) est à vérifier face à la page officielle avant publication.
+
+## AFTU : toutes les lignes importées (23/11/2026)
+- 63 lignes AFTU depuis les pages officielles aftu-senegal.org (pages datées 21/05 au 14/07/2026) + ligne 36 (ancienne source 2015). Total 64, toutes en draft / unverified.
+- Sans page officielle : 27 et 36 (36 gardée depuis 2015), 84 à 91.
+- Données = terminus et repères/rues par texte (pas de coordonnées) : lines_for_place reste indicatif, pas arrêt par arrêt.
+- Reste : publier (Admin → Transports → Publier) après relecture humaine. Défauts connus : quelques repères tronqués à la source (ex. ligne 2 « Rue P »).
+
+## Lot A — installation, onboarding, accueil personnalisé (24/11/2026)
+- Livré et déployé (dpl_4zEJ52aDQRRKrumfFhgTtysW5ptV, READY) : bouton « Installer Smart Dakar » (prompt natif, aide iOS), onboarding 4 étapes facultatif (profil, pays, objectifs, zones), accueil personnalisé (message de bienvenue, raccourcis par profil), page /preferences, effacement dans Profil.
+- Préférences stockées sur l'appareil (lib/prefs.ts), pas de table Supabase. Tests : 80 OK, tsc OK.
+- Non fait : APK/stores (aucun APK signé), synchro des préférences en base, recommandations par pays/objectifs/zones (stockés, pas encore exploités), mention des préférences dans la politique de confidentialité.
+- Lots restants : B images + modération, C WhatsApp + juridique, D guides + découverte du jour + collections.
+
+## Lot D (partiel) — guides + découverte du jour (24/11/2026)
+- Déployé : dpl_2ERhqLksVcQ1UMBQSRLAQB8hRDjk (READY). Pages /guides et /guides/:profil (4 guides, sections liées aux catégories réelles, avertissement « à vérifier »), « La découverte du jour » sur l'accueil (rotation quotidienne d'une fiche publiée, non sponsorisée). Tests 82 OK.
+- Non fait : conseils par pays d'origine (contenu à sourcer, rien d'inventé), collections personnalisées, notifications, exploitation des objectifs/zones de l'onboarding.
+
+## Lot B — Images + modération (déployé 24/11, dpl_9AjT3pPygZKW1Xz2vjq6HJTscnVF, READY)
+- Migration 20261124000001_photos_moderation.sql (bucket establishment-photos PRIVÉ ; colonnes caption/position/is_primary/source/moderated_*; 1 image principale max par fiche ; policy lecture : dossier propriétaire OU staff OU image acceptée).
+- Front : lib/image.ts (type réel par octets, 10 Mo max, redimensionnement 1600 px, réencodage = EXIF/GPS supprimés, sortie ≤ 2 Mo), Gallery (images approuvées, liens signés 1 h, zoom clavier), PhotoUpload (connexion + confirmation des droits), PhotosAdmin (onglet « Images » staff : approuver/rejeter/suspendre/principale/légende/ordre/supprimer).
+- Tests : 85 OK (dont image.test.ts), tsc OK, build OK.
+- Limites : pas d'analyse automatique du contenu (ni antivirus) au-delà du type/taille ; quota via trigger quota_photos existant.
+- Déploiement Vercel : rootDirectory du projet = "src" (ne pas passer projectSettings sans le rappeler) ; en cas d'erreur « vite: command not found » → redéployer avec forceNew (cache corrompu).
+- Reste : lot C (statut WhatsApp, politique de confidentialité/CGU, relecture juriste), lot D restant (conseils pays, collections, notifications).
+
+## Mission « base géographique exhaustive » — Lot 1 : plages + parcs + loisirs (25/11/2026)
+- Extraction OSM (dakar_banlieues.pbf) : 325 objets, seulement 100 nommés ; recoupés avec au-senegal.com, Le Soleil (17/09/2025, arrêté 08/06/2022), Le Petit Journal Dakar, étude Surfrider/Institut Pasteur (RFI 24/04/2026).
+- 28 fiches importées en BROUILLON non vérifié (12 plages, 12 parcs/espaces verts, 4 loisirs) + horaires Hann et Village des tortues. 4 sources ajoutées. Niveau de fiabilité A-D écrit dans description_fr (pas de colonne dédiée).
+- Plages : jamais présentées comme sûres ; divergence signalée (Ngor : autorisée selon arrêté mais polluée selon étude 2026).
+- Non faits / à examiner : plages Rufisque, Bargny, Yoff, Cambérène, Guédiawaye, Malika, Soumbédioune ; Plage Ab-Gokh et « 2ème plage » (commune incertaine) ; zoos privés, fermes pédagogiques, aires de jeux de centres commerciaux, fitness plein air ; fiches Fun City/Magic Land à confirmer ; GPS = centroïde OSM, pas l'entrée réelle.
+- À signaler : 8 fiches OSM (stades, Terrou-Bi…, 4 plages) sont « verified » avec une seule source OSM → à repasser en non vérifié si on applique la règle A-D.
+- Lots restants de la mission : banques (sièges), Brioche Dorée, sport, supermarchés, marchés ; CSV/JSON/SQL/carte à produire à la fin.
+
+## Mission base géographique — Lots 2-4 (25/11/2026)
+- Banques: 6 sièges mis à jour avec source officielle (CBAO, SG, Ecobank, BOA, SUNU ex-BICIS, LBA); sièges UBA/Banque Atlantique/Orabank ajoutés (GPS approximatif); ancienne agence principale Banque Atlantique = closed; quartier renseigné partout (subcategory siege_social/agence).
+- Brioche Dorée: 9 points par quartier (niveau C, GPS = centre de quartier, doublons possibles Mermoz/Sacré-Cœur/VDN). Aucune liste officielle trouvée.
+- Supermarchés: Exclusive, Pridoux, Utile, Casino, Carrefour(Faya, niveau D) ajoutés; 10 Auchan sans GPS passés en "pending".
+- Marchés (Kermel, Malien, Soumbédioune, Sandaga, Colobane, Thiaroye) + stades (Demba Diop, Iba Mar Diop, L.S. Senghor): niveau B/C, position approximative.
+- Incident: dégradation accidentelle de ~494 fiches OSM en unverified, rétablie (verified_at = source_checked_on, date d'origine perdue).
+- Reste: marchés périphériques/quartiers, terrains synthétiques, adresses exactes Brioche, autres Casino/Super U/China Mall, FBNBank/BIS/Crédit du Sénégal HQ, exports CSV/JSON et rapports finaux.
+
+## Import OSM exhaustif (25/11/2026) — banques, Brioche, marchés, supermarchés, sport
+- Source: dakar_banlieues.pbf (OSM/ODbL), coordonnées réelles, quartier déduit par proximité, publié "unverified" (niveau C), slugs osm-<type>-<id>. Dédoublonnage par distance (~130 m) + nom.
+- Totaux publiés: banques 369 (309 agences OSM), sport 117, marchés 66, supermarchés 85, restaurants 28 (24 Brioche Dorée OSM).
+- Anciennes fiches approximatives remplacées: archivées (Brioche x8, marchés Soumbédioune/Colobane).
+- Table/fonction temporaires supprimées. Reste: exports CSV/JSON + rapports, vérification terrain, adresses/horaires, FBNBank/BIS/Crédit du Sénégal sièges, pharmacies/écoles non revus.
+
+## Dédoublonnage global (26/11/2026)
+- Supermarchés : fiches OSM génériques renommées « Marque — quartier » ; coordonnées OSM rapprochées sur Auchan Point E / Point E 2 / Sacré-Cœur / Scat Urbam 1 (approximatif) ; doublons OSM supprimés.
+- Suppression de doublons (même nom + même catégorie à ≤350–450 m, garde la fiche la plus fiable, fusion téléphone/site/adresse), pharmacies (Ouagou Niayes, Machallah, Sangalkam), commissariat Guédiawaye, stades OSM, agences OSM doublonnant des fiches vérifiées, marchés Kermel/Zing/« Marché alimentaire », Mini Marché génériques.
+- Homonymes distincts (≥350 m) conservés et renommés « (site n) » (Brioche Dorée, agences OSM, Exclusive, Auchan Ouakam).
+- Limites : doublons à noms différents sans téléphone ni GPS commun invisibles au test ; agences de même banque dans un même quartier à <350 m fusionnées (vraies agences voisines possibles) ; Ecobank Av. L. S. Senghor vs Ecobank Dakar Centre/Médina à trancher ; divergences GPS Keur Gorgui, Stade Demba Diop notées en description.
+- 26/11 (2e passe) : règle durcie à 500 m ; 17 doublons de plus supprimés (dont variantes d'orthographe de marque pour les banques) ; base à 1 236 fiches.
+
+## Finalisation (26/11/2026)
+- Protections en base : trigger bloquant la suppression des fiches vérifiées (sauf `app.allow_verified_delete`='on') ; journal `establishments_deleted_log`.
+- RPC admin : admin_list_deleted, admin_restore_deleted, admin_export_geo ; vue `v_export_geo` (niveaux A–D).
+- Front : onglet admin « Supprimées » (bouton Restaurer) et export par catégorie avec niveau de fiabilité.
+- Déploiement prod : dpl_556t3oiNhCHGuchRvrB24bEx8rKw (READY, alias smart-dakar-v2-final.vercel.app).
+- Vercel : le projet est désormais à la racine (rootDirectory null, install `npm install`, build `npm run build`, sortie `dist`) ; fichiers envoyés sans préfixe `src/` superflu.
+
+## Design A2 « Atlas affiné » (27/11/2026)
+- Design retenu : A2 (carte d'abord, couleurs du drapeau). Appliqué via src/styles/atlas.css (jetons, barre tricolore, navigation, tuiles de catégories, badges) + polices Archivo et IBM Plex Mono embarquées (@fontsource, CSP sans Google Fonts).
+- Déployé : dpl_Do7YbMkKfE1Y4irCp9ZnBzSi9Ljg (READY, alias smart-dakar-v2-final.vercel.app). Envoyé sans package-lock.json (npm install).
+- ATTENTION : le déploiement réutilise app.css, Lines.tsx, lotd.fr/en.json tels que précédemment en ligne (sha 028a7543…, 5e83c9ff…, 981adedf…, bbe04538…) ; les versions locales diffèrent et doivent être rééquilibrées au prochain déploiement complet.
+
+## Carte + fiche A2 (27/11/2026)
+- Déployé : dpl_Cn4ktaLruQdJGw3N8FFa9BUzp44E (READY, alias smart-dakar-v2-final.vercel.app).
+- Carte : balises en goutte (vert vérifié / jaune à confirmer / rouge sélectionné), anneau 500 m, point de position pulsant, zoom restylé.
+- Fiche : cachet de fiabilité + bloc « Mission » (fiches non vérifiées).
+- Reste : rééquilibrer app.css/Lines.tsx/lotd.*.json (versions live ≠ locales), test i18n admin.export.category/all.
+- 27/11 soir : correctif carte grise (tuiles bloquées par la CSP : connect-src sans *.tile.openstreetmap.org, le service worker récupère les tuiles via fetch). vercel.json corrigé, déployé dpl_AEkGTt2oGAAwtSKx8bRkurQTH2fp (READY).
+- 27/11 nuit : amas de fiches (clusters) aux couleurs A2 (vert/jaune/rouge), dpl_BBy3sJjXWT7KLqYNfzzWgss1d6Ec READY.
+- 27/11 nuit : finitions A2 (motif wax, animations d'entrée, focus visible, cibles 44 px, mode sombre carte) dpl_5eAMQj1D9jXNgSAPG4HjaN1DtquG.
+
+## Ouvert maintenant + partage WhatsApp (dpl_6xuuUC7V…, READY, prod)
+- Migration `search_open_now` : search_establishments(+only_open, +is_open), fuseau Africa/Dakar.
+- Filtre « Ouvert maintenant » (?ouvert=1), badge Ouvert/Fermé sur les cartes, note si peu d'horaires (29/1206 fiches ont des horaires).
+- Bouton « Partager sur WhatsApp » sur la fiche. i18n : namespace `now` (lote.*.json).
+- app.css, Lines.tsx, lotd.*.json redéployés depuis la version locale.
+- Reste : test i18n `admin.export.category/all` (préexistant).
+
+## Thème « instrument » (29/11)
+- Palette 3 « Drapeau discret », style sobre : filets 1 px, pas d'ombres ni dégradés, vert = action, jaune = à confirmer, rouge = urgence, bande tricolore 3 px.
+- Archivo + IBM Plex Mono ; emojis retirés (onboarding, installation, accueil) ; points de carte et tampon de fiche en SVG.
+- Déployé : dpl_BMfNrHxoxEwWmkWVDLpZEKDAwXwp (READY, prod).
+- Non vérifié visuellement en ligne : recherche et fiche (Supabase injoignable depuis le sandbox).
+- Test i18n `admin.export.category/all` toujours en échec (préexistant).
+
+## Restauration relief (29/11)
+- Pins de carte en goutte (SVG), émojis (onboarding, installer, bonjour 👋, bienvenue 🌍), ombres et dégradés restaurés ; palette sobre, polices et mise en page conservées.
+- Déployé : dpl_4tDNWSasb7RLocnZLqEFPnrr8C84 (READY, production, alias smart-dakar-v2-final.vercel.app).
+- Cause des échecs de déploiement : icônes + 9 petits fichiers absents du store Vercel (refs invalides) → uploadés/inlinés.
+- Non vérifié visuellement : pages recherche/fiche (Supabase inaccessible depuis le sandbox). Émojis hello/first = suppositions.
+
+## Import OSM — 7 familles de lieux (29/11/2026)
+- Source: dakar_banlieues.pbf (OSM/ODbL), publié « unverified » niveau C, quartier déduit par proximité, jamais d'adresse inventée. Fonction d'import temporaire supprimée.
+- Ajoutés: stations-service 164, bureaux de change 30 (nouvelle sous-catégorie bureaux-de-change), KFC 3, mosquées 928, églises 63, autres cultes 17, écoles publiques (présumées d'après nom/tag, à confirmer) 118, mairies/état civil 19, ministères/institutions/douanes 67, services fiscaux 9, préfectures 5, Senelec/Sen'Eau/SDE 11, postes 18, DAF/passeports 2, auto-écoles 10.
+- Limites: OSM ne distingue pas les écoles publiques/privées (statut présumé); permis de conduire et CNI/passeport: pas d'adresse officielle trouvée en ligne (CAPP Karangë, DAF listés seulement si présents dans OSM); mosquées sans nom = « Mosquée — quartier (site n) ».
+- Non fait: 79 points money_transfer (Wari, etc.) — importables; horaires.
+- 29/11 (suite): mosquées OSM sans adresse exacte (928, aucune n'en avait) passées en « archived » (réversible, restaurables via l'admin) ; stations-service : règle « <100 m conservées si entreprise différente » appliquée (1 station Shell doublon archivée, 165 publiées).
+- 29/11 (suite 2): sur demande, 391 mosquées OSM avec un nom restaurées (publiées, sans adresse, non vérifiées) ; 537 mosquées sans nom restent archivées.
+
+## Design A2 « Atlas affiné » seul, palette adoucie (30/11/2026)
+- Demande : « Juste atlas affiné pas avec trop de couleurs vives ». A2 remplace le thème « instrument » (src/styles/atlas.css réécrit).
+- Jetons adoucis : vert #2f7a55, jaune #e2cf7a, rouge #b5524a, encre #17332a, fond #f6f4ea (sombre : vert #5fb88a, fond #0e1712). Pins et cachet alignés.
+- Conservé de A2 : barre tricolore 4 px, Archivo + IBM Plex Mono, rayons 16 px, boutons pilules, tuiles de catégories en aplats légers vert/jaune/rouge, badges teintés, hero vert profond + motif wax discret, entrées animées, focus visible, cibles 44 px, carte sombre, clusters aux couleurs du drapeau (adoucies).
+- Déployé : dpl_5jZkxGaNAPV6a7pc423aGbii1vga (production). Vérifié en local (accueil, onboarding) ; recherche/fiche non vérifiables (Supabase inaccessible du sandbox).
+- Refs Vercel : seuls les fichiers uploadés en store sont réutilisables ; les 20 fichiers du lot « inl » doivent être renvoyés en inline à chaque déploiement.
+
+## Outil de validation admin (30/11/2026) — CODÉ, NON DÉPLOYÉ
+- Base : migration `admin_validation_queue` (file triée par complétude) + `admin_verify_many` (appliquée sur Supabase).
+- Code : src/components/ValidationAdmin.tsx, api.ts (adminValidationQueue, adminVerifyMany), onglet « Validation » dans Admin.tsx. Build OK, tests OK (sauf l'ancien test i18n admin.export.*).
+- À faire : déployer. L'envoi fichier par fichier via le connecteur Vercel est trop lourd et a produit des déploiements incomplets (échecs de build, la production n'a pas bougé). Solution proposée : pousser le dépôt sur GitHub et relier le projet Vercel pour des déploiements automatiques.

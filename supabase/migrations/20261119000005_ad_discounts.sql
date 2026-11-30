@@ -1,0 +1,3 @@
+-- Remises de durée (appliquées via Supabase : "ad_volume_discounts" puis "ad_quote_monotonic") :
+-- table ad_discounts (dès 30 j -10 %, dès 60 j -15 %, dès 90 j -20 %), appliquée après la meilleure combinaison de forfaits.
+-- ad_quote(d) = minimum des prix sur les durées >= d (jusqu'à 90 j) : jamais plus cher qu'une durée plus longue.

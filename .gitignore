@@ -1,0 +1,11 @@
+node_modules
+dist
+# Aucun fichier d'environnement n'est versionné ; seul le modèle sans valeurs l'est.
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+android
+ios
+data/private

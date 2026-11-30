@@ -1,0 +1,472 @@
+{
+  "lang": "fr",
+  "common": {
+    "unknown": "Non renseigné",
+    "cancel": "Annuler"
+  },
+  "nav": {
+    "home": "Accueil",
+    "search": "Recherche",
+    "map": "Carte",
+    "favorites": "Favoris",
+    "profile": "Profil",
+    "signin": "Connexion",
+    "skip": "Aller au contenu",
+    "main": "Navigation principale"
+  },
+  "state": {
+    "loading": "Chargement…",
+    "error": "Une erreur est survenue. Vérifiez votre connexion et réessayez.",
+    "retry": "Réessayer",
+    "empty": "Aucun résultat.",
+    "offline": "Vous êtes hors ligne : les données affichées peuvent dater de votre dernière connexion.",
+    "stale": "Données enregistrées sur votre appareil le {{date}} : elles peuvent ne plus être à jour.",
+    "backendMissing": "Le service de données n'est pas encore connecté. L'annuaire est indisponible tant que l'application n'est pas configurée.",
+    "demoBanner": "MODE DÉMONSTRATION — fiches fictives, aucune information réelle."
+  },
+  "welcome": {
+    "tagline": "Tout Dakar dans une seule application : santé, banques, transports, administrations, tourisme.",
+    "free": "Gratuit. Aucun compte nécessaire pour consulter l'annuaire."
+  },
+  "home": {
+    "searchPlaceholder": "Pharmacie, banque, restaurant, quartier…",
+    "categories": "Catégories",
+    "allCategories": "Tout explorer",
+    "nearby": "À proximité",
+    "nearbyConsent": "Pour afficher les lieux proches, l'application a besoin de votre position. Elle n'est utilisée que sur votre appareil pour cette recherche et n'est pas enregistrée.",
+    "useMyPosition": "Utiliser ma position",
+    "nearbyEmpty": "Aucune fiche publiée près de vous pour le moment.",
+    "landmarks": "Lieux emblématiques",
+    "landmarksCriteria": "Sélection éditoriale de l'équipe, indépendante de tout paiement.",
+    "landmarksEmpty": "Aucun lieu emblématique n'a encore été sélectionné.",
+    "mobility": "Mobilité et transports",
+    "mobilityMore": "Transports et itinéraires",
+    "tips": "Conseils pratiques",
+    "tipsMore": "Tous les conseils",
+    "emergency": "Numéros d'urgence",
+    "weatherOff": "Météo non configurée",
+    "weatherError": "Météo indisponible"
+  },
+  "weather": {
+    "clear": "Ciel dégagé",
+    "cloudy": "Nuageux",
+    "fog": "Brouillard",
+    "rain": "Pluie",
+    "storm": "Orage",
+    "other": "Conditions variables"
+  },
+  "geo": {
+    "denied": "Localisation refusée. Vous pouvez la réactiver dans les réglages du navigateur.",
+    "unavailable": "Position indisponible pour le moment.",
+    "timeout": "La localisation a pris trop de temps.",
+    "unsupported": "La localisation n'est pas disponible sur cet appareil."
+  },
+  "search": {
+    "title": "Recherche",
+    "placeholder": "Nom, quartier, commune…",
+    "subcategories": "Sous-catégories",
+    "filters": "Filtres",
+    "category": "Catégorie",
+    "allCategories": "Toutes les catégories",
+    "commune": "Commune",
+    "allCommunes": "Toutes les communes",
+    "distance": "Distance maximale",
+    "anyDistance": "Peu importe",
+    "distanceNeedsPosition": "Activez votre position pour filtrer par distance.",
+    "maxPrice": "Prix maximum (FCFA)",
+    "priceHint": "Les prix sont indicatifs et datés sur chaque fiche.",
+    "seeOnMap": "Voir sur la carte",
+    "empty": "Aucun résultat pour ces critères.",
+    "loadMore": "Voir plus",
+    "allInCategory": "Tout",
+    "neighborhood": "Quartier",
+    "neighborhoodHint": "Ex. : Médina, Ouakam…",
+    "note": "Seules les fiches publiées sont listées ; le badge indique leur niveau de vérification. Hors ligne, les derniers résultats enregistrés sont signalés comme tels."
+  },
+  "map": {
+    "title": "Carte",
+    "you": "Vous êtes ici",
+    "stopSharing": "Arrêter le partage de position",
+    "tilesUnavailable": "Le fond de carte est indisponible (réseau). La liste reste utilisable.",
+    "details": "Voir la fiche",
+    "attribution": "Données cartographiques © contributeurs OpenStreetMap."
+  },
+  "detail": {
+    "notFound": "Fiche introuvable.",
+    "call": "Appeler",
+    "directions": "Itinéraire",
+    "walking": "À pied",
+    "favorite": "Ajouter aux favoris",
+    "unfavorite": "Retirer des favoris",
+    "info": "Informations",
+    "address": "Adresse",
+    "area": "Quartier / commune",
+    "distance": "Distance",
+    "phone": "Téléphone",
+    "website": "Site Internet",
+    "payments": "Moyens de paiement",
+    "services": "Services",
+    "hours": "Horaires",
+    "prices": "Prix",
+    "priceAsOf": "Prix relevé le {{date}}.",
+    "priceDisclaimer": "Tarif indicatif : il peut avoir changé.",
+    "priceOld": "Ce prix date de plus d'un an : à confirmer auprès de l'établissement.",
+    "priceHistory": "Historique des prix",
+    "priceLabel": "Libellé",
+    "priceAmount": "Montant",
+    "priceDate": "Date",
+    "provenance": "Source et vérification",
+    "source": "Source",
+    "verifiedOn": "Vérifié le",
+    "updatedOn": "Dernière mise à jour",
+    "unverifiedNote": "Cette fiche n'a pas été vérifiée par l'équipe. Confirmez les informations importantes avant de vous déplacer.",
+    "oldNote": "Cette fiche n'a pas été mise à jour depuis plus d'un an.",
+    "fix": "Une erreur ?",
+    "suggestEdit": "Proposer une correction"
+  },
+  "days": {
+    "sun": "Dimanche",
+    "mon": "Lundi",
+    "tue": "Mardi",
+    "wed": "Mercredi",
+    "thu": "Jeudi",
+    "fri": "Vendredi",
+    "sat": "Samedi"
+  },
+  "status": {
+    "draft": "Brouillon",
+    "published": "Publié",
+    "archived": "Archivé",
+    "closed": "Fermé"
+  },
+  "verification": {
+    "verified": "Vérifié",
+    "unverified": "Non vérifié",
+    "pending": "En vérification",
+    "rejected": "Rejeté"
+  },
+  "workflow": {
+    "open": "Ouvert",
+    "in_review": "En cours d'examen",
+    "accepted": "Accepté",
+    "rejected": "Refusé"
+  },
+  "report": {
+    "open": "Signaler un problème",
+    "type": "Type de signalement",
+    "message": "Description",
+    "messageHint": "Dites-nous ce qui est incorrect (5 caractères minimum).",
+    "send": "Envoyer",
+    "loginRequired": "Connectez-vous pour envoyer un signalement.",
+    "thanks": "Merci, votre signalement a été transmis à la modération.",
+    "track": "Suivre mes signalements",
+    "types": {
+      "error": "Information erronée",
+      "closed": "Établissement fermé",
+      "duplicate": "Doublon",
+      "fraud": "Fraude ou arnaque",
+      "other": "Autre"
+    }
+  },
+  "reports": {
+    "title": "Mes signalements et contributions",
+    "mine": "Signalements",
+    "proposals": "Propositions de fiches et corrections",
+    "empty": "Aucun signalement.",
+    "noProposals": "Aucune proposition.",
+    "answer": "Réponse de la modération"
+  },
+  "contribute": {
+    "title": "Proposer une fiche",
+    "correction": "Correction",
+    "correctionOf": "Corriger : {{name}}",
+    "moderationNote": "Votre proposition sera examinée par la modération avant toute publication.",
+    "submit": "Envoyer pour validation",
+    "thanks": "Merci ! Votre proposition est en attente de modération."
+  },
+  "form": {
+    "name": "Nom",
+    "category": "Catégorie",
+    "address": "Adresse",
+    "neighborhood": "Quartier",
+    "commune": "Commune",
+    "phone": "Téléphone",
+    "website": "Site Internet",
+    "lat": "Latitude",
+    "lng": "Longitude",
+    "coordsHelp": "Coordonnées facultatives (ex. 14.6928 / -17.4467). Laissez vide si vous ne les connaissez pas.",
+    "descriptionFr": "Description (français)",
+    "descriptionEn": "Description (anglais)",
+    "errors": {
+      "invalid": "Valeur invalide.",
+      "phone": "Numéro de téléphone sénégalais invalide.",
+      "url": "Adresse web invalide (https://…).",
+      "range": "Valeur hors de la zone du Sénégal.",
+      "coords": "Renseignez la latitude ET la longitude."
+    }
+  },
+  "favorites": {
+    "loginRequired": "Connectez-vous pour enregistrer des favoris synchronisés sur tous vos appareils.",
+    "empty": "Aucun favori pour le moment."
+  },
+  "transport": {
+    "title": "Transports et itinéraires",
+    "disclaimer": "Les horaires, tarifs et lignes ne sont affichés que lorsqu'ils proviennent d'une source fiable et datée. Vérifiez auprès de l'opérateur avant de partir.",
+    "routeTitle": "Aller quelque part",
+    "routeHelp": "Cherchez un lieu de l'annuaire, puis ouvrez l'itinéraire dans votre application de navigation.",
+    "destination": "Destination",
+    "mode": "Mode de déplacement",
+    "modes": {
+      "driving": "Voiture",
+      "walking": "À pied",
+      "transit": "Transports"
+    }
+  },
+  "tips": {
+    "title": "Conseils pratiques",
+    "intro": "Repères pour les nouveaux arrivants, les étudiants et les visiteurs.",
+    "caution": "Ces conseils sont datés et sourcés. Aucun quartier n'est classé « sûr » ou « dangereux » sans données fiables.",
+    "empty": "Aucun conseil publié pour le moment.",
+    "asOf": "Informations au {{date}}"
+  },
+  "emergency": {
+    "title": "Numéros d'urgence",
+    "intro": "Numéros à composer en cas d'urgence à Dakar. Chaque numéro indique d'où il vient et quand il a été relevé.",
+    "caution": "En cas de doute, composez le numéro et confirmez auprès du service joint. Ces numéros n'ont pas encore été vérifiés auprès d'un texte officiel.",
+    "call": "Appeler le {{number}}",
+    "source": "Source",
+    "consulted": "relevé le {{date}}",
+    "empty": "Aucun numéro d'urgence publié pour le moment.",
+    "fab": "Urgence"
+  },
+  "auth": {
+    "signin": "Se connecter",
+    "signup": "Créer un compte",
+    "forgot": "Mot de passe oublié",
+    "optional": "Un compte est facultatif : l'annuaire reste accessible à tous.",
+    "name": "Nom affiché (facultatif)",
+    "email": "Adresse e-mail",
+    "password": "Mot de passe",
+    "passwordHint": "10 caractères minimum, évitez les mots de passe courants.",
+    "sendReset": "Envoyer le lien",
+    "haveAccount": "J'ai déjà un compte",
+    "createAccount": "Créer un compte",
+    "signedUp": "Compte créé.",
+    "checkEmail": "Compte créé. Vérifiez votre e-mail pour confirmer l'adresse.",
+    "resetSent": "Si cette adresse correspond à un compte, un lien de réinitialisation vient d'être envoyé.",
+    "newPassword": "Nouveau mot de passe",
+    "save": "Enregistrer",
+    "passwordUpdated": "Mot de passe mis à jour.",
+    "recoveryLinkNeeded": "Ouvrez cette page depuis le lien reçu par e-mail.",
+    "errors": {
+      "invalid": "E-mail ou mot de passe incorrect.",
+      "exists": "Un compte existe déjà avec cette adresse.",
+      "unconfirmed": "Confirmez d'abord votre adresse e-mail.",
+      "rate": "Trop de tentatives. Réessayez dans quelques minutes.",
+      "weak": "Mot de passe trop faible (10 caractères minimum)."
+    }
+  },
+  "profile": {
+    "title": "Mon profil",
+    "standardAccount": "Compte standard",
+    "shortcuts": "Raccourcis",
+    "signout": "Se déconnecter",
+    "delete": "Supprimer mon compte",
+    "deleteConfirmTitle": "Supprimer définitivement votre compte ?",
+    "deleteConfirmBody": "Vos favoris, votre profil, vos signalements et vos propositions seront supprimés. Cette action est irréversible. Si vous avez effectué un paiement, contactez le support : il doit être conservé.",
+    "deleteConfirm": "Oui, supprimer",
+    "deleteFailed": "La suppression a échoué. Réessayez plus tard."
+  },
+  "settings": {
+    "title": "Paramètres",
+    "language": "Langue",
+    "theme": "Thème",
+    "themeSystem": "Système",
+    "themeLight": "Clair",
+    "themeDark": "Sombre",
+    "geo": "Localisation",
+    "geoOn": "active",
+    "geoOff": "désactivée",
+    "offlineData": "Données hors ligne",
+    "clearCache": "Vider",
+    "cacheCleared": "Données locales effacées."
+  },
+  "pro": {
+    "title": "Espace professionnel",
+    "freeRule": "L'annuaire et les informations essentielles restent gratuits pour tous. Le statut professionnel est un service optionnel pour gérer votre fiche.",
+    "pricing": "Tarifs (paiement unique)",
+    "oneTime": "paiement unique, sans renouvellement ni expiration",
+    "noBoost": "Le statut professionnel n'améliore ni le classement dans les résultats, ni le badge « Vérifié ».",
+    "myListings": "Mes fiches",
+    "newListing": "Nouvelle fiche",
+    "noListings": "Vous n'avez pas encore de fiche.",
+    "manage": "Gérer",
+    "viewPublic": "Voir la fiche publique",
+    "payments": "Paiements",
+    "noPayments": "Aucun paiement.",
+    "provider": "Prestataire",
+    "state": "État",
+    "testMode": "test",
+    "draftNote": "Votre fiche sera créée en brouillon et publiée après examen par la modération.",
+    "create": "Créer la fiche",
+    "editResets": "Toute modification du contenu remet la fiche en « non vérifiée » jusqu'à une nouvelle vérification.",
+    "save": "Enregistrer",
+    "saved": "Fiche enregistrée.",
+    "photos": "Photos",
+    "photoRules": "JPEG, PNG ou WebP, 2 Mo maximum. N'envoyez que des photos dont vous détenez les droits. Elles sont modérées avant affichage.",
+    "photoFile": "Fichier",
+    "photoAlt": "Description de la photo",
+    "photoSend": "Envoyer la photo",
+    "photoSent": "Photo envoyée, en attente de modération.",
+    "photoTooLarge": "Fichier trop volumineux (2 Mo maximum).",
+    "photoInvalid": "Format de fichier non accepté.",
+    "statusTitle": "Statut professionnel",
+    "noExpiry": "sans date d'expiration",
+    "paymentsDisabled": "Le paiement en ligne n'est pas encore activé : aucun prestataire de paiement n'est configuré.",
+    "tier": "Catégorie de structure",
+    "serverAmount": "Le montant est déterminé par le serveur selon la catégorie choisie.",
+    "pay": "Payer",
+    "paymentPending": "Paiement en cours de traitement. Le statut sera activé uniquement après confirmation du prestataire.",
+    "paymentError": "Le paiement n'a pas pu être démarré.",
+    "accountStatus": {
+      "none": "Pas de statut pro",
+      "pending_payment": "Paiement en attente",
+      "active": "Statut pro actif",
+      "suspended": "Suspendu",
+      "pending_review": "Payé · en attente de validation"
+    },
+    "pendingReview": "Votre paiement est confirmé. Un administrateur doit valider votre compte avant activation. Le paiement ne rend pas la fiche publique ni « Vérifiée »."
+  },
+  "admin": {
+    "title": "Administration",
+    "moderation": "modération",
+    "forbidden": "Accès réservé à l'équipe.",
+    "none": "Rien à traiter.",
+    "note": "Note",
+    "accept": "Accepter",
+    "reject": "Refuser",
+    "newListing": "nouvelle fiche",
+    "filter": "Filtre",
+    "pickSource": "Choisir une source",
+    "verifyRule": "Une fiche ne peut être marquée « Vérifié » qu'avec une source identifiée.",
+    "publish": "Publier",
+    "archive": "Archiver",
+    "markClosed": "Marquer fermé",
+    "verify": "Vérifier",
+    "feature": "Mettre en avant",
+    "missing": "Champs manquants",
+    "userId": "Identifiant utilisateur (UUID)",
+    "role": "Rôle",
+    "grant": "Attribuer",
+    "revoke": "Retirer",
+    "action": "Action",
+    "entity": "Objet",
+    "actor": "Auteur",
+    "tabs": {
+      "stats": "Statistiques",
+      "reports": "Signalements",
+      "proposals": "Propositions",
+      "listings": "Fiches",
+      "quality": "Qualité",
+      "payments": "Paiements",
+      "roles": "Rôles",
+      "audit": "Audit",
+      "export": "Export",
+      "proaccounts": "Comptes pro"
+    },
+    "stats": {
+      "published": "Fiches publiées",
+      "drafts": "Brouillons",
+      "verified": "Fiches vérifiées",
+      "openReports": "Signalements ouverts",
+      "openProposals": "Propositions ouvertes"
+    },
+    "fields": {
+      "address": "adresse",
+      "phone": "téléphone",
+      "coordinates": "coordonnées",
+      "commune": "commune",
+      "source": "source"
+    },
+    "filters": {
+      "draft": "Brouillons",
+      "unverified": "Publiées non vérifiées",
+      "all": "Toutes"
+    },
+    "export": {
+      "title": "Export des données autorisées",
+      "help": "Exporte les fiches PUBLIÉES (champs publics uniquement : aucune donnée personnelle ni de paiement).",
+      "json": "Télécharger en JSON",
+      "csv": "Télécharger en CSV",
+      "count": "{{n}} fiches exportées."
+    },
+    "proHint": "Un compte payé n'est activé qu'après votre validation explicite. La fiche garde son propre statut de publication et de vérification.",
+    "validate": "Valider"
+  },
+  "legal": {
+    "privacyTitle": "Confidentialité",
+    "termsTitle": "Conditions d'utilisation",
+    "aboutTitle": "À propos",
+    "reviewNeeded": "Texte de base à faire relire par un juriste et à compléter (éditeur, contact, droit applicable) avant le lancement public.",
+    "aboutText": "Smart Dakar est un guide pratique gratuit de Dakar. La qualité et la traçabilité des informations priment sur leur quantité : chaque fiche indique sa source et sa date de vérification quand elles existent.",
+    "version": "Version {{v}}",
+    "privacy": {
+      "collect": {
+        "h": "Données collectées",
+        "p": "Consulter l'annuaire ne demande aucun compte. Si vous créez un compte, nous enregistrons votre e-mail, votre nom affiché facultatif, vos favoris, vos signalements et vos contributions."
+      },
+      "geo": {
+        "h": "Localisation",
+        "p": "Votre position n'est demandée qu'après votre action explicite. Elle sert uniquement à calculer les distances et n'est pas enregistrée dans notre base."
+      },
+      "cache": {
+        "h": "Stockage sur l'appareil",
+        "p": "Pour fonctionner hors ligne, l'application garde sur votre appareil une copie des dernières fiches consultées, votre langue et votre thème. Vous pouvez l'effacer dans Paramètres."
+      },
+      "rights": {
+        "h": "Vos droits",
+        "p": "Vous pouvez supprimer votre compte depuis votre profil. Vous pouvez demander l'accès, la rectification ou l'effacement de vos données via le contact de l'éditeur."
+      },
+      "retention": {
+        "h": "Conservation",
+        "p": "Les données de compte sont supprimées avec le compte. Les journaux d'audit et les justificatifs de paiement sont conservés pour la sécurité et les obligations comptables."
+      },
+      "processors": {
+        "h": "Prestataires",
+        "p": "L'hébergement et la base de données sont fournis par des prestataires techniques. Les paiements sont traités par des prestataires agréés : nous ne stockons aucune donnée de carte bancaire."
+      }
+    },
+    "terms": {
+      "purpose": {
+        "h": "Objet",
+        "p": "Smart Dakar fournit des informations pratiques sur Dakar. Elles sont données à titre indicatif."
+      },
+      "free": {
+        "h": "Gratuité",
+        "p": "La consultation de l'annuaire et des informations essentielles est et reste gratuite. Le statut professionnel est optionnel et ne donne aucun avantage de classement ni de vérification."
+      },
+      "accuracy": {
+        "h": "Exactitude",
+        "p": "Nous nous efforçons d'indiquer la source et la date de chaque information. Elles peuvent changer : confirmez les informations importantes auprès de l'établissement."
+      },
+      "contrib": {
+        "h": "Contributions",
+        "p": "Les contributions sont modérées. Vous garantissez ne publier que des informations exactes et des photos dont vous détenez les droits."
+      },
+      "pro": {
+        "h": "Statut professionnel",
+        "p": "Il est payé une seule fois, sans renouvellement automatique. Il est activé uniquement après confirmation du paiement par le prestataire."
+      },
+      "liability": {
+        "h": "Responsabilité",
+        "p": "L'éditeur ne peut être tenu responsable d'une décision prise sur la base d'une information obsolète ou erronée malgré ses efforts de vérification."
+      }
+    }
+  },
+  "payment": {
+    "pending": "En attente",
+    "succeeded": "Réussi",
+    "failed": "Échoué",
+    "cancelled": "Annulé"
+  }
+}

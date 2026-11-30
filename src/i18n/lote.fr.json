@@ -1,0 +1,10 @@
+{
+  "now": {
+    "filter": "Ouvert maintenant",
+    "open": "Ouvert",
+    "closed": "Fermé",
+    "note": "Seules les fiches avec horaires connus sont listées. Beaucoup n'en ont pas encore : aidez-nous à les compléter.",
+    "share": "Partager sur WhatsApp",
+    "shareText": "{{name}} — {{area}} · Smart Dakar"
+  }
+}

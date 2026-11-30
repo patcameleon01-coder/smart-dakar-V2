@@ -1,0 +1,62 @@
+import { config } from './config'
+
+/** Retire espaces et ponctuation d'un numéro, conserve le + initial. */
+export function cleanPhone(raw: string): string {
+  const trimmed = raw.trim()
+  return (trimmed.startsWith('+') ? '+' : '') + trimmed.replace(/[^0-9]/g, '')
+}
+
+/** Valide un numéro sénégalais (mobile 7x / fixe 33) avec ou sans indicatif +221. Ne devine rien. */
+export function isValidSnPhone(raw: string): boolean {
+  const n = cleanPhone(raw).replace(/^\+?221/, '')
+  return /^(7[05678]\d{7}|33\d{7}|3[0-9]\d{7})$/.test(n)
+}
+
+export function telHref(phone: string): string {
+  return `tel:${cleanPhone(phone)}`
+}
+
+/** Lien WhatsApp : wa.me exige l'indicatif international sans « + ». Retourne null si le numéro est inexploitable. */
+export function whatsappHref(raw: string): string | null {
+  let n = cleanPhone(raw).replace(/^\+/, '')
+  if (/^7[05678]\d{7}$/.test(n)) n = `221${n}`
+  if (!/^\d{10,15}$/.test(n)) return null
+  return `https://wa.me/${n}`
+}
+
+export function formatXof(amount: number, locale: string): string {
+  return `${new Intl.NumberFormat(locale).format(amount)} FCFA`
+}
+
+/** Date locale sûre (fuseau Africa/Dakar). */
+export function formatDate(iso: string | null | undefined, locale: string): string | null {
+  if (!iso) return null
+  const d = new Date(iso)
+  if (Number.isNaN(d.getTime())) return null
+  return new Intl.DateTimeFormat(locale, { dateStyle: 'medium', timeZone: config.timeZone }).format(d)
+}
+
+export function formatClock(now: Date, locale: string): { date: string; time: string } {
+  return {
+    date: new Intl.DateTimeFormat(locale, { weekday: 'long', day: 'numeric', month: 'long', timeZone: config.timeZone }).format(now),
+    time: new Intl.DateTimeFormat(locale, { hour: '2-digit', minute: '2-digit', timeZone: config.timeZone }).format(now),
+  }
+}
+
+/** Ancienneté en jours (pour signaler une donnée potentiellement périmée). */
+export function ageInDays(iso: string | null | undefined, now = Date.now()): number | null {
+  if (!iso) return null
+  const t = new Date(iso).getTime()
+  return Number.isNaN(t) ? null : Math.floor((now - t) / 86_400_000)
+}
+
+export const STALE_AFTER_DAYS = 365
+
+export function slugify(input: string): string {
+  return input
+    .normalize('NFD')
+    .replace(/[̀-ͯ]/g, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '')
+}

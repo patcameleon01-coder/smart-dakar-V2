@@ -1,0 +1,3 @@
+-- Durcissement 19/11 : quotas quotidiens anti-spam (établissements 10, signalements 20, propositions 20, photos 15),
+-- garde-fou de la mesure d'audience (3000 nouveaux appareils/heure), listing du bucket photos réservé au propriétaire/staff.
+-- Appliqué via Supabase (migration "security_hardening_quotas") ; fonctions : enforce_daily_quota, track_app_event.

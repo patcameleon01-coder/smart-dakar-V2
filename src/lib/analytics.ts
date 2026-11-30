@@ -1,0 +1,42 @@
+import { supabase } from './supabase'
+
+/**
+ * Mesure d'audience anonyme : identifiant aléatoire local, au plus un envoi par jour et par type,
+ * aucune donnée personnelle. Respecte « Ne pas suivre ». Échecs silencieux (jamais bloquant).
+ */
+const ANON = 'sd_anon'
+const LAST = 'sd_visit_day'
+
+function anonId(): string | null {
+  try {
+    let v = localStorage.getItem(ANON)
+    if (!v) { v = crypto.randomUUID(); localStorage.setItem(ANON, v) }
+    return v
+  } catch { return null }
+}
+
+async function send(kind: 'visit' | 'standalone' | 'install'): Promise<void> {
+  const id = anonId()
+  if (!id || !supabase) return
+  try { await supabase.rpc('track_app_event', { p_anon: id, p_kind: kind }) } catch { /* facultatif */ }
+}
+
+export function trackUsage(): void {
+  if (!supabase) return
+  try { if (navigator.doNotTrack === '1') return } catch { /* ignoré */ }
+  const day = new Date().toISOString().slice(0, 10)
+  try {
+    if (localStorage.getItem(LAST) === day) return
+    localStorage.setItem(LAST, day)
+  } catch { return }
+  void send('visit')
+  const standalone = matchMedia('(display-mode: standalone)').matches || (navigator as Navigator & { standalone?: boolean }).standalone === true
+  if (standalone) void send('standalone')
+}
+
+/** Déclenché par le navigateur quand l'utilisateur installe l'application (non fiable sur iOS). */
+export function listenInstall(): () => void {
+  const h = () => { try { if (navigator.doNotTrack === '1') return } catch { /* ignoré */ } void send('install') }
+  window.addEventListener('appinstalled', h)
+  return () => window.removeEventListener('appinstalled', h)
+}

@@ -1,0 +1,91 @@
+import { useMemo, useState } from 'react'
+import { useNavigate } from 'react-router-dom'
+import { useTranslation } from 'react-i18next'
+import { COUNTRY_CODES, GOALS, PROFILES, ZONES, countryName, flagEmoji, getPrefs, savePrefs, type Goal, type ProfileKind, type Zone } from '../lib/prefs'
+import { Flag } from '../components/Flag'
+
+const ICON: Record<ProfileKind, string> = { student: '🎓', resident: '🏠', tourist: '🌴', entrepreneur: '💼' }
+
+/** Onboarding en 4 étapes, entièrement facultatif : chaque étape peut être passée. */
+export function OnboardingPage({ editing = false, onDone }: { editing?: boolean; onDone?: () => void }) {
+  const { t, i18n } = useTranslation()
+  const nav = useNavigate()
+  const init = getPrefs()
+  const [step, setStep] = useState(0)
+  const [profile, setProfile] = useState<ProfileKind | null>(init.profile)
+  const [country, setCountry] = useState<string | null>(init.country)
+  const [goals, setGoals] = useState<Goal[]>(init.goals)
+  const [zones, setZones] = useState<Zone[]>(init.zones)
+  const [q, setQ] = useState('')
+
+  const countries = useMemo(() => {
+    const n = q.trim().toLowerCase()
+    return COUNTRY_CODES.map((c) => ({ c, name: countryName(c, i18n.language) }))
+      .filter((x) => !n || x.name.toLowerCase().includes(n))
+      .sort((a, b) => a.name.localeCompare(b.name, i18n.language))
+  }, [q, i18n.language])
+
+  const toggle = <T,>(list: T[], v: T): T[] => (list.includes(v) ? list.filter((x) => x !== v) : [...list, v])
+  function finish(skip = false) {
+    savePrefs(skip ? { onboarded: true } : { onboarded: true, profile, country, goals, zones })
+    if (onDone) onDone()
+    else nav('/', { replace: true })
+  }
+  const last = step === 3
+
+  return (
+    <div className="welcome stack" style={{ minHeight: 'auto', maxWidth: 560, margin: '0 auto', padding: '1rem' }}>
+      <div style={{ textAlign: 'center' }}><Flag width={56} className="brand-mark" /></div>
+      <p className="muted" aria-live="polite">{t('onb.step', { n: step + 1, total: 4 })}</p>
+      <h1>{t(`onb.title${step}`)}</h1>
+      <p className="muted">{t(`onb.sub${step}`)}</p>
+
+      {step === 0 && (
+        <div className="grid-cats" role="radiogroup" aria-label={t('onb.title0')}>
+          {PROFILES.map((p) => (
+            <button key={p} role="radio" aria-checked={profile === p} className={`cat${profile === p ? ' active' : ''}`} style={profile === p ? { outline: '3px solid var(--green)' } : undefined} onClick={() => setProfile(p)}>
+              <span style={{ fontSize: '1.6rem' }} aria-hidden="true">{ICON[p]}</span><span>{t(`onb.profile.${p}`)}</span>
+            </button>
+          ))}
+        </div>
+      )}
+
+      {step === 1 && (
+        <div className="stack">
+          <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={t('onb.searchCountry')} aria-label={t('onb.searchCountry')} />
+          <ul className="list" style={{ maxHeight: '45vh', overflow: 'auto' }}>
+            {countries.map(({ c, name }) => (
+              <li key={c}>
+                <button className="item" style={country === c ? { outline: '3px solid var(--green)' } : undefined} aria-pressed={country === c} onClick={() => setCountry(country === c ? null : c)}>
+                  <span className="title"><span aria-hidden="true">{flagEmoji(c)}</span> {name}</span>
+                </button>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+
+      {step === 2 && (
+        <div className="row" style={{ flexWrap: 'wrap' }}>
+          {GOALS.map((g) => (
+            <button key={g} className={`btn${goals.includes(g) ? ' primary' : ''}`} aria-pressed={goals.includes(g)} onClick={() => setGoals(toggle(goals, g))}>{t(`onb.goal.${g}`)}</button>
+          ))}
+        </div>
+      )}
+
+      {step === 3 && (
+        <div className="row" style={{ flexWrap: 'wrap' }}>
+          {ZONES.map((z) => (
+            <button key={z} className={`btn${zones.includes(z) ? ' primary' : ''}`} aria-pressed={zones.includes(z)} onClick={() => setZones(toggle(zones, z))}>{t(`onb.zone.${z}`)}</button>
+          ))}
+        </div>
+      )}
+
+      <p className="muted" style={{ fontSize: '.85rem' }}>{t('onb.privacy')}</p>
+      <div className="row spread">
+        {step > 0 ? <button className="btn" onClick={() => setStep(step - 1)}>{t('onb.back')}</button> : <button className="btn" onClick={() => finish(true)}>{editing ? t('common.cancel') : t('onb.skipAll')}</button>}
+        <button className="btn primary" onClick={() => (last ? finish() : setStep(step + 1))}>{last ? t('onb.finish') : t('onb.next')}</button>
+      </div>
+    </div>
+  )
+}

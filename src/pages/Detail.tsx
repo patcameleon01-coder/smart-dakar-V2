@@ -1,0 +1,222 @@
+import { useState, type FormEvent } from 'react'
+import { Link, useNavigate, useParams } from 'react-router-dom'
+import { useTranslation } from 'react-i18next'
+import { Icon } from '../components/Icon'
+import { TripPlanner } from '../components/TripPlanner'
+import { BackendMissing, Empty, ErrorBox, Field, Loading, Notice, StaleNotice, VerificationBadge } from '../components/Ui'
+import { useCategoryLabel } from '../components/CategoryGrid'
+import { createReport, getEstablishment } from '../lib/api'
+import { Gallery } from '../components/Gallery'
+import { PhotoUpload } from '../components/PhotoUpload'
+import { useAuth } from '../lib/auth'
+import { useFavorites } from '../lib/favorites'
+import { ageInDays, formatDate, formatXof, STALE_AFTER_DAYS, telHref, whatsappHref } from '../lib/format'
+import { directionsUrl, distanceMeters, formatDistance } from '../lib/geo'
+import { useLoaded } from '../lib/hooks'
+import { usePosition } from '../lib/position'
+import type { ReportRow } from '../lib/types'
+
+const DAYS = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'] as const
+
+function ReportForm({ establishmentId }: { establishmentId: string }) {
+  const { t } = useTranslation()
+  const { user } = useAuth()
+  const [type, setType] = useState<ReportRow['type']>('error')
+  const [message, setMessage] = useState('')
+  const [state, setState] = useState<'idle' | 'sending' | 'done' | 'error'>('idle')
+
+  if (!user) return <Notice>{t('report.loginRequired')} <Link to="/connexion">{t('auth.signin')}</Link></Notice>
+  if (state === 'done') return <Notice>{t('report.thanks')} <Link to="/signalements">{t('report.track')}</Link></Notice>
+
+  async function submit(e: FormEvent) {
+    e.preventDefault()
+    if (!user) return
+    setState('sending')
+    try {
+      await createReport({ establishmentId, userId: user.id, type, message: message.trim() })
+      setState('done')
+    } catch { setState('error') }
+  }
+
+  return (
+    <form className="stack card" onSubmit={submit}>
+      <Field id="r-type" label={t('report.type')}>
+        <select id="r-type" value={type} onChange={(e) => setType(e.target.value as ReportRow['type'])}>
+          {(['error', 'closed', 'duplicate', 'fraud', 'other'] as const).map((k) => <option key={k} value={k}>{t(`report.types.${k}`)}</option>)}
+        </select>
+      </Field>
+      <Field id="r-msg" label={t('report.message')} hint={t('report.messageHint')}>
+        <textarea id="r-msg" required minLength={5} maxLength={2000} value={message} onChange={(e) => setMessage(e.target.value)} />
+      </Field>
+      {state === 'error' && <Notice kind="bad">{t('state.error')}</Notice>}
+      <button className="btn primary" disabled={state === 'sending'}>{t('report.send')}</button>
+    </form>
+  )
+}
+
+/** État de fiabilité : pastille pleine = vérifiée, pointillée = à confirmer. */
+function Stamp({ verified, label }: { verified: boolean; label: string }) {
+  return (
+    <div className={`stamp ${verified ? 'ok' : ''}`} role="img" aria-label={label}>
+      <svg viewBox="0 0 20 20" aria-hidden="true">
+        <circle cx="10" cy="10" r="7.5" fill={verified ? '#2f7a55' : '#e2cf7a'} stroke={verified ? '#2f7a55' : '#5c6b63'} strokeWidth="1.5" strokeDasharray={verified ? '0' : '3 2'} />
+        {verified && <path d="M6.5 10.2l2.4 2.4 4.6-5" fill="none" stroke="#fff" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />}
+      </svg>
+      <span>{label}</span>
+    </div>
+  )
+}
+
+/** Mission de contribution : les informations qui manquent pour faire monter la fiche. */
+function Mission({ slug, lang, missing, done }: { slug: string; lang: 'fr' | 'en'; missing: string[]; done: number }) {
+  const L = lang === 'en'
+    ? { k: 'MISSION', h: 'Know this place? Help Dakar know itself better.', address: 'Address', phone: 'Phone', hours: 'Opening hours', photo: 'Photo' }
+    : { k: 'MISSION', h: 'Vous connaissez ce lieu ? Aidez Dakar à mieux se connaître.', address: 'Adresse', phone: 'Téléphone', hours: 'Horaires', photo: 'Photo' }
+  return (
+    <section className="mission" aria-label={L.k}>
+      <div className="row spread"><span className="mono">{L.k} · {missing.length}/4</span></div>
+      <h2>{L.h}</h2>
+      <div className="steps" aria-hidden="true">{[0, 1, 2, 3].map((i) => <span key={i} className={i < done ? 'on' : ''} />)}</div>
+      {missing.length > 0 && (
+        <div className="mission-actions">
+          {missing.map((m) => <Link key={m} className="btn" to={`/contribuer?lieu=${slug}`}><Icon name="plus" size={16} />{L[m as 'address']}</Link>)}
+        </div>
+      )}
+    </section>
+  )
+}
+
+export function Detail() {
+  const { slug = '' } = useParams()
+  const { t, i18n } = useTranslation()
+  const nav = useNavigate()
+  const { label } = useCategoryLabel()
+  const pos = usePosition()
+  const { ids, toggle } = useFavorites()
+  const res = useLoaded(() => getEstablishment(slug), [slug])
+  const [showReport, setShowReport] = useState(false)
+  const [showPhoto, setShowPhoto] = useState(false)
+  const lang = i18n.language === 'en' ? 'en' : 'fr'
+
+  if (res.loading) return <Loading />
+  if (res.error) return <ErrorBox error={res.error} onRetry={res.reload} />
+  const e = res.data
+  if (!e) return <div className="stack"><BackendMissing /><Empty>{t('detail.notFound')}</Empty><Link to="/recherche" className="btn">{t('nav.search')}</Link></div>
+
+  const NA = t('common.unknown')
+  const desc = lang === 'en' ? e.description_en ?? e.description_fr : e.description_fr ?? e.description_en
+  const dist = pos.pos && e.lat != null && e.lng != null ? formatDistance(distanceMeters(pos.pos, { lat: e.lat, lng: e.lng })) : null
+  const wa = e.whatsapp ? whatsappHref(e.whatsapp) : null
+  const priceAge = ageInDays(e.price_as_of)
+  const updatedAge = ageInDays(e.updated_at)
+  const fav = ids.has(e.id)
+  const hours = [...e.opening_hours].sort((a, b) => a.weekday - b.weekday || a.opens.localeCompare(b.opens))
+  const photos = e.photos ?? []
+  const missing = [!e.address && 'address', !e.phone && 'phone', hours.length === 0 && 'hours', photos.length === 0 && 'photo'].filter(Boolean) as string[]
+
+  async function onFav() {
+    if (!e) return
+    const r = await toggle(e.id)
+    if (r === 'login') nav('/connexion', { state: { from: `/lieu/${e.slug}` } })
+  }
+
+  return (
+    <article className="stack">
+      {res.stale && <StaleNotice savedAt={res.savedAt} />}
+      <header className="stack page-head">
+        <h1>{e.name}</h1>
+        <div className="row">
+          <span className="muted">{label(e.categories?.slug) ?? (lang === 'en' ? e.categories?.name_en : e.categories?.name_fr) ?? NA}</span>
+          <VerificationBadge status={e.verification} />
+          {e.status !== 'published' && <span className="badge warn">{t(`status.${e.status}`)}</span>}
+        </div>
+      </header>
+
+      <Stamp verified={e.verification === 'verified'} label={e.verification === 'verified' ? t('verification.verified') : t('verification.unverified')} />
+      {e.verification !== 'verified' && <Mission slug={e.slug} lang={lang} missing={missing} done={4 - missing.length} />}
+
+      <Gallery photos={photos} name={e.name} />
+
+      <div className="row actions">
+        {e.phone ? <a className="btn primary" href={telHref(e.phone)}><Icon name="phone" size={18} />{t('detail.call')}</a> : null}
+        {wa ? <a className="btn" href={wa} target="_blank" rel="noopener noreferrer"><Icon name="message" size={18} />WhatsApp</a> : null}
+        {e.lat != null && e.lng != null && (
+          <>
+            <a className="btn" href={directionsUrl({ lat: e.lat, lng: e.lng }, 'driving')} target="_blank" rel="noopener noreferrer"><Icon name="navigation" size={18} />{t('detail.directions')}</a>
+            <a className="btn" href={directionsUrl({ lat: e.lat, lng: e.lng }, 'walking')} target="_blank" rel="noopener noreferrer">{t('detail.walking')}</a>
+          </>
+        )}
+        <a className="btn" href={`https://wa.me/?text=${encodeURIComponent(`${t('now.shareText', { name: e.name, area: [e.neighborhood, e.commune].filter(Boolean).join(', ') || NA })} ${window.location.origin}/lieu/${e.slug}`)}`} target="_blank" rel="noopener noreferrer"><Icon name="message" size={18} />{t('now.share')}</a>
+        <button className="btn" aria-pressed={fav} onClick={onFav}><Icon name="heart" size={18} style={fav ? { fill: 'currentColor', color: 'var(--red)' } : undefined} />{fav ? t('detail.unfavorite') : t('detail.favorite')}</button>
+      </div>
+
+      {desc && <p>{desc}</p>}
+
+      {e.lat != null && e.lng != null && <TripPlanner dest={{ lat: e.lat, lng: e.lng, name: e.name, neighborhood: e.neighborhood, commune: e.commune }} />}
+
+      <section className="card stack" aria-labelledby="h-info">
+        <h2 id="h-info">{t('detail.info')}</h2>
+        <dl className="kv">
+          <dt>{t('detail.address')}</dt><dd>{e.address ?? NA}</dd>
+          <dt>{t('detail.area')}</dt><dd>{[e.neighborhood, e.commune].filter(Boolean).join(', ') || NA}</dd>
+          {dist && (<><dt>{t('detail.distance')}</dt><dd>{dist}</dd></>)}
+          <dt>{t('detail.phone')}</dt><dd>{e.phone ?? NA}</dd>
+          <dt>WhatsApp</dt><dd>{e.whatsapp ?? NA}</dd>
+          <dt>{t('detail.website')}</dt>
+          <dd>{e.website ? <a href={e.website} target="_blank" rel="noopener noreferrer nofollow">{e.website.replace(/^https?:\/\//, '')}</a> : NA}</dd>
+          <dt>{t('detail.payments')}</dt><dd>{e.payment_methods.length ? e.payment_methods.join(', ') : NA}</dd>
+          <dt>{t('detail.services')}</dt><dd>{e.services.length ? e.services.join(', ') : NA}</dd>
+        </dl>
+      </section>
+
+      <section className="card stack" aria-labelledby="h-hours">
+        <h2 id="h-hours">{t('detail.hours')}</h2>
+        {hours.length === 0 ? <p className="muted">{NA}</p> : (
+          <dl className="kv">
+            {hours.map((h) => (<><dt key={`d${h.id}`}>{t(`days.${DAYS[h.weekday]}`)}</dt><dd key={`v${h.id}`}>{h.opens.slice(0, 5)} – {h.closes.slice(0, 5)}</dd></>))}
+          </dl>
+        )}
+      </section>
+
+      <section className="card stack" aria-labelledby="h-price">
+        <h2 id="h-price">{t('detail.prices')}</h2>
+        {e.price_min == null ? <p className="muted">{NA}</p> : (
+          <>
+            <p><strong>{formatXof(e.price_min, i18n.language)}{e.price_max != null && e.price_max !== e.price_min ? ` – ${formatXof(e.price_max, i18n.language)}` : ''}</strong></p>
+            <p className="muted">{t('detail.priceAsOf', { date: formatDate(e.price_as_of, i18n.language) ?? NA })} {t('detail.priceDisclaimer')}</p>
+            {priceAge != null && priceAge > STALE_AFTER_DAYS && <Notice kind="warn">{t('detail.priceOld')}</Notice>}
+          </>
+        )}
+        {e.price_history.length > 0 && (
+          <table className="table">
+            <caption className="sr-only">{t('detail.priceHistory')}</caption>
+            <thead><tr><th>{t('detail.priceLabel')}</th><th>{t('detail.priceAmount')}</th><th>{t('detail.priceDate')}</th></tr></thead>
+            <tbody>{e.price_history.map((p) => <tr key={p.id}><td>{p.label}</td><td>{formatXof(p.amount, i18n.language)}</td><td>{formatDate(p.observed_on, i18n.language)}</td></tr>)}</tbody>
+          </table>
+        )}
+      </section>
+
+      <section className="card stack" aria-labelledby="h-prov">
+        <h2 id="h-prov">{t('detail.provenance')}</h2>
+        <dl className="kv">
+          <dt>{t('detail.source')}</dt><dd>{e.sources ? (e.sources.url ? <a href={e.sources.url} target="_blank" rel="noopener noreferrer">{e.sources.name}</a> : e.sources.name) : NA}</dd>
+          <dt>{t('detail.verifiedOn')}</dt><dd>{e.verification === 'verified' ? formatDate(e.verified_at, i18n.language) ?? NA : t('verification.unverified')}</dd>
+          <dt>{t('detail.updatedOn')}</dt><dd>{formatDate(e.updated_at, i18n.language) ?? NA}</dd>
+        </dl>
+        {e.verification !== 'verified' && <p className="muted">{t('detail.unverifiedNote')}</p>}
+        {updatedAge != null && updatedAge > STALE_AFTER_DAYS && <Notice kind="warn">{t('detail.oldNote')}</Notice>}
+      </section>
+
+      <section className="stack" aria-labelledby="h-fix">
+        <h2 id="h-fix">{t('detail.fix')}</h2>
+        <div className="row">
+          <button className="btn" onClick={() => setShowReport((v) => !v)} aria-expanded={showReport}><Icon name="flag" size={18} />{t('report.open')}</button>
+          <Link className="btn" to={`/contribuer?lieu=${e.slug}`}><Icon name="edit" size={18} />{t('detail.suggestEdit')}</Link>
+        </div>
+        {showReport && <ReportForm establishmentId={e.id} />}
+        <button className="btn" onClick={() => setShowPhoto((v) => !v)} aria-expanded={showPhoto}><Icon name="plus" size={18} />{t('photos.proposeTitle')}</button>
+        {showPhoto && <PhotoUpload establishmentId={e.id} />}
+      </section>
+    </article>
+  )
+}

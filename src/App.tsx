@@ -1,0 +1,86 @@
+import { lazy, Suspense, useState } from 'react'
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
+import { Layout } from './components/Layout'
+import { Loading } from './components/Ui'
+import { AuthProvider } from './lib/auth'
+import { FavoritesProvider } from './lib/favorites'
+import { PositionProvider } from './lib/position'
+import { hasChosenLang } from './i18n'
+import { Welcome } from './pages/Welcome'
+import { OnboardingPage } from './pages/Onboarding'
+import { getPrefs } from './lib/prefs'
+import { Home } from './pages/Home'
+import { SearchPage } from './pages/Search'
+import { Detail } from './pages/Detail'
+import { FavoritesPage } from './pages/Favorites'
+import { TransportPage } from './pages/Transport'
+import { LinesPage } from './pages/Lines'
+import { GuidesPage, GuidePage } from './pages/Guides'
+import { TipsPage } from './pages/Tips'
+import { EmergencyPage } from './pages/Emergency'
+import { AuthPage, NewPasswordPage } from './pages/Auth'
+import { ProfilePage } from './pages/Profile'
+import { ReportsPage } from './pages/Reports'
+import { ContributePage } from './pages/Contribute'
+import { AboutPage, PrivacyPage, TermsPage } from './pages/Legal'
+
+// Chargement différé : Leaflet, l'espace pro et l'administration n'alourdissent pas le premier affichage.
+const MapPage = lazy(() => import('./pages/MapPage').then((m) => ({ default: m.MapPage })))
+const ProPage = lazy(() => import('./pages/Pro').then((m) => ({ default: m.ProPage })))
+const NewListingPage = lazy(() => import('./pages/Pro').then((m) => ({ default: m.NewListingPage })))
+const ManageListingPage = lazy(() => import('./pages/Pro').then((m) => ({ default: m.ManageListingPage })))
+const AdminPage = lazy(() => import('./pages/Admin').then((m) => ({ default: m.AdminPage })))
+
+/** Première ouverture : onboarding facultatif, puis redirection vers l'accueil. */
+function OnboardingGate({ onDone }: { onDone: () => void }) {
+  return <OnboardingPage onDone={onDone} />
+}
+
+export default function App() {
+  const [welcomed, setWelcomed] = useState(hasChosenLang())
+  const [onboarded, setOnboarded] = useState(getPrefs().onboarded)
+  if (!welcomed) return <Welcome onDone={() => setWelcomed(true)} />
+  if (!onboarded) return <BrowserRouter><OnboardingGate onDone={() => setOnboarded(true)} /></BrowserRouter>
+  return (
+    <BrowserRouter>
+      <AuthProvider>
+        <PositionProvider>
+          <FavoritesProvider>
+            <Suspense fallback={<Loading />}>
+              <Routes>
+                <Route element={<Layout />}>
+                  <Route index element={<Home />} />
+                  <Route path="recherche" element={<SearchPage />} />
+                  <Route path="categorie/:slug" element={<SearchPage />} />
+                  <Route path="carte" element={<MapPage />} />
+                  <Route path="lieu/:slug" element={<Detail />} />
+                  <Route path="favoris" element={<FavoritesPage />} />
+                  <Route path="transports" element={<TransportPage />} />
+                  <Route path="lignes" element={<LinesPage />} />
+                  <Route path="guides" element={<GuidesPage />} />
+                  <Route path="guides/:profile" element={<GuidePage />} />
+                  <Route path="conseils" element={<TipsPage />} />
+                  <Route path="urgences" element={<EmergencyPage />} />
+                  <Route path="connexion" element={<AuthPage />} />
+                  <Route path="nouveau-mot-de-passe" element={<NewPasswordPage />} />
+                  <Route path="preferences" element={<OnboardingPage editing />} />
+                  <Route path="profil" element={<ProfilePage />} />
+                  <Route path="signalements" element={<ReportsPage />} />
+                  <Route path="contribuer" element={<ContributePage />} />
+                  <Route path="pro" element={<ProPage />} />
+                  <Route path="pro/nouvelle-fiche" element={<NewListingPage />} />
+                  <Route path="pro/fiche/:id" element={<ManageListingPage />} />
+                  <Route path="admin" element={<AdminPage />} />
+                  <Route path="confidentialite" element={<PrivacyPage />} />
+                  <Route path="conditions" element={<TermsPage />} />
+                  <Route path="a-propos" element={<AboutPage />} />
+                  <Route path="*" element={<Navigate to="/" replace />} />
+                </Route>
+              </Routes>
+            </Suspense>
+          </FavoritesProvider>
+        </PositionProvider>
+      </AuthProvider>
+    </BrowserRouter>
+  )
+}

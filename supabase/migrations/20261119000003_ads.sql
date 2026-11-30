@@ -1,0 +1,4 @@
+-- Publicités payantes (appliqué via Supabase, migration "ads_paid_placements") :
+-- tables ads + ad_rates (tarif dégressif de départ 1500/1200/1000 FCFA par jour, à ajuster),
+-- écriture uniquement via RPC admin (admin_create_ad, admin_mark_ad_paid, admin_publish_ad, admin_archive_ad),
+-- lecture publique limitée aux annonces payées, publiées et en cours.

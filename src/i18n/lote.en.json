@@ -1,0 +1,10 @@
+{
+  "now": {
+    "filter": "Open now",
+    "open": "Open",
+    "closed": "Closed",
+    "note": "Only places with known opening hours are listed. Many have none yet: help us complete them.",
+    "share": "Share on WhatsApp",
+    "shareText": "{{name}} — {{area}} · Smart Dakar"
+  }
+}

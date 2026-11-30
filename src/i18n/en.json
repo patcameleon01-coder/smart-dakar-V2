@@ -1,0 +1,472 @@
+{
+  "lang": "en",
+  "common": {
+    "unknown": "Not provided",
+    "cancel": "Cancel"
+  },
+  "nav": {
+    "home": "Home",
+    "search": "Search",
+    "map": "Map",
+    "favorites": "Favorites",
+    "profile": "Profile",
+    "signin": "Sign in",
+    "skip": "Skip to content",
+    "main": "Main navigation"
+  },
+  "state": {
+    "loading": "Loading…",
+    "error": "Something went wrong. Check your connection and try again.",
+    "retry": "Retry",
+    "empty": "No results.",
+    "offline": "You are offline: the data shown may date from your last connection.",
+    "stale": "Data saved on your device on {{date}}: it may no longer be up to date.",
+    "backendMissing": "The data service is not connected yet. The directory is unavailable until the app is configured.",
+    "demoBanner": "DEMO MODE — fictional listings, no real information."
+  },
+  "welcome": {
+    "tagline": "All of Dakar in one app: health, banks, transport, administration, tourism.",
+    "free": "Free. No account needed to browse the directory."
+  },
+  "home": {
+    "searchPlaceholder": "Pharmacy, bank, restaurant, district…",
+    "categories": "Categories",
+    "allCategories": "Explore everything",
+    "nearby": "Nearby",
+    "nearbyConsent": "To show nearby places, the app needs your location. It is only used on your device for this search and is not stored.",
+    "useMyPosition": "Use my location",
+    "nearbyEmpty": "No published listing near you yet.",
+    "landmarks": "Landmarks",
+    "landmarksCriteria": "Editorial selection by the team, independent of any payment.",
+    "landmarksEmpty": "No landmark has been selected yet.",
+    "mobility": "Getting around",
+    "mobilityMore": "Transport and routes",
+    "tips": "Practical tips",
+    "tipsMore": "All tips",
+    "emergency": "Emergency numbers",
+    "weatherOff": "Weather not configured",
+    "weatherError": "Weather unavailable"
+  },
+  "weather": {
+    "clear": "Clear sky",
+    "cloudy": "Cloudy",
+    "fog": "Fog",
+    "rain": "Rain",
+    "storm": "Thunderstorm",
+    "other": "Variable conditions"
+  },
+  "geo": {
+    "denied": "Location denied. You can re-enable it in your browser settings.",
+    "unavailable": "Location is unavailable right now.",
+    "timeout": "Location took too long.",
+    "unsupported": "Location is not available on this device."
+  },
+  "search": {
+    "title": "Search",
+    "placeholder": "Name, district, commune…",
+    "subcategories": "Subcategories",
+    "filters": "Filters",
+    "category": "Category",
+    "allCategories": "All categories",
+    "commune": "Commune",
+    "allCommunes": "All communes",
+    "distance": "Maximum distance",
+    "anyDistance": "Any",
+    "distanceNeedsPosition": "Turn on your location to filter by distance.",
+    "maxPrice": "Maximum price (FCFA)",
+    "priceHint": "Prices are indicative and dated on each listing.",
+    "seeOnMap": "See on map",
+    "empty": "No results for these criteria.",
+    "loadMore": "Load more",
+    "allInCategory": "All",
+    "neighborhood": "Neighbourhood",
+    "neighborhoodHint": "E.g. Médina, Ouakam…",
+    "note": "Only published listings are shown; the badge shows their verification level. Offline, the last saved results are flagged as such."
+  },
+  "map": {
+    "title": "Map",
+    "you": "You are here",
+    "stopSharing": "Stop sharing location",
+    "tilesUnavailable": "The map background is unavailable (network). The list still works.",
+    "details": "View listing",
+    "attribution": "Map data © OpenStreetMap contributors."
+  },
+  "detail": {
+    "notFound": "Listing not found.",
+    "call": "Call",
+    "directions": "Directions",
+    "walking": "On foot",
+    "favorite": "Add to favorites",
+    "unfavorite": "Remove from favorites",
+    "info": "Information",
+    "address": "Address",
+    "area": "District / commune",
+    "distance": "Distance",
+    "phone": "Phone",
+    "website": "Website",
+    "payments": "Payment methods",
+    "services": "Services",
+    "hours": "Opening hours",
+    "prices": "Prices",
+    "priceAsOf": "Price recorded on {{date}}.",
+    "priceDisclaimer": "Indicative price: it may have changed.",
+    "priceOld": "This price is over a year old: confirm with the business.",
+    "priceHistory": "Price history",
+    "priceLabel": "Label",
+    "priceAmount": "Amount",
+    "priceDate": "Date",
+    "provenance": "Source and verification",
+    "source": "Source",
+    "verifiedOn": "Verified on",
+    "updatedOn": "Last updated",
+    "unverifiedNote": "This listing has not been verified by the team. Confirm important details before you travel.",
+    "oldNote": "This listing has not been updated for over a year.",
+    "fix": "Spotted a mistake?",
+    "suggestEdit": "Suggest a correction"
+  },
+  "days": {
+    "sun": "Sunday",
+    "mon": "Monday",
+    "tue": "Tuesday",
+    "wed": "Wednesday",
+    "thu": "Thursday",
+    "fri": "Friday",
+    "sat": "Saturday"
+  },
+  "status": {
+    "draft": "Draft",
+    "published": "Published",
+    "archived": "Archived",
+    "closed": "Closed"
+  },
+  "verification": {
+    "verified": "Verified",
+    "unverified": "Unverified",
+    "pending": "Being verified",
+    "rejected": "Rejected"
+  },
+  "workflow": {
+    "open": "Open",
+    "in_review": "Under review",
+    "accepted": "Accepted",
+    "rejected": "Rejected"
+  },
+  "report": {
+    "open": "Report a problem",
+    "type": "Report type",
+    "message": "Description",
+    "messageHint": "Tell us what is wrong (5 characters minimum).",
+    "send": "Send",
+    "loginRequired": "Sign in to send a report.",
+    "thanks": "Thank you, your report has been sent to moderation.",
+    "track": "Track my reports",
+    "types": {
+      "error": "Incorrect information",
+      "closed": "Business closed",
+      "duplicate": "Duplicate",
+      "fraud": "Fraud or scam",
+      "other": "Other"
+    }
+  },
+  "reports": {
+    "title": "My reports and contributions",
+    "mine": "Reports",
+    "proposals": "Listing proposals and corrections",
+    "empty": "No reports.",
+    "noProposals": "No proposals.",
+    "answer": "Moderation reply"
+  },
+  "contribute": {
+    "title": "Suggest a listing",
+    "correction": "Correction",
+    "correctionOf": "Correct: {{name}}",
+    "moderationNote": "Your suggestion will be reviewed by moderation before anything is published.",
+    "submit": "Send for review",
+    "thanks": "Thank you! Your suggestion is awaiting moderation."
+  },
+  "form": {
+    "name": "Name",
+    "category": "Category",
+    "address": "Address",
+    "neighborhood": "District",
+    "commune": "Commune",
+    "phone": "Phone",
+    "website": "Website",
+    "lat": "Latitude",
+    "lng": "Longitude",
+    "coordsHelp": "Optional coordinates (e.g. 14.6928 / -17.4467). Leave empty if you don't know them.",
+    "descriptionFr": "Description (French)",
+    "descriptionEn": "Description (English)",
+    "errors": {
+      "invalid": "Invalid value.",
+      "phone": "Invalid Senegalese phone number.",
+      "url": "Invalid web address (https://…).",
+      "range": "Value outside Senegal's area.",
+      "coords": "Provide both latitude AND longitude."
+    }
+  },
+  "favorites": {
+    "loginRequired": "Sign in to save favorites synced across all your devices.",
+    "empty": "No favorites yet."
+  },
+  "transport": {
+    "title": "Transport and routes",
+    "disclaimer": "Timetables, fares and lines are only shown when they come from a reliable, dated source. Check with the operator before you leave.",
+    "routeTitle": "Go somewhere",
+    "routeHelp": "Search for a place in the directory, then open directions in your navigation app.",
+    "destination": "Destination",
+    "mode": "Travel mode",
+    "modes": {
+      "driving": "Car",
+      "walking": "On foot",
+      "transit": "Public transport"
+    }
+  },
+  "tips": {
+    "title": "Practical tips",
+    "intro": "Pointers for newcomers, students and visitors.",
+    "caution": "These tips are dated and sourced. No district is labelled \"safe\" or \"dangerous\" without reliable data.",
+    "empty": "No tips published yet.",
+    "asOf": "Information as of {{date}}"
+  },
+  "emergency": {
+    "title": "Emergency numbers",
+    "intro": "Numbers to dial in an emergency in Dakar. Each number shows where it comes from and when it was noted.",
+    "caution": "If in doubt, dial the number and confirm with the service you reach. These numbers have not yet been checked against an official text.",
+    "call": "Call {{number}}",
+    "source": "Source",
+    "consulted": "noted on {{date}}",
+    "empty": "No emergency number published yet.",
+    "fab": "Emergency"
+  },
+  "auth": {
+    "signin": "Sign in",
+    "signup": "Create an account",
+    "forgot": "Forgot password",
+    "optional": "An account is optional: the directory stays open to everyone.",
+    "name": "Display name (optional)",
+    "email": "Email address",
+    "password": "Password",
+    "passwordHint": "10 characters minimum, avoid common passwords.",
+    "sendReset": "Send link",
+    "haveAccount": "I already have an account",
+    "createAccount": "Create an account",
+    "signedUp": "Account created.",
+    "checkEmail": "Account created. Check your email to confirm your address.",
+    "resetSent": "If this address matches an account, a reset link has just been sent.",
+    "newPassword": "New password",
+    "save": "Save",
+    "passwordUpdated": "Password updated.",
+    "recoveryLinkNeeded": "Open this page from the link you received by email.",
+    "errors": {
+      "invalid": "Incorrect email or password.",
+      "exists": "An account already exists with this address.",
+      "unconfirmed": "Please confirm your email address first.",
+      "rate": "Too many attempts. Try again in a few minutes.",
+      "weak": "Password too weak (10 characters minimum)."
+    }
+  },
+  "profile": {
+    "title": "My profile",
+    "standardAccount": "Standard account",
+    "shortcuts": "Shortcuts",
+    "signout": "Sign out",
+    "delete": "Delete my account",
+    "deleteConfirmTitle": "Permanently delete your account?",
+    "deleteConfirmBody": "Your favorites, profile, reports and suggestions will be deleted. This cannot be undone. If you made a payment, contact support: it must be retained.",
+    "deleteConfirm": "Yes, delete",
+    "deleteFailed": "Deletion failed. Please try again later."
+  },
+  "settings": {
+    "title": "Settings",
+    "language": "Language",
+    "theme": "Theme",
+    "themeSystem": "System",
+    "themeLight": "Light",
+    "themeDark": "Dark",
+    "geo": "Location",
+    "geoOn": "on",
+    "geoOff": "off",
+    "offlineData": "Offline data",
+    "clearCache": "Clear",
+    "cacheCleared": "Local data erased."
+  },
+  "pro": {
+    "title": "Business space",
+    "freeRule": "The directory and essential information remain free for everyone. Professional status is an optional service to manage your listing.",
+    "pricing": "Pricing (one-time payment)",
+    "oneTime": "one-time payment, no renewal or expiry",
+    "noBoost": "Professional status does not improve ranking in results, nor the \"Verified\" badge.",
+    "myListings": "My listings",
+    "newListing": "New listing",
+    "noListings": "You have no listing yet.",
+    "manage": "Manage",
+    "viewPublic": "View public listing",
+    "payments": "Payments",
+    "noPayments": "No payments.",
+    "provider": "Provider",
+    "state": "Status",
+    "testMode": "test",
+    "draftNote": "Your listing will be created as a draft and published after moderation review.",
+    "create": "Create listing",
+    "editResets": "Any content change sets the listing back to \"unverified\" until it is verified again.",
+    "save": "Save",
+    "saved": "Listing saved.",
+    "photos": "Photos",
+    "photoRules": "JPEG, PNG or WebP, 2 MB max. Only upload photos you hold the rights to. They are moderated before display.",
+    "photoFile": "File",
+    "photoAlt": "Photo description",
+    "photoSend": "Upload photo",
+    "photoSent": "Photo sent, awaiting moderation.",
+    "photoTooLarge": "File too large (2 MB max).",
+    "photoInvalid": "File format not accepted.",
+    "statusTitle": "Professional status",
+    "noExpiry": "no expiry date",
+    "paymentsDisabled": "Online payment is not enabled yet: no payment provider is configured.",
+    "tier": "Business category",
+    "serverAmount": "The amount is set by the server according to the chosen category.",
+    "pay": "Pay",
+    "paymentPending": "Payment is being processed. Status is activated only after the provider confirms it.",
+    "paymentError": "The payment could not be started.",
+    "accountStatus": {
+      "none": "No pro status",
+      "pending_payment": "Payment pending",
+      "active": "Pro status active",
+      "suspended": "Suspended",
+      "pending_review": "Paid · awaiting validation"
+    },
+    "pendingReview": "Your payment is confirmed. An administrator must validate your account before activation. Payment does not make the listing public or \"Verified\"."
+  },
+  "admin": {
+    "title": "Administration",
+    "moderation": "moderation",
+    "forbidden": "Team access only.",
+    "none": "Nothing to process.",
+    "note": "Note",
+    "accept": "Accept",
+    "reject": "Reject",
+    "newListing": "new listing",
+    "filter": "Filter",
+    "pickSource": "Choose a source",
+    "verifyRule": "A listing can only be marked \"Verified\" with an identified source.",
+    "publish": "Publish",
+    "archive": "Archive",
+    "markClosed": "Mark closed",
+    "verify": "Verify",
+    "feature": "Feature",
+    "missing": "Missing fields",
+    "userId": "User ID (UUID)",
+    "role": "Role",
+    "grant": "Grant",
+    "revoke": "Revoke",
+    "action": "Action",
+    "entity": "Object",
+    "actor": "Actor",
+    "tabs": {
+      "stats": "Statistics",
+      "reports": "Reports",
+      "proposals": "Proposals",
+      "listings": "Listings",
+      "quality": "Quality",
+      "payments": "Payments",
+      "roles": "Roles",
+      "audit": "Audit",
+      "export": "Export",
+      "proaccounts": "Pro accounts"
+    },
+    "stats": {
+      "published": "Published listings",
+      "drafts": "Drafts",
+      "verified": "Verified listings",
+      "openReports": "Open reports",
+      "openProposals": "Open proposals"
+    },
+    "fields": {
+      "address": "address",
+      "phone": "phone",
+      "coordinates": "coordinates",
+      "commune": "commune",
+      "source": "source"
+    },
+    "filters": {
+      "draft": "Drafts",
+      "unverified": "Published, unverified",
+      "all": "All"
+    },
+    "export": {
+      "title": "Authorised data export",
+      "help": "Exports PUBLISHED listings (public fields only: no personal or payment data).",
+      "json": "Download as JSON",
+      "csv": "Download as CSV",
+      "count": "{{n}} listings exported."
+    },
+    "proHint": "A paid account is only activated after your explicit validation. The listing keeps its own publication and verification status.",
+    "validate": "Validate"
+  },
+  "legal": {
+    "privacyTitle": "Privacy",
+    "termsTitle": "Terms of use",
+    "aboutTitle": "About",
+    "reviewNeeded": "Baseline text to be reviewed by a lawyer and completed (publisher, contact, governing law) before public launch.",
+    "aboutText": "Smart Dakar is a free practical guide to Dakar. Quality and traceability of information come before quantity: each listing shows its source and verification date when they exist.",
+    "version": "Version {{v}}",
+    "privacy": {
+      "collect": {
+        "h": "Data collected",
+        "p": "Browsing the directory requires no account. If you create an account, we store your email, optional display name, favorites, reports and contributions."
+      },
+      "geo": {
+        "h": "Location",
+        "p": "Your location is requested only after your explicit action. It is used solely to compute distances and is not stored in our database."
+      },
+      "cache": {
+        "h": "On-device storage",
+        "p": "To work offline, the app keeps on your device a copy of the last listings you viewed, your language and your theme. You can erase it in Settings."
+      },
+      "rights": {
+        "h": "Your rights",
+        "p": "You can delete your account from your profile. You can request access, correction or erasure of your data through the publisher's contact."
+      },
+      "retention": {
+        "h": "Retention",
+        "p": "Account data is deleted with the account. Audit logs and payment records are kept for security and accounting obligations."
+      },
+      "processors": {
+        "h": "Providers",
+        "p": "Hosting and the database are provided by technical providers. Payments are handled by licensed providers: we do not store any card data."
+      }
+    },
+    "terms": {
+      "purpose": {
+        "h": "Purpose",
+        "p": "Smart Dakar provides practical information about Dakar. It is given for guidance only."
+      },
+      "free": {
+        "h": "Free access",
+        "p": "Browsing the directory and essential information is and remains free. Professional status is optional and gives no ranking or verification advantage."
+      },
+      "accuracy": {
+        "h": "Accuracy",
+        "p": "We strive to show the source and date of each item. Information can change: confirm important details with the business."
+      },
+      "contrib": {
+        "h": "Contributions",
+        "p": "Contributions are moderated. You confirm you only submit accurate information and photos you hold the rights to."
+      },
+      "pro": {
+        "h": "Professional status",
+        "p": "It is paid once, with no automatic renewal. It is activated only after the provider confirms the payment."
+      },
+      "liability": {
+        "h": "Liability",
+        "p": "The publisher cannot be held liable for a decision based on outdated or incorrect information despite its verification efforts."
+      }
+    }
+  },
+  "payment": {
+    "pending": "Pending",
+    "succeeded": "Succeeded",
+    "failed": "Failed",
+    "cancelled": "Cancelled"
+  }
+}

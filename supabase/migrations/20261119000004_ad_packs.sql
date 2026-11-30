@@ -1,0 +1,2 @@
+-- Forfaits publicitaires (appliqué via Supabase, migration "ad_packs_pricing") :
+-- table ad_packs (1 j = 2000, 7 j = 10000, 30 j = 30000 FCFA), ad_quote() = meilleure combinaison mois/semaine/jour ; ad_rates supprimée.

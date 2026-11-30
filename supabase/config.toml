@@ -1,0 +1,18 @@
+# Configuration Supabase CLI (développement local et déploiement des fonctions).
+project_id = "smart-dakar"
+
+[functions.payment-webhook]
+verify_jwt = false   # Wave n'envoie pas de JWT : l'authenticité repose sur la signature HMAC
+
+[functions.create-payment]
+verify_jwt = true
+
+[functions.delete-account]
+verify_jwt = true
+
+[auth]
+enable_signup = true
+minimum_password_length = 10
+
+[auth.email]
+enable_confirmations = true

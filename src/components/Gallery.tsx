@@ -1,0 +1,54 @@
+import { useEffect, useMemo, useRef, useState } from 'react'
+import { useTranslation } from 'react-i18next'
+import { signPhotoUrls } from '../lib/api'
+import type { Photo } from '../lib/types'
+
+/** Galerie publique : seules les images approuvées s'affichent. Image principale d'abord, défilement horizontal, zoom, chargement différé. */
+export function Gallery({ photos, name }: { photos: Photo[]; name: string }) {
+  const { t } = useTranslation()
+  const list = useMemo(
+    () => photos.filter((p) => p.moderation === 'accepted').sort((a, b) => Number(b.is_primary) - Number(a.is_primary) || (a.position ?? 0) - (b.position ?? 0)),
+    [photos],
+  )
+  const [urls, setUrls] = useState<Record<string, string>>({})
+  const [open, setOpen] = useState<number | null>(null)
+  const closeRef = useRef<HTMLButtonElement>(null)
+  useEffect(() => {
+    let alive = true
+    void signPhotoUrls(list.map((p) => p.storage_path)).then((u) => { if (alive) setUrls(u) })
+    return () => { alive = false }
+  }, [list])
+  useEffect(() => {
+    if (open === null) return
+    closeRef.current?.focus()
+    const k = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setOpen(null)
+      if (e.key === 'ArrowRight') setOpen((i) => (i === null ? i : (i + 1) % list.length))
+      if (e.key === 'ArrowLeft') setOpen((i) => (i === null ? i : (i - 1 + list.length) % list.length))
+    }
+    window.addEventListener('keydown', k)
+    return () => window.removeEventListener('keydown', k)
+  }, [open, list.length])
+  if (list.length === 0) return null
+  return (
+    <>
+      <div className="row" style={{ overflowX: 'auto', flexWrap: 'nowrap' }} role="list" aria-label={t('photos.gallery')}>
+        {list.map((p, i) => urls[p.storage_path] && (
+          <button key={p.id} role="listitem" onClick={() => setOpen(i)} aria-label={t('photos.zoom')} style={{ border: 0, padding: 0, background: 'none', flex: '0 0 auto' }}>
+            <img src={urls[p.storage_path]} alt={p.alt_text ?? p.caption ?? name} loading={i === 0 ? 'eager' : 'lazy'} decoding="async" width={240} height={160} style={{ borderRadius: 12, objectFit: 'cover' }} />
+          </button>
+        ))}
+      </div>
+      {open !== null && list[open] && urls[list[open].storage_path] && (
+        <div role="dialog" aria-modal="true" aria-label={name} onClick={() => setOpen(null)}
+          style={{ position: 'fixed', inset: 0, background: 'rgb(0 0 0 / .88)', zIndex: 60, display: 'grid', placeItems: 'center', padding: '1rem' }}>
+          <figure style={{ margin: 0, maxWidth: '100%', textAlign: 'center' }} onClick={(e) => e.stopPropagation()}>
+            <img src={urls[list[open].storage_path]} alt={list[open].alt_text ?? name} style={{ maxWidth: '100%', maxHeight: '80vh', borderRadius: 8 }} />
+            {list[open].caption && <figcaption style={{ color: '#fff', marginTop: '.5rem' }}>{list[open].caption}</figcaption>}
+          </figure>
+          <button ref={closeRef} className="btn" style={{ position: 'fixed', top: 12, right: 12 }} onClick={() => setOpen(null)}>{t('personal.close')}</button>
+        </div>
+      )}
+    </>
+  )
+}

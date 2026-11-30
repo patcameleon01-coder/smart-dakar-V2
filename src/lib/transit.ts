@@ -1,0 +1,115 @@
+import { supabase } from './supabase'
+import { distanceMeters } from './geo'
+
+export type Network = 'aftu' | 'dem-dikk' | 'ter' | 'brt'
+export const NETWORKS: Network[] = ['aftu', 'dem-dikk', 'ter', 'brt']
+
+export interface Point { lat: number; lng: number }
+
+export interface TripOption {
+  line_id: string
+  network: Network
+  mode: string
+  code: string
+  name: string
+  fare_fcfa: number | null
+  board_name: string | null
+  board_lat: number
+  board_lng: number
+  walk_start_m: number
+  alight_name: string | null
+  alight_lat: number
+  alight_lng: number
+  walk_end_m: number
+  stops_count: number
+  verification: 'unverified' | 'verified'
+}
+
+export interface PlaceLine {
+  line_id: string
+  network: Network
+  code: string
+  name: string
+  terminus_a: string | null
+  terminus_b: string | null
+  matched: string
+  has_geometry: boolean
+  verification: 'unverified' | 'verified'
+  source_url: string | null
+}
+
+export interface Station { network: 'ter' | 'brt'; code: string; station: string; lat: number; lng: number; dist_m: number }
+
+export interface LineRow {
+  id: string
+  network: Network
+  code: string
+  name: string
+  terminus_a: string | null
+  terminus_b: string | null
+  via: string[]
+  fare_fcfa: number | null
+  source: string
+  source_url: string | null
+  status: 'draft' | 'published' | 'rejected'
+  verification: 'unverified' | 'verified'
+}
+
+/** Facteur d'allongement entre la distance à vol d'oiseau et un trajet réel en ville (estimation, pas une mesure). */
+export const DETOUR = 1.3
+export const WALK_M_PER_MIN = 80
+
+export function walkMinutes(straightMeters: number): number {
+  return Math.max(1, Math.round((straightMeters * DETOUR) / WALK_M_PER_MIN))
+}
+
+export type Advice = 'walk' | 'transit' | 'taxi'
+
+/** Mode principal conseillé selon la distance à vol d'oiseau (seuils indicatifs). */
+export function adviceForDistance(m: number): Advice {
+  if (m <= 1200) return 'walk'
+  if (m <= 3500) return 'taxi'
+  return 'transit'
+}
+
+export function straight(a: Point, b: Point): number { return distanceMeters(a, b) }
+
+/** Libellés possibles du lieu, pour rapprocher une destination des arrêts nommés des lignes. */
+export function placeTerms(p: { neighborhood?: string | null; commune?: string | null; name?: string | null }): string[] {
+  const out = new Set<string>()
+  for (const v of [p.neighborhood, p.commune]) if (v && v.trim().length >= 4) out.add(v.trim())
+  return [...out]
+}
+
+export async function planTrip(from: Point, to: Point): Promise<TripOption[]> {
+  if (!supabase) return []
+  const { data, error } = await supabase.rpc('plan_trip', { o_lat: from.lat, o_lng: from.lng, d_lat: to.lat, d_lng: to.lng })
+  if (error) throw error
+  return (data ?? []) as TripOption[]
+}
+
+export async function linesForPlace(places: string[]): Promise<PlaceLine[]> {
+  if (!supabase || places.length === 0) return []
+  const { data, error } = await supabase.rpc('lines_for_place', { places })
+  if (error) throw error
+  return (data ?? []) as PlaceLine[]
+}
+
+export async function nearestStations(to: Point): Promise<Station[]> {
+  if (!supabase) return []
+  const { data, error } = await supabase.rpc('nearest_stations', { d_lat: to.lat, d_lng: to.lng })
+  if (error) throw error
+  return (data ?? []) as Station[]
+}
+
+export async function listLines(): Promise<LineRow[]> {
+  if (!supabase) return []
+  const { data, error } = await supabase
+    .from('transit_lines')
+    .select('id,network,code,name,terminus_a,terminus_b,via,fare_fcfa,source,source_url,status,verification')
+    .order('network').order('code')
+  if (error) throw error
+  const rows = (data ?? []) as LineRow[]
+  const num = (c: string) => { const n = parseInt(c.replace(/\D/g, ''), 10); return Number.isNaN(n) ? 1e6 : n }
+  return rows.sort((a, b) => a.network.localeCompare(b.network) || num(a.code) - num(b.code) || a.code.localeCompare(b.code))
+}
