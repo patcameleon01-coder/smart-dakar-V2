@@ -1,3 +1,4 @@
+import { requireSupabase } from '../lib/supabase'
 import { OrgMark } from '../components/OrgMark'
 import { useState, type FormEvent } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
@@ -88,6 +89,30 @@ function Mission({ slug, lang, missing, done }: { slug: string; lang: 'fr' | 'en
         </div>
       )}
     </section>
+  )
+}
+
+function HoldButton({ id, name }: { id: string; name: string }) {
+  const { isAdmin } = useAuth()
+  const { i18n } = useTranslation()
+  const en = i18n.language === 'en'
+  const [state, setState] = useState<'idle' | 'busy' | 'done' | 'error'>('idle')
+  const [err, setErr] = useState('')
+  if (!isAdmin) return null
+  async function hold() {
+    if (!window.confirm(en ? `Hide « ${name} » until payment?` : `Masquer « ${name} » jusqu'au paiement ?`)) return
+    setState('busy')
+    const { error } = await requireSupabase().rpc('set_payment_hold', { p_id: id, p_note: null })
+    if (error) { setErr(error.message); setState('error') } else setState('done')
+  }
+  return (
+    <div className="card stack">
+      <strong>{en ? 'Admin' : 'Administration'}</strong>
+      {state === 'done'
+        ? <p className="muted">{en ? 'Hidden. Publish it again from Admin → Awaiting payment.' : 'Fiche masquée. Republiez-la depuis Admin → En attente de paiement.'}</p>
+        : <button className="btn danger" disabled={state === 'busy'} onClick={() => void hold()}>{en ? 'Put on hold until payment' : 'Mettre en attente de paiement'}</button>}
+      {state === 'error' && <p className="muted">{err}</p>}
+    </div>
   )
 }
 
@@ -240,6 +265,7 @@ export function Detail() {
         </div>
         {showReport && <ReportForm establishmentId={e.id} />}
         <button className="btn" onClick={() => setShowPhoto((v) => !v)} aria-expanded={showPhoto}><Icon name="plus" size={18} />{t('photos.proposeTitle')}</button>
+        <HoldButton id={e.id} name={e.name} />
         {showPhoto && <div id="photo-upload"><p className="muted">{t('ui.addFirstSub')}</p><PhotoUpload establishmentId={e.id} /></div>}
       </section>
     </article>
