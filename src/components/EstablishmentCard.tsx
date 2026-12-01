@@ -8,7 +8,7 @@ import { formatDistance } from '../lib/geo'
 import { TOP_ICON_BY_SLUG } from '../lib/categories'
 import type { OpenResult } from '../lib/openSearch'
 
-export function EstablishmentCard({ e, categoryLabel }: { e: OpenResult; categoryLabel?: string }) {
+export function EstablishmentCard({ e, categoryLabel, variant = 'row' }: { e: OpenResult; categoryLabel?: string; variant?: 'row' | 'tile' }) {
   const { t } = useTranslation()
   const { ids, toggle } = useFavorites()
   const nav = useNavigate()
@@ -19,6 +19,29 @@ export function EstablishmentCard({ e, categoryLabel }: { e: OpenResult; categor
     try { navigator.vibrate?.(10) } catch { /* retour haptique facultatif, après action volontaire */ }
     const r = await toggle(e.id)
     if (r === 'login') nav('/connexion', { state: { from: `/lieu/${e.slug}` } })
+  }
+
+  const icon = wantsOrgMark(e.category_slug) ? <OrgMark name={e.name} categorySlug={e.category_slug} /> : <Icon name={TOP_ICON_BY_SLUG[e.category_slug] ?? 'map-pin'} size={26} />
+  const favBtn = (
+    <button className="btn small icon fav" onClick={onFav} aria-pressed={fav} aria-label={fav ? t('detail.unfavorite') : t('detail.favorite')}>
+      <Icon name="heart" size={18} style={fav ? { fill: 'currentColor', color: 'var(--red)' } : undefined} />
+    </button>
+  )
+
+  if (variant === 'tile') {
+    return (
+      <li className="tile">
+        <Link to={`/lieu/${e.slug}`} className="tile-media" aria-label={e.name}>{icon}</Link>
+        {favBtn}
+        {e.is_open != null && <span className={`badge tile-badge ${e.is_open ? 'ok' : 'bad'}`}>{e.is_open ? t('now.open') : t('now.closed')}</span>}
+        <Link to={`/lieu/${e.slug}`} className="tile-name">{e.name}</Link>
+        <span className="tile-meta">{[e.neighborhood ?? e.commune ?? categoryLabel].filter(Boolean).join('') || t('common.unknown')}</span>
+        <div className="tile-foot">
+          <strong>{dist ?? '—'}</strong>
+          <Link to={`/lieu/${e.slug}`} className="tile-go" aria-label={e.name}><Icon name="navigation" size={16} /></Link>
+        </div>
+      </li>
+    )
   }
 
   return (

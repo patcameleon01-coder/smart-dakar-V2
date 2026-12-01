@@ -12,6 +12,8 @@ import lotbFr from './lotb.fr.json'
 import lotbEn from './lotb.en.json'
 import loteFr from './lote.fr.json'
 import loteEn from './lote.en.json'
+import lotfFr from './lotf.fr.json'
+import lotfEn from './lotf.en.json'
 import type { Lang } from '../lib/types'
 
 export const LANG_KEY = 'sd:lang'
@@ -35,7 +37,7 @@ export function setLang(lang: Lang): void {
 }
 
 void i18n.use(initReactI18next).init({
-  resources: { fr: { translation: { ...fr, ...transitFr, ...lotaFr, ...lotdFr, ...lotbFr, ...loteFr } }, en: { translation: { ...en, ...transitEn, ...lotaEn, ...lotdEn, ...lotbEn, ...loteEn } } },
+  resources: { fr: { translation: { ...fr, ...transitFr, ...lotaFr, ...lotdFr, ...lotbFr, ...loteFr, ...lotfFr } }, en: { translation: { ...en, ...transitEn, ...lotaEn, ...lotdEn, ...lotbEn, ...loteEn, ...lotfEn } } },
   lng: detectLang(),
   fallbackLng: 'fr',
   interpolation: { escapeValue: false }, // React échappe déjà

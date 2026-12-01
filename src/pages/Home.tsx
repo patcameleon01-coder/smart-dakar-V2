@@ -53,10 +53,7 @@ function Clock() {
   const { i18n } = useTranslation()
   const c = formatClock(useNow(15_000), i18n.language)
   return (
-    <div>
-      <div style={{ fontSize: '1.9rem', fontWeight: 800 }}>{c.time}</div>
-      <div className="muted" style={{ textTransform: 'capitalize' }}>{c.date} · Dakar</div>
-    </div>
+    <span className="meta-chip"><Icon name="clock" size={14} />{c.time}<span className="sr-only"> · {c.date}</span></span>
   )
 }
 
@@ -73,15 +70,8 @@ function WeatherBox() {
     )
     return () => ac.abort()
   }, [])
-  if (state === 'off') return <div className="muted">{t('home.weatherOff')}</div>
-  if (state === 'loading') return <div className="muted">{t('state.loading')}</div>
-  if (state === 'error' || !w) return <div className="muted">{t('home.weatherError')}</div>
-  return (
-    <div style={{ textAlign: 'right' }}>
-      <div style={{ fontSize: '1.9rem', fontWeight: 800 }}>{Math.round(w.tempC)}°C</div>
-      <div className="muted">{t(`weather.${weatherKey(w.code)}`)}</div>
-    </div>
-  )
+  if (state !== 'ok' || !w) return null
+  return <span className="meta-chip" title={t(`weather.${weatherKey(w.code)}`)}><Icon name="sun" size={14} />{Math.round(w.tempC)}°C<span className="sr-only"> · {t(`weather.${weatherKey(w.code)}`)}</span></span>
 }
 
 export function Home() {
@@ -93,7 +83,7 @@ export function Home() {
   const featured = useLoaded(listFeatured, [])
   const tips = useLoaded(listTips, [])
   const nearby = useLoaded(
-    () => (pos.pos ? searchEstablishments({ lat: pos.pos.lat, lng: pos.pos.lng, pageSize: 5 }) : Promise.resolve({ data: [], stale: false })),
+    () => (pos.pos ? searchEstablishments({ lat: pos.pos.lat, lng: pos.pos.lng, pageSize: 6 }) : Promise.resolve({ data: [], stale: false })),
     [pos.pos?.lat, pos.pos?.lng],
   )
 
@@ -105,31 +95,28 @@ export function Home() {
   return (
     <div className="stack">
       <BackendMissing />
-      <section className="hero stack" aria-label="Smart Dakar">
-        <div className="row spread"><Clock /><WeatherBox /></div>
-        <form className="searchbar" role="search" onSubmit={submit}>
-          <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={t('home.searchPlaceholder')} aria-label={t('home.searchPlaceholder')} />
-          <button className="btn primary" type="submit"><Icon name="search" size={18} /><span className="sr-only">{t('nav.search')}</span></button>
-        </form>
-      </section>
+      <header className="home-head">
+        <div className="home-hello">
+          <span>{t('ui.hello')}</span>
+          <strong><Icon name="map-pin" size={16} />{t('ui.location')}</strong>
+        </div>
+        <div className="home-meta"><Clock /><WeatherBox /></div>
+      </header>
+      <form className="searchbar search-pill" role="search" onSubmit={submit}>
+        <Icon name="search" size={20} className="search-ico" />
+        <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={t('ui.searchPh')} aria-label={t('home.searchPlaceholder')} />
+        <button className="btn primary search-go" type="submit" aria-label={t('nav.search')}><Icon name="list" size={18} /></button>
+      </form>
 
-      <Personal />
-
-      <DailyDiscovery />
-
-      <AdBanner />
-      <InstallButton />
-
-      <Link to="/urgences" className="btn danger"><Icon name="phone" size={18} />{t('home.emergency')}</Link>
+      <DailyDiscovery variant="banner" />
 
       <section aria-labelledby="h-cats" className="stack">
-        <h2 id="h-cats">{t('home.categories')}</h2>
-        <CategoryGrid limit={6} />
-        <Link to="/recherche" className="btn">{t('home.allCategories')}</Link>
+        <div className="section-head"><h2 id="h-cats">{t('home.categories')}</h2><Link to="/recherche">{t('ui.seeAll')} ›</Link></div>
+        <CategoryGrid variant="pills" />
       </section>
 
       <section aria-labelledby="h-near" className="stack">
-        <h2 id="h-near">{t('home.nearby')}</h2>
+        <div className="section-head"><h2 id="h-near">{t('ui.nearbyTitle')}</h2><Link to="/carte">{t('ui.seeAll')} ›</Link></div>
         {pos.status === 'idle' && (
           <div className="card stack">
             <p className="muted">{t('home.nearbyConsent')}</p>
@@ -141,12 +128,18 @@ export function Home() {
           <div className="banner warn" role="alert">{t(`geo.${pos.status}`)} <button className="btn small" onClick={() => void pos.request()}>{t('state.retry')}</button></div>
         )}
         {pos.status === 'granted' && (nearby.loading ? <Loading /> : nearby.error ? <ErrorBox error={nearby.error} onRetry={nearby.reload} /> : nearby.data && nearby.data.length > 0
-          ? <ul className="list">{nearby.data.map((e) => <EstablishmentCard key={e.id} e={e} categoryLabel={label(e.category_slug)} />)}</ul>
+          ? <ul className="tiles">{nearby.data.map((e) => <EstablishmentCard key={e.id} e={e} variant="tile" categoryLabel={label(e.category_slug)} />)}</ul>
           : <Empty>{t('home.nearbyEmpty')}</Empty>)}
       </section>
 
+      <AdBanner />
+      <Personal />
+      <InstallButton />
+
+      <Link to="/urgences" className="btn danger"><Icon name="phone" size={18} />{t('home.emergency')}</Link>
+
       <section aria-labelledby="h-feat" className="stack">
-        <h2 id="h-feat">{t('home.landmarks')}</h2>
+        <div className="section-head"><h2 id="h-feat">{t('home.landmarks')}</h2><Link to="/recherche">{t('ui.seeAll')} ›</Link></div>
         <p className="muted">{t('home.landmarksCriteria')}</p>
         {featured.stale && <StaleNotice savedAt={featured.savedAt} />}
         {featured.loading ? <Loading /> : featured.error ? <ErrorBox error={featured.error} onRetry={featured.reload} /> : featured.data && featured.data.length > 0
@@ -155,7 +148,7 @@ export function Home() {
       </section>
 
       <section aria-labelledby="h-mob" className="stack">
-        <h2 id="h-mob">{t('home.mobility')}</h2>
+        <div className="section-head"><h2 id="h-mob">{t('home.mobility')}</h2><Link to="/lignes">{t('ui.lines')} ›</Link></div>
         <div className="grid-cats">
           {['ter', 'brt', 'dakar-dem-dikk', 'aftu'].map((s) => (
             <Link key={s} className="cat" to={`/categorie/${s}`}><Icon name="bus" size={24} /><span>{label(s) ?? s}</span></Link>

@@ -263,3 +263,9 @@ data/seed/sante-2026-11-15.csv OK. Autres thèmes fait (18-19/11, dpl_ELmDC1iC7M
 - Base : migration `admin_validation_queue` (file triée par complétude) + `admin_verify_many` (appliquée sur Supabase).
 - Code : src/components/ValidationAdmin.tsx, api.ts (adminValidationQueue, adminVerifyMany), onglet « Validation » dans Admin.tsx. Build OK, tests OK (sauf l'ancien test i18n admin.export.*).
 - À faire : déployer. L'envoi fichier par fichier via le connecteur Vercel est trop lourd et a produit des déploiements incomplets (échecs de build, la production n'a pas bougé). Solution proposée : pousser le dépôt sur GitHub et relier le projet Vercel pour des déploiements automatiques.
+
+
+## 01/12/2026 — Design « Basket » (style Daily Basket, couleurs du Sénégal)
+- Poppins remplace Archivo/IBM Plex Mono ; src/styles/basket.css chargé après atlas.css (habillage seul).
+- Nouveaux écrans : démarrage (logo + chargement), 2 écrans d'introduction avec illustrations SVG originales (Illustrations.tsx), connexion à onglets + « Continuer sans compte », accueil (recherche, bandeau découverte du jour, catégories en pastilles, grille « Près de vous »), fiche avec en-tête visuel et barre Appeler/Itinéraire, nav basse avec bouton Carte central.
+- Textes : i18n/lotf.{fr,en}.json. Pas de connexion par SMS ni Google/Apple/Facebook (fournisseurs non configurés dans Supabase).

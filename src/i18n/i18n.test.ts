@@ -14,9 +14,11 @@ import lotbFr from './lotb.fr.json'
 import lotbEn from './lotb.en.json'
 import loteFr from './lote.fr.json'
 import loteEn from './lote.en.json'
+import lotfFr from './lotf.fr.json'
+import lotfEn from './lotf.en.json'
 
-const fr = { ...frBase, ...transitFr, ...lotaFr, ...lotdFr, ...lotbFr, ...loteFr }
-const en = { ...enBase, ...transitEn, ...lotaEn, ...lotdEn, ...lotbEn, ...loteEn }
+const fr = { ...frBase, ...transitFr, ...lotaFr, ...lotdFr, ...lotbFr, ...loteFr, ...lotfFr }
+const en = { ...enBase, ...transitEn, ...lotaEn, ...lotdEn, ...lotbEn, ...loteEn, ...lotfEn }
 
 function flatten(o: unknown, prefix = ''): string[] {
   if (Array.isArray(o)) return [prefix]

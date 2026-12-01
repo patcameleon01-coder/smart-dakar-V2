@@ -21,7 +21,7 @@ export function Layout() {
   const nav = [
     { to: '/', icon: 'home', label: t('nav.home'), end: true },
     { to: '/recherche', icon: 'search', label: t('nav.search') },
-    { to: '/carte', icon: 'map', label: t('nav.map') },
+    { to: '/carte', icon: 'map', label: t('nav.map'), center: true },
     { to: '/favoris', icon: 'heart', label: t('nav.favorites') },
     { to: user ? '/profil' : '/connexion', icon: 'user', label: user ? t('nav.profile') : t('nav.signin') },
   ]
@@ -38,14 +38,14 @@ export function Layout() {
       {!backendConfigured && config.demoData && <div className="banner demo" role="status" style={{ margin: '0.5rem 1rem 0' }}>{t('state.demoBanner')}</div>}
       <main id="main" className="main"><Outlet /></main>
       {showFab && (
-        <Link to="/urgences" className="fab-sos" aria-label={t('emergency.fab')} onClick={() => { try { navigator.vibrate?.(12) } catch { /* retour haptique facultatif */ } }}>
+        <Link to="/urgences" className={`fab-sos${pathname.startsWith('/lieu/') ? ' raised' : ''}`} aria-label={t('emergency.fab')} onClick={() => { try { navigator.vibrate?.(12) } catch { /* retour haptique facultatif */ } }}>
           <Icon name="phone" size={20} /><span>{t('emergency.fab')}</span>
         </Link>
       )}
       <nav className="bottomnav" aria-label={t('nav.main')}>
         {nav.map((n) => (
-          <NavLink key={n.to} to={n.to} end={n.end}>
-            <Icon name={n.icon} /><span>{n.label}</span>
+          <NavLink key={n.to} to={n.to} end={n.end} className={n.center ? 'nav-center' : undefined}>
+            {n.center ? <span className="nav-bubble"><Icon name={n.icon} /></span> : <Icon name={n.icon} />}<span>{n.label}</span>
           </NavLink>
         ))}
       </nav>

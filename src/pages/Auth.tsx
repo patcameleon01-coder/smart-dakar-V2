@@ -1,5 +1,6 @@
+import { Flag } from '../components/Flag'
 import { useEffect, useState, type FormEvent } from 'react'
-import { Navigate, useLocation, useNavigate } from 'react-router-dom'
+import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { Field, Notice } from '../components/Ui'
 import { useAuth } from '../lib/auth'
@@ -64,9 +65,18 @@ export function AuthPage() {
   }
 
   return (
-    <div className="stack">
-      <h1>{mode === 'signin' ? t('auth.signin') : mode === 'signup' ? t('auth.signup') : t('auth.forgot')}</h1>
-      <p className="muted">{t('auth.optional')}</p>
+    <div className="stack auth">
+      <header className="auth-head">
+        <div className="auth-mark"><Flag width={56} className="brand-mark" /></div>
+        <h1>{mode === 'forgot' ? t('auth.forgot') : t('ui.welcomeBack')}</h1>
+        <p className="muted">{mode === 'forgot' ? t('auth.optional') : t('ui.welcomeSub')}</p>
+      </header>
+      {mode !== 'forgot' && (
+        <div className="auth-tabs" role="tablist">
+          <button role="tab" aria-selected={mode === 'signin'} className={mode === 'signin' ? 'on' : ''} onClick={() => { setMode('signin'); setMsg(null) }}>{t('ui.tabSignin')}</button>
+          <button role="tab" aria-selected={mode === 'signup'} className={mode === 'signup' ? 'on' : ''} onClick={() => { setMode('signup'); setMsg(null) }}>{t('ui.tabSignup')}</button>
+        </div>
+      )}
       <form className="stack card" onSubmit={submit}>
         {mode === 'signup' && (
           <Field id="a-name" label={t('auth.name')}><input id="a-name" autoComplete="name" maxLength={80} value={name} onChange={(e) => setName(e.target.value)} /></Field>
@@ -80,13 +90,12 @@ export function AuthPage() {
           </Field>
         )}
         {msg && <Notice kind={msg.kind}>{msg.text}</Notice>}
-        <button className="btn primary" disabled={busy}>{mode === 'signin' ? t('auth.signin') : mode === 'signup' ? t('auth.signup') : t('auth.sendReset')}</button>
+        <button className="btn primary block" disabled={busy}>{mode === 'signin' ? t('auth.signin') : mode === 'signup' ? t('auth.signup') : t('auth.sendReset')}</button>
+        {mode === 'signin' && <button type="button" className="linkbtn" onClick={() => { setMode('forgot'); setMsg(null) }}>{t('auth.forgot')}</button>}
+        {mode === 'forgot' && <button type="button" className="linkbtn" onClick={() => { setMode('signin'); setMsg(null) }}>{t('auth.haveAccount')}</button>}
       </form>
-      <div className="row">
-        {mode !== 'signin' && <button className="btn small" onClick={() => { setMode('signin'); setMsg(null) }}>{t('auth.haveAccount')}</button>}
-        {mode !== 'signup' && <button className="btn small" onClick={() => { setMode('signup'); setMsg(null) }}>{t('auth.createAccount')}</button>}
-        {mode === 'signin' && <button className="btn small" onClick={() => { setMode('forgot'); setMsg(null) }}>{t('auth.forgot')}</button>}
-      </div>
+      <Link to="/" className="btn block">{t('ui.guest')}</Link>
+      <p className="muted auth-legal">{t('auth.optional')} <Link to="/conditions">{t('legal.termsTitle')}</Link> · <Link to="/confidentialite">{t('legal.privacyTitle')}</Link></p>
     </div>
   )
 }

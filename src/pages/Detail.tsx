@@ -2,6 +2,7 @@ import { OrgMark } from '../components/OrgMark'
 import { useState, type FormEvent } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
+import { TOP_ICON_BY_SLUG } from '../lib/categories'
 import { Icon } from '../components/Icon'
 import { TripPlanner } from '../components/TripPlanner'
 import { BackendMissing, Empty, ErrorBox, Field, Loading, Notice, StaleNotice, VerificationBadge } from '../components/Ui'
@@ -124,6 +125,11 @@ export function Detail() {
   return (
     <article className="stack">
       {res.stale && <StaleNotice savedAt={res.savedAt} />}
+      {photos.length === 0 && (
+        <div className="detail-hero" aria-hidden="true">
+          <span className="detail-hero-ico"><Icon name={TOP_ICON_BY_SLUG[e.categories?.slug ?? ''] ?? 'map-pin'} size={44} /></span>
+        </div>
+      )}
       <header className="stack page-head">
         <h1>{e.categories?.slug === 'ambassades' && <><OrgMark name={e.name} categorySlug="ambassades" />{' '}</>}{e.name}</h1>
         <div className="row">
@@ -138,15 +144,15 @@ export function Detail() {
 
       <Gallery photos={photos} name={e.name} />
 
+      {(e.phone || (e.lat != null && e.lng != null)) && (
+        <div className="detail-cta">
+          {e.phone ? <a className="btn" href={telHref(e.phone)}><Icon name="phone" size={18} />{t('detail.call')}</a> : null}
+          {e.lat != null && e.lng != null && <a className="btn primary" href={directionsUrl({ lat: e.lat, lng: e.lng }, 'driving')} target="_blank" rel="noopener noreferrer"><Icon name="navigation" size={18} />{t('detail.directions')}</a>}
+        </div>
+      )}
       <div className="row actions">
-        {e.phone ? <a className="btn primary" href={telHref(e.phone)}><Icon name="phone" size={18} />{t('detail.call')}</a> : null}
         {wa ? <a className="btn" href={wa} target="_blank" rel="noopener noreferrer"><Icon name="message" size={18} />WhatsApp</a> : null}
-        {e.lat != null && e.lng != null && (
-          <>
-            <a className="btn" href={directionsUrl({ lat: e.lat, lng: e.lng }, 'driving')} target="_blank" rel="noopener noreferrer"><Icon name="navigation" size={18} />{t('detail.directions')}</a>
-            <a className="btn" href={directionsUrl({ lat: e.lat, lng: e.lng }, 'walking')} target="_blank" rel="noopener noreferrer">{t('detail.walking')}</a>
-          </>
-        )}
+        {e.lat != null && e.lng != null && <a className="btn" href={directionsUrl({ lat: e.lat, lng: e.lng }, 'walking')} target="_blank" rel="noopener noreferrer">{t('detail.walking')}</a>}
         <a className="btn" href={`https://wa.me/?text=${encodeURIComponent(`${t('now.shareText', { name: e.name, area: [e.neighborhood, e.commune].filter(Boolean).join(', ') || NA })} ${window.location.origin}/lieu/${e.slug}`)}`} target="_blank" rel="noopener noreferrer"><Icon name="message" size={18} />{t('now.share')}</a>
         <button className="btn" aria-pressed={fav} onClick={onFav}><Icon name="heart" size={18} style={fav ? { fill: 'currentColor', color: 'var(--red)' } : undefined} />{fav ? t('detail.unfavorite') : t('detail.favorite')}</button>
       </div>

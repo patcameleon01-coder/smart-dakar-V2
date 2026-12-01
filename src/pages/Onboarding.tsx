@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next'
 import { COUNTRY_CODES, GOALS, PROFILES, ZONES, countryName, getPrefs, savePrefs, type Goal, type ProfileKind, type Zone } from '../lib/prefs'
 import { Flag } from '../components/Flag'
 import { CountryFlag } from '../components/CountryFlag'
+import { BusIllustration, CityIllustration } from '../components/Illustrations'
 
 const ICON: Record<ProfileKind, string> = { student: '🎓', resident: '🏠', tourist: '🌴', entrepreneur: '💼' }
 
@@ -13,6 +14,7 @@ export function OnboardingPage({ editing = false, onDone }: { editing?: boolean;
   const nav = useNavigate()
   const init = getPrefs()
   const [step, setStep] = useState(0)
+  const [intro, setIntro] = useState(editing ? 2 : 0)
   const [profile, setProfile] = useState<ProfileKind | null>(init.profile)
   const [country, setCountry] = useState<string | null>(init.country)
   const [goals, setGoals] = useState<Goal[]>(init.goals)
@@ -34,10 +36,30 @@ export function OnboardingPage({ editing = false, onDone }: { editing?: boolean;
   }
   const last = step === 3
 
+  // Deux écrans d'introduction (première ouverture uniquement), puis les préférences facultatives.
+  if (intro < 2) {
+    const Illu = intro === 0 ? CityIllustration : BusIllustration
+    const k = intro === 0 ? 'intro1' : 'intro2'
+    return (
+      <div className="intro">
+        <div className="intro-top"><button className="linkbtn" onClick={() => setIntro(2)}>{t('ui.skip')}</button></div>
+        <div className="intro-body">
+          <h1><span>{t(`ui.${k}t1`)}</span><br />{t(`ui.${k}t2`)}</h1>
+          <p className="muted">{t(`ui.${k}`)}</p>
+          <div className="intro-illu"><Illu size={280} /></div>
+        </div>
+        <div className="intro-foot stack">
+          <div className="dots" role="img" aria-label={t('onb.step', { n: intro + 1, total: 2 })}>{[0, 1].map((i) => <i key={i} className={i === intro ? 'on' : ''} />)}</div>
+          <button className="btn primary block" onClick={() => setIntro(intro + 1)}>{intro === 0 ? t('ui.next') : t('ui.start')}</button>
+        </div>
+      </div>
+    )
+  }
+
   return (
-    <div className="welcome stack" style={{ minHeight: 'auto', maxWidth: 560, margin: '0 auto', padding: '1rem' }}>
+    <div className="welcome onb stack" style={{ minHeight: 'auto', maxWidth: 560, margin: '0 auto', padding: '1rem' }}>
       <div style={{ textAlign: 'center' }}><Flag width={56} className="brand-mark" /></div>
-      <p className="muted" aria-live="polite">{t('onb.step', { n: step + 1, total: 4 })}</p>
+      <div className="dots" role="img" aria-live="polite" aria-label={t('onb.step', { n: step + 1, total: 4 })}>{[0, 1, 2, 3].map((i) => <i key={i} className={i === step ? 'on' : ''} />)}</div>
       <h1>{t(`onb.title${step}`)}</h1>
       <p className="muted">{t(`onb.sub${step}`)}</p>
 

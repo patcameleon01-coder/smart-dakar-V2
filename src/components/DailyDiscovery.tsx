@@ -1,18 +1,35 @@
+import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { EstablishmentCard } from './EstablishmentCard'
 import { useCategoryLabel } from './CategoryGrid'
+import { CityIllustration } from './Illustrations'
 import { searchEstablishments } from '../lib/api'
 import { dayIndex } from '../lib/guides'
 import { useLoaded } from '../lib/hooks'
 
 /** « La découverte du jour » : une fiche publiée, choisie par rotation quotidienne. Jamais payante ni sponsorisée. */
-export function DailyDiscovery() {
+export function DailyDiscovery({ variant = 'list' }: { variant?: 'list' | 'banner' }) {
   const { t } = useTranslation()
   const { label } = useCategoryLabel()
   const r = useLoaded(() => searchEstablishments({ pageSize: 50 }), [])
   const list = r.data ?? []
   if (r.loading || r.error || list.length === 0) return null
   const e = list[dayIndex() % list.length]
+  if (variant === 'banner') {
+    const where = [label(e.category_slug), e.neighborhood ?? e.commune].filter(Boolean).join(' · ')
+    return (
+      <section className="promo" aria-labelledby="h-daily">
+        <div className="promo-text">
+          <span className="promo-kicker" id="h-daily">{t('guides.daily')}</span>
+          <strong className="promo-title">{e.name}</strong>
+          {where && <span className="promo-sub">{where}</span>}
+          <Link to={`/lieu/${e.slug}`} className="btn promo-btn">{t('ui.see')} ›</Link>
+        </div>
+        <div className="promo-illu"><CityIllustration size={150} /></div>
+        <p className="sr-only">{t('guides.dailyNote')}</p>
+      </section>
+    )
+  }
   return (
     <section className="stack" aria-labelledby="h-daily">
       <h2 id="h-daily">{t('guides.daily')}</h2>

@@ -17,10 +17,22 @@ export function useCategoryLabel() {
   return { label, categories: cats.data ?? [], loading: cats.loading }
 }
 
-export function CategoryGrid({ limit }: { limit?: number }) {
+export function CategoryGrid({ limit, variant = 'grid' }: { limit?: number; variant?: 'grid' | 'pills' }) {
   const { i18n } = useTranslation()
   const { categories } = useCategoryLabel()
   const tops = categories.filter((c) => !c.parent_id).slice(0, limit)
+  if (variant === 'pills') {
+    return (
+      <div className="cat-pills">
+        {tops.map((c) => (
+          <Link key={c.slug} to={`/categorie/${c.slug}`} className="cat-pill">
+            <span className="cat-pill-ico"><Icon name={c.icon} size={24} /></span>
+            <span>{i18n.language === 'en' ? c.name_en : c.name_fr}</span>
+          </Link>
+        ))}
+      </div>
+    )
+  }
   return (
     <div className="grid-cats">
       {tops.map((c) => (
