@@ -8,7 +8,7 @@ import { TripPlanner } from '../components/TripPlanner'
 import { BackendMissing, Empty, ErrorBox, Field, Loading, Notice, StaleNotice, VerificationBadge } from '../components/Ui'
 import { useCategoryLabel } from '../components/CategoryGrid'
 import { createReport, getEstablishment } from '../lib/api'
-import { Gallery } from '../components/Gallery'
+import { Gallery, PhotoHero, hasAcceptedPhoto } from '../components/Gallery'
 import { PhotoUpload } from '../components/PhotoUpload'
 import { useAuth } from '../lib/auth'
 import { useFavorites } from '../lib/favorites'
@@ -125,7 +125,7 @@ export function Detail() {
   return (
     <article className="stack">
       {res.stale && <StaleNotice savedAt={res.savedAt} />}
-      {photos.length === 0 && (
+      {hasAcceptedPhoto(photos) ? <PhotoHero photos={photos} name={e.name} /> : (
         <div className="detail-hero" aria-hidden="true">
           <span className="detail-hero-ico"><Icon name={TOP_ICON_BY_SLUG[e.categories?.slug ?? ''] ?? 'map-pin'} size={44} /></span>
         </div>
@@ -142,7 +142,7 @@ export function Detail() {
       <Stamp verified={e.verification === 'verified'} label={e.verification === 'verified' ? t('verification.verified') : t('verification.unverified')} />
       {e.verification !== 'verified' && <Mission slug={e.slug} lang={lang} missing={missing} done={4 - missing.length} />}
 
-      <Gallery photos={photos} name={e.name} />
+      <Gallery photos={photos} name={e.name} skipFirst />
 
       {(e.phone || (e.lat != null && e.lng != null)) && (
         <div className="detail-cta">

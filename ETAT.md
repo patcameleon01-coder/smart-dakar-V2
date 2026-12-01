@@ -269,3 +269,5 @@ data/seed/sante-2026-11-15.csv OK. Autres thèmes fait (18-19/11, dpl_ELmDC1iC7M
 - Poppins remplace Archivo/IBM Plex Mono ; src/styles/basket.css chargé après atlas.css (habillage seul).
 - Nouveaux écrans : démarrage (logo + chargement), 2 écrans d'introduction avec illustrations SVG originales (Illustrations.tsx), connexion à onglets + « Continuer sans compte », accueil (recherche, bandeau découverte du jour, catégories en pastilles, grille « Près de vous »), fiche avec en-tête visuel et barre Appeler/Itinéraire, nav basse avec bouton Carte central.
 - Textes : i18n/lotf.{fr,en}.json. Pas de connexion par SMS ni Google/Apple/Facebook (fournisseurs non configurés dans Supabase).
+
+- 01/12/2026 : photos libres Wikimedia Commons (lot test monuments/musées/plages) : 14 fiches, photos en attente (moderation open) à valider dans Admin → Images. storage_path = URL thumb.wikimedia.org (+ ?sd=id pour l unicité), affichée sans signature (isFreeLicensePhoto), CSP img-src élargie à upload/thumb.wikimedia.org, crédit auteur + licence en légende (PhotoHero sur la fiche).

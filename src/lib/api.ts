@@ -151,11 +151,17 @@ export async function listTips(): Promise<Loaded<Tip[]>> {
 }
 
 /** Le bucket est privé : on obtient des liens signés à durée limitée (valables selon les règles d'accès côté serveur). */
+/** Photos libres de droits hébergées par Wikimedia Commons : affichées directement (aucune autre origine externe n'est acceptée). */
+export function isFreeLicensePhoto(path: string): boolean {
+  return /^https:\/\/(upload|thumb)\.wikimedia\.org\//.test(path)
+}
+
 export async function signPhotoUrls(paths: string[]): Promise<Record<string, string>> {
-  if (!supabase || paths.length === 0) return {}
-  const { data, error } = await supabase.storage.from('establishment-photos').createSignedUrls(paths, 3600)
-  if (error || !data) return {}
   const out: Record<string, string> = {}
+  const own = paths.filter((p) => { if (isFreeLicensePhoto(p)) { out[p] = p; return false } return true })
+  if (!supabase || own.length === 0) return out
+  const { data, error } = await supabase.storage.from('establishment-photos').createSignedUrls(own, 3600)
+  if (error || !data) return out
   for (const d of data) if (d.path && d.signedUrl) out[d.path] = d.signedUrl
   return out
 }
@@ -318,7 +324,7 @@ export async function deletePhoto(p: Pick<ModPhoto, 'id' | 'storage_path'>): Pro
   const sb = requireSupabase()
   const { error } = await sb.from('photos').delete().eq('id', p.id)
   if (error) throw error
-  await sb.storage.from('establishment-photos').remove([p.storage_path])
+  if (!isFreeLicensePhoto(p.storage_path)) await sb.storage.from('establishment-photos').remove([p.storage_path])
 }
 
 // --- Administration (toutes ces lectures/écritures sont protégées par RLS côté serveur) ---------------

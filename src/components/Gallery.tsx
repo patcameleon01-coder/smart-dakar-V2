@@ -4,12 +4,35 @@ import { signPhotoUrls } from '../lib/api'
 import type { Photo } from '../lib/types'
 
 /** Galerie publique : seules les images approuvées s'affichent. Image principale d'abord, défilement horizontal, zoom, chargement différé. */
-export function Gallery({ photos, name }: { photos: Photo[]; name: string }) {
-  const { t } = useTranslation()
-  const list = useMemo(
-    () => photos.filter((p) => p.moderation === 'accepted').sort((a, b) => Number(b.is_primary) - Number(a.is_primary) || (a.position ?? 0) - (b.position ?? 0)),
-    [photos],
+function accepted(photos: Photo[]) {
+  return photos.filter((p) => p.moderation === 'accepted').sort((a, b) => Number(b.is_primary) - Number(a.is_primary) || (a.position ?? 0) - (b.position ?? 0))
+}
+
+/** Photo de profil de la fiche (photo principale approuvée), avec crédit visible de l'auteur et de la licence. */
+export function PhotoHero({ photos, name }: { photos: Photo[]; name: string }) {
+  const first = useMemo(() => accepted(photos)[0], [photos])
+  const [url, setUrl] = useState<string | null>(null)
+  useEffect(() => {
+    let alive = true
+    if (first) void signPhotoUrls([first.storage_path]).then((u) => { if (alive) setUrl(u[first.storage_path] ?? null) })
+    return () => { alive = false }
+  }, [first])
+  if (!first) return null
+  return (
+    <figure className="photo-hero">
+      {url ? <img src={url} alt={first.alt_text ?? name} decoding="async" /> : <div className="photo-hero-ph" />}
+      {first.caption && <figcaption>{first.caption}</figcaption>}
+    </figure>
   )
+}
+
+export function hasAcceptedPhoto(photos: Photo[]): boolean {
+  return accepted(photos).length > 0
+}
+
+export function Gallery({ photos, name, skipFirst = false }: { photos: Photo[]; name: string; skipFirst?: boolean }) {
+  const { t } = useTranslation()
+  const list = useMemo(() => accepted(photos).slice(skipFirst ? 1 : 0), [photos, skipFirst])
   const [urls, setUrls] = useState<Record<string, string>>({})
   const [open, setOpen] = useState<number | null>(null)
   const closeRef = useRef<HTMLButtonElement>(null)
