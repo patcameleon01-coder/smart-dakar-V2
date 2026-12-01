@@ -1,3 +1,4 @@
+import { PaymentHoldsAdmin } from '../components/PaymentHoldsAdmin'
 import { useState } from 'react'
 import { Navigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
@@ -12,7 +13,7 @@ import { TransitAdmin } from '../components/TransitAdmin'
 import { PhotosAdmin } from '../components/PhotosAdmin'
 import { ValidationAdmin } from '../components/ValidationAdmin'
 
-type Tab = 'stats' | 'reports' | 'proposals' | 'listings' | 'validation' | 'quality' | 'export' | 'usage' | 'ads' | 'transit' | 'payments' | 'proaccounts' | 'roles' | 'audit' | 'photos' | 'deleted'
+type Tab = 'stats' | 'reports' | 'proposals' | 'listings' | 'validation' | 'quality' | 'export' | 'usage' | 'ads' | 'transit' | 'payments' | 'proaccounts' | 'roles' | 'audit' | 'photos' | 'deleted' | 'holds'
 
 /**
  * Les boutons visibles ici ne sont qu'un confort d'interface.
@@ -26,12 +27,12 @@ export function AdminPage() {
   if (!user) return <Navigate to="/connexion" state={{ from: '/admin' }} replace />
   if (!isStaff) return <Notice kind="bad">{t('admin.forbidden')}</Notice>
 
-  const tabs: Tab[] = ['stats', 'reports', 'proposals', 'listings', 'validation', 'photos', 'quality', 'export', ...(isAdmin ? (['usage', 'ads', 'transit', 'payments', 'proaccounts', 'roles', 'audit', 'deleted'] as Tab[]) : [])]
+  const tabs: Tab[] = ['stats', 'reports', 'proposals', 'listings', 'validation', 'photos', 'quality', 'export', ...(isAdmin ? (['holds', 'usage', 'ads', 'transit', 'payments', 'proaccounts', 'roles', 'audit', 'deleted'] as Tab[]) : [])]
   return (
     <div className="stack">
       <h1>{t('admin.title')}</h1>
       <div className="tabs" role="tablist" aria-label={t('admin.title')}>
-        {tabs.map((k) => <button key={k} role="tab" aria-selected={tab === k} className={`btn small ${tab === k ? 'primary' : ''}`} onClick={() => setTab(k)}>{k === 'photos' ? t('photos.tab') : k === 'usage' ? (i18n.language === 'en' ? 'Usage' : 'Fréquentation') : k === 'ads' ? (i18n.language === 'en' ? 'Ads' : 'Publicités') : k === 'transit' ? (i18n.language === 'en' ? 'Transport' : 'Transports') : k === 'validation' ? (i18n.language === 'en' ? 'Validation' : 'Validation') : k === 'deleted' ? (i18n.language === 'en' ? 'Deleted' : 'Supprimées') : t(`admin.tabs.${k}`)}</button>)}
+        {tabs.map((k) => <button key={k} role="tab" aria-selected={tab === k} className={`btn small ${tab === k ? 'primary' : ''}`} onClick={() => setTab(k)}>{k === 'photos' ? t('photos.tab') : k === 'usage' ? (i18n.language === 'en' ? 'Usage' : 'Fréquentation') : k === 'ads' ? (i18n.language === 'en' ? 'Ads' : 'Publicités') : k === 'transit' ? (i18n.language === 'en' ? 'Transport' : 'Transports') : k === 'validation' ? (i18n.language === 'en' ? 'Validation' : 'Validation') : k === 'deleted' ? (i18n.language === 'en' ? 'Deleted' : 'Supprimées') : k === 'holds' ? (i18n.language === 'en' ? 'Awaiting payment' : 'En attente de paiement') : t(`admin.tabs.${k}`)}</button>)}
       </div>
       <div role="tabpanel">
         {tab === 'stats' && <Stats />}
@@ -50,6 +51,7 @@ export function AdminPage() {
         {tab === 'roles' && isAdmin && <Roles />}
         {tab === 'audit' && isAdmin && <Audit />}
         {tab === 'deleted' && isAdmin && <DeletedAdmin />}
+        {tab === 'holds' && isAdmin && <PaymentHoldsAdmin />}
       </div>
     </div>
   )
