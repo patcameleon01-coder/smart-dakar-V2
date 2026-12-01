@@ -4,6 +4,7 @@ import { Link, useNavigate, useParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { TOP_ICON_BY_SLUG } from '../lib/categories'
 import { embassyFlag } from '../lib/countries'
+import { useExternalPhoto } from '../lib/externalPhotos'
 import { Icon } from '../components/Icon'
 import { TripPlanner } from '../components/TripPlanner'
 import { BackendMissing, Empty, ErrorBox, Field, Loading, Notice, StaleNotice, VerificationBadge } from '../components/Ui'
@@ -100,10 +101,17 @@ export function Detail() {
   const [showReport, setShowReport] = useState(false)
   const [showPhoto, setShowPhoto] = useState(false)
   const lang = i18n.language === 'en' ? 'en' : 'fr'
+  const d0 = res.loading ? null : res.data ?? null
+  const hasOwnPhoto = !!d0 && (hasAcceptedPhoto(d0.photos ?? []) || !!embassyFlag(d0.categories?.slug, d0.name))
+  const ext = useExternalPhoto(d0 ? { id: d0.id, name: d0.name, lat: d0.lat, lng: d0.lng, neighborhood: d0.neighborhood, commune: d0.commune } : null, !!d0 && !hasOwnPhoto)
 
   if (res.loading) return <Loading />
   if (res.error) return <ErrorBox error={res.error} onRetry={res.reload} />
   const e = res.data
+  function openUpload() {
+    setShowPhoto(true)
+    setTimeout(() => document.getElementById('photo-upload')?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 60)
+  }
   if (!e) return <div className="stack"><BackendMissing /><Empty>{t('detail.notFound')}</Empty><Link to="/recherche" className="btn">{t('nav.search')}</Link></div>
 
   const NA = t('common.unknown')
@@ -126,9 +134,16 @@ export function Detail() {
   return (
     <article className="stack">
       {res.stale && <StaleNotice savedAt={res.savedAt} />}
-      {hasAcceptedPhoto(photos) ? <PhotoHero photos={photos} name={e.name} /> : embassyFlag(e.categories?.slug, e.name) ? <FlagHero src={embassyFlag(e.categories?.slug, e.name)!} name={e.name} /> : (
-        <div className="detail-hero" aria-hidden="true">
-          <span className="detail-hero-ico"><Icon name={TOP_ICON_BY_SLUG[e.categories?.slug ?? ''] ?? 'map-pin'} size={44} /></span>
+      {hasAcceptedPhoto(photos) ? <PhotoHero photos={photos} name={e.name} /> : embassyFlag(e.categories?.slug, e.name) ? <FlagHero src={embassyFlag(e.categories?.slug, e.name)!} name={e.name} /> : ext ? (
+        <figure className="photo-hero">
+          <img src={ext.url} alt={e.name} decoding="async" referrerPolicy="no-referrer" />
+          <figcaption>{ext.creditUrl ? <a href={ext.creditUrl} target="_blank" rel="noopener noreferrer">{ext.credit}</a> : ext.credit}</figcaption>
+          <button className="hero-add" onClick={openUpload}><Icon name="plus" size={16} />{t('ui.addPhoto')}</button>
+        </figure>
+      ) : (
+        <div className="detail-hero">
+          <span className="detail-hero-ico" aria-hidden="true"><Icon name={TOP_ICON_BY_SLUG[e.categories?.slug ?? ''] ?? 'map-pin'} size={44} /></span>
+          <button className="hero-cta" onClick={openUpload}><Icon name="plus" size={16} />{t('ui.addFirst')}</button>
         </div>
       )}
       <header className="stack page-head">
@@ -223,7 +238,7 @@ export function Detail() {
         </div>
         {showReport && <ReportForm establishmentId={e.id} />}
         <button className="btn" onClick={() => setShowPhoto((v) => !v)} aria-expanded={showPhoto}><Icon name="plus" size={18} />{t('photos.proposeTitle')}</button>
-        {showPhoto && <PhotoUpload establishmentId={e.id} />}
+        {showPhoto && <div id="photo-upload"><p className="muted">{t('ui.addFirstSub')}</p><PhotoUpload establishmentId={e.id} /></div>}
       </section>
     </article>
   )
