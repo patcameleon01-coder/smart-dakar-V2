@@ -115,6 +115,8 @@ export function Home() {
         <CategoryGrid variant="pills" />
       </section>
 
+      <Link to="/pharmacies-de-garde" className="duty-link"><img src="/logos/pharmacie.svg" alt="" width={36} height={36} /><span><strong>{t('duty.home')}</strong><small>{t('duty.verify')}</small></span><Icon name="navigation" size={18} /></Link>
+
       <section aria-labelledby="h-near" className="stack">
         <div className="section-head"><h2 id="h-near">{t('ui.nearbyTitle')}</h2><Link to="/carte">{t('ui.seeAll')} ›</Link></div>
         {pos.status === 'idle' && (

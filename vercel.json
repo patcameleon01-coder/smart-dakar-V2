@@ -5,6 +5,18 @@
   "outputDirectory": "dist",
   "rewrites": [
     {
+      "source": "/sitemap.xml",
+      "destination": "/api/sitemap"
+    },
+    {
+      "source": "/robots.txt",
+      "destination": "/api/robots"
+    },
+    {
+      "source": "/lieu/:slug",
+      "destination": "/api/lieu?slug=:slug"
+    },
+    {
       "source": "/(.*)",
       "destination": "/index.html"
     }

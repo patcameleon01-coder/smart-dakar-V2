@@ -1,11 +1,13 @@
 import { requireSupabase } from '../lib/supabase'
 import { OrgMark } from '../components/OrgMark'
-import { useState, type FormEvent } from 'react'
+import { useEffect, useState, type FormEvent } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { TOP_ICON_BY_SLUG } from '../lib/categories'
 import { embassyFlag } from '../lib/countries'
 import { emblemFor } from '../lib/emblems'
+import { useIsOnDuty } from '../lib/duty'
+import { HoursEditor } from '../components/HoursEditor'
 import { useExternalPhoto } from '../lib/externalPhotos'
 import { Icon } from '../components/Icon'
 import { TripPlanner } from '../components/TripPlanner'
@@ -128,6 +130,15 @@ export function Detail() {
   const [showPhoto, setShowPhoto] = useState(false)
   const lang = i18n.language === 'en' ? 'en' : 'fr'
   const d0 = res.loading ? null : res.data ?? null
+  const onDuty = useIsOnDuty(d0?.id)
+  const auth = useAuth()
+  useEffect(() => {
+    if (!d0) return
+    const prev = document.title
+    document.title = `${d0.name} | Smart Dakar`
+    return () => { document.title = prev }
+  }, [d0?.id]) // eslint-disable-line react-hooks/exhaustive-deps
+  const canEdit = !!d0 && !!auth.user && (auth.isStaff || d0.owner_id === auth.user.id)
   const hasOwnPhoto = !!d0 && (hasAcceptedPhoto(d0.photos ?? []) || !!emblemFor(d0.categories?.slug, d0.name))
   const ext = useExternalPhoto(d0 ? { id: d0.id, name: d0.name, lat: d0.lat, lng: d0.lng, neighborhood: d0.neighborhood, commune: d0.commune } : null, !!d0 && !hasOwnPhoto)
 
@@ -179,6 +190,7 @@ export function Detail() {
           <span className="muted">{label(e.categories?.slug) ?? (lang === 'en' ? e.categories?.name_en : e.categories?.name_fr) ?? NA}</span>
           <VerificationBadge status={e.verification} />
           {e.status !== 'published' && <span className="badge warn">{t(`status.${e.status}`)}</span>}
+          {onDuty && <Link to="/pharmacies-de-garde" className="badge ok">{t('duty.badge')}</Link>}
         </div>
       </header>
 
@@ -226,6 +238,7 @@ export function Detail() {
             {hours.map((h) => (<><dt key={`d${h.id}`}>{t(`days.${DAYS[h.weekday]}`)}</dt><dd key={`v${h.id}`}>{h.opens.slice(0, 5)} – {h.closes.slice(0, 5)}</dd></>))}
           </dl>
         )}
+        {canEdit && <HoursEditor establishmentId={e.id} initial={e.opening_hours} onSaved={res.reload} />}
       </section>
 
       <section className="card stack" aria-labelledby="h-price">

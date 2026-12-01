@@ -265,3 +265,7 @@ section > h2::before { display: none; }
 .item .title > .item-photo.is-logo, .item .title > .item-photo.is-arms, .item .title > .item-photo.is-pharmacy { background: #fff; padding: 6px; border: 1px solid var(--line); }
 .tile-media.is-flag img { width: auto !important; height: auto !important; max-width: 100%; max-height: 64px; object-fit: contain; }
 .tile-media.is-flag.is-flag img { margin: 0 auto; }
+.duty-link { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: .8rem; padding: .8rem 1rem; border-radius: var(--radius); background: var(--surface); box-shadow: var(--shadow); color: var(--ink); text-decoration: none; border-left: 4px solid var(--green); }
+.duty-link span { display: grid; gap: 2px; }
+.duty-link small { color: var(--ink-2); font-size: .75rem; }
+.duty-link > svg { color: var(--green); }

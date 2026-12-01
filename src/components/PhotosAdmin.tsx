@@ -35,6 +35,22 @@ export function PhotosAdmin() {
           <button key={s} role="tab" aria-selected={status === s} className={`btn small ${status === s ? 'primary' : ''}`} onClick={() => setStatus(s)}>{t(`photos.status.${s}`)}</button>
         ))}
       </div>
+      {status === 'open' && (() => {
+        const free = (res.data ?? []).filter((p) => api.isFreeLicensePhoto(p.storage_path))
+        if (!free.length) return null
+        const en = i18n.language === 'en'
+        return (
+          <div className="card stack">
+            <p className="muted">{en
+              ? `${free.length} free-licence photos (Wikimedia Commons, Flickr) are waiting. Check the previews below, then approve them in one go; author and licence stay displayed.`
+              : `${free.length} photos libres (Wikimedia Commons, Flickr) attendent. Contrôlez les aperçus ci-dessous, puis approuvez-les d\u2019un coup ; l\u2019auteur et la licence restent affichés.`}</p>
+            <button className="btn primary" onClick={() => {
+              if (!window.confirm(en ? `Approve ${free.length} free-licence photos?` : `Approuver ${free.length} photos libres ?`)) return
+              void act(async () => { for (const p of free) await api.moderatePhoto(p.id, { moderation: 'accepted' }) })
+            }}>{en ? `Approve the ${free.length} free photos` : `Approuver les ${free.length} photos libres`}</button>
+          </div>
+        )
+      })()}
       {msg && <Notice kind="bad">{msg}</Notice>}
       {res.loading ? <Loading /> : res.error ? <ErrorBox error={res.error} onRetry={res.reload} /> : !res.data || res.data.length === 0 ? <Empty>{t('photos.none')}</Empty> : (
         <ul className="list">

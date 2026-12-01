@@ -1,0 +1,59 @@
+// Page d'une fiche pour les moteurs de recherche et les aperçus de partage :
+// on sert l'application habituelle, en remplaçant l'en-tête par le titre, la description et les données structurées du lieu.
+import { esc, origin, sb } from './_seo'
+
+export const config = { runtime: 'edge' }
+
+interface Row {
+  slug: string; name: string; description_fr: string | null; address: string | null; phone: string | null; website: string | null
+  neighborhood: string | null; commune: string | null; lat: number | null; lng: number | null; status: string
+  categories: { name_fr: string; slug: string } | null
+}
+
+export default async function handler(req: Request): Promise<Response> {
+  const base = origin(req)
+  const slug = new URL(req.url).searchParams.get('slug') ?? ''
+  const shell = await fetch(`${base}/index.html`)
+  let html = await shell.text()
+  if (!/^[a-z0-9-]{1,160}$/.test(slug)) return new Response(html, { headers: { 'content-type': 'text/html; charset=utf-8' } })
+
+  let e: Row | undefined
+  try {
+    const rows = await sb<Row[]>(`establishments?slug=eq.${encodeURIComponent(slug)}&status=eq.published&select=slug,name,description_fr,address,phone,website,neighborhood,commune,lat,lng,status,categories(name_fr,slug)&limit=1`)
+    e = rows[0]
+  } catch { /* sans données : page générique */ }
+
+  if (e) {
+    const place = [e.neighborhood, e.commune].filter(Boolean).join(', ')
+    const cat = e.categories?.name_fr ?? 'Lieu'
+    const title = `${e.name}${place ? ` — ${place}` : ''} | Smart Dakar`
+    const desc = (e.description_fr?.trim() || `${e.name} — ${cat}${place ? `, ${place}` : ''}, Dakar.${e.address ? ` Adresse : ${e.address}.` : ''}${e.phone ? ` Téléphone : ${e.phone}.` : ''} Itinéraire et informations pratiques sur Smart Dakar.`).slice(0, 300)
+    const url = `${base}/lieu/${e.slug}`
+    const ld: Record<string, unknown> = {
+      '@context': 'https://schema.org', '@type': e.categories?.slug?.startsWith('pharmac') ? 'Pharmacy' : 'Place',
+      name: e.name, url, description: desc,
+      address: { '@type': 'PostalAddress', streetAddress: e.address ?? undefined, addressLocality: e.commune ?? 'Dakar', addressRegion: 'Dakar', addressCountry: 'SN' },
+    }
+    if (e.phone) ld.telephone = e.phone
+    if (e.website) ld.sameAs = e.website
+    if (e.lat != null && e.lng != null) ld.geo = { '@type': 'GeoCoordinates', latitude: e.lat, longitude: e.lng }
+    const head = [
+      `<title>${esc(title)}</title>`,
+      `<meta name="description" content="${esc(desc)}" />`,
+      `<link rel="canonical" href="${esc(url)}" />`,
+      `<meta property="og:title" content="${esc(title)}" />`,
+      `<meta property="og:description" content="${esc(desc)}" />`,
+      `<meta property="og:url" content="${esc(url)}" />`,
+      `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>`,
+    ].join('\n    ')
+    html = html
+      .replace(/<title>[\s\S]*?<\/title>/, '')
+      .replace(/<meta name="description"[^>]*>/, '')
+      .replace(/<meta property="og:title"[^>]*>/, '')
+      .replace(/<meta property="og:description"[^>]*>/, '')
+      .replace('</head>', `    ${head}\n  </head>`)
+  }
+  return new Response(html, {
+    headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'public, max-age=0, s-maxage=3600, stale-while-revalidate=86400' },
+  })
+}

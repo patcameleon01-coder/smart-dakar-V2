@@ -18,6 +18,7 @@ import { LinesPage } from './pages/Lines'
 import { GuidesPage, GuidePage } from './pages/Guides'
 import { TipsPage } from './pages/Tips'
 import { EmergencyPage } from './pages/Emergency'
+import { OnDutyPage } from './pages/OnDuty'
 import { AuthPage, NewPasswordPage } from './pages/Auth'
 import { ProfilePage } from './pages/Profile'
 import { ReportsPage } from './pages/Reports'
@@ -61,6 +62,7 @@ export default function App() {
                   <Route path="guides/:profile" element={<GuidePage />} />
                   <Route path="conseils" element={<TipsPage />} />
                   <Route path="urgences" element={<EmergencyPage />} />
+                  <Route path="pharmacies-de-garde" element={<OnDutyPage />} />
                   <Route path="connexion" element={<AuthPage />} />
                   <Route path="nouveau-mot-de-passe" element={<NewPasswordPage />} />
                   <Route path="preferences" element={<OnboardingPage editing />} />
