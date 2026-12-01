@@ -77,7 +77,9 @@ export function straight(a: Point, b: Point): number { return distanceMeters(a, 
 /** Libellés possibles du lieu, pour rapprocher une destination des arrêts nommés des lignes. */
 export function placeTerms(p: { neighborhood?: string | null; commune?: string | null; name?: string | null }): string[] {
   const out = new Set<string>()
-  for (const v of [p.neighborhood, p.commune]) if (v && v.trim().length >= 4) out.add(v.trim())
+  // « Dakar » seul désigne toute la ville : il rapprocherait n'importe quelle ligne (ex. « Grand Dakar »). On l'écarte.
+  const generic = (v: string) => v.trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '') === 'dakar'
+  for (const v of [p.neighborhood, p.commune]) if (v && v.trim().length >= 4 && !generic(v)) out.add(v.trim())
   return [...out]
 }
 
