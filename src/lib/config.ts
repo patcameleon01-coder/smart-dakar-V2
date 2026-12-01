@@ -10,8 +10,6 @@ export const config = {
   /** Données de démonstration : uniquement en environnement de test, jamais en production. */
   /** Photos Google Places (clé restreinte au domaine de l'app). Vide = désactivé. */
   googleMapsKey: (env.VITE_GOOGLE_MAPS_KEY as string | undefined) ?? '',
-  /** Photos de rue Mapillary (jeton client gratuit). Vide = désactivé. */
-  mapillaryToken: (env.VITE_MAPILLARY_TOKEN as string | undefined) ?? '',
   demoData: env.VITE_DEMO_DATA === 'true' && !env.PROD,
   /** Dakar : fuseau Africa/Dakar (UTC+0, pas d'heure d'été). */
   timeZone: 'Africa/Dakar',

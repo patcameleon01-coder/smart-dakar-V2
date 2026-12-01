@@ -9,7 +9,6 @@ import { TOP_ICON_BY_SLUG } from '../lib/categories'
 import type { OpenResult } from '../lib/openSearch'
 import { usePrimaryPhoto } from '../lib/primaryPhotos'
 import { embassyFlag } from '../lib/countries'
-import { useStreetPhoto } from '../lib/externalPhotos'
 
 export function EstablishmentCard({ e, categoryLabel, variant = 'row' }: { e: OpenResult; categoryLabel?: string; variant?: 'row' | 'tile' }) {
   const { t } = useTranslation()
@@ -19,8 +18,7 @@ export function EstablishmentCard({ e, categoryLabel, variant = 'row' }: { e: Op
   const dist = formatDistance(e.distance_m)
   const realPhoto = usePrimaryPhoto(e.id)
   const flag = realPhoto ? null : embassyFlag(e.category_slug, e.name)
-  const street = useStreetPhoto({ id: e.id, name: e.name, lat: e.lat, lng: e.lng }, !realPhoto && !flag)
-  const photo = realPhoto ?? (flag ? { url: flag, caption: null } : street ? { url: street.url, caption: street.credit } : null)
+  const photo = realPhoto ?? (flag ? { url: flag, caption: null } : null)
 
   async function onFav() {
     try { navigator.vibrate?.(10) } catch { /* retour haptique facultatif, après action volontaire */ }
