@@ -9,11 +9,12 @@ function accepted(photos: Photo[]) {
 }
 
 /** Drapeau du pays en grand, au même format que la photo de profil (fiches d'ambassade sans photo). */
-export function FlagHero({ src, name }: { src: string; name: string }) {
+export function FlagHero({ src, name, kind = 'flag', credit }: { src: string; name: string; kind?: string; credit?: string }) {
   return (
-    <figure className="photo-hero flag-hero">
-      <div className="flag-bg" style={{ backgroundImage: `url(${src})` }} aria-hidden="true" />
+    <figure className={`photo-hero flag-hero is-${kind}`}>
+      {kind === 'flag' && <div className="flag-bg" style={{ backgroundImage: `url(${src})` }} aria-hidden="true" />}
       <img src={src} alt={name} decoding="async" />
+      {credit && <figcaption>{credit}</figcaption>}
     </figure>
   )
 }

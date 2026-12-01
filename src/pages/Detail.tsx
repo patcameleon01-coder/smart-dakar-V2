@@ -4,6 +4,7 @@ import { Link, useNavigate, useParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { TOP_ICON_BY_SLUG } from '../lib/categories'
 import { embassyFlag } from '../lib/countries'
+import { emblemFor } from '../lib/emblems'
 import { useExternalPhoto } from '../lib/externalPhotos'
 import { Icon } from '../components/Icon'
 import { TripPlanner } from '../components/TripPlanner'
@@ -102,7 +103,7 @@ export function Detail() {
   const [showPhoto, setShowPhoto] = useState(false)
   const lang = i18n.language === 'en' ? 'en' : 'fr'
   const d0 = res.loading ? null : res.data ?? null
-  const hasOwnPhoto = !!d0 && (hasAcceptedPhoto(d0.photos ?? []) || !!embassyFlag(d0.categories?.slug, d0.name))
+  const hasOwnPhoto = !!d0 && (hasAcceptedPhoto(d0.photos ?? []) || !!emblemFor(d0.categories?.slug, d0.name))
   const ext = useExternalPhoto(d0 ? { id: d0.id, name: d0.name, lat: d0.lat, lng: d0.lng, neighborhood: d0.neighborhood, commune: d0.commune } : null, !!d0 && !hasOwnPhoto)
 
   if (res.loading) return <Loading />
@@ -115,6 +116,7 @@ export function Detail() {
   if (!e) return <div className="stack"><BackendMissing /><Empty>{t('detail.notFound')}</Empty><Link to="/recherche" className="btn">{t('nav.search')}</Link></div>
 
   const NA = t('common.unknown')
+  const emblem = emblemFor(e.categories?.slug, e.name)
   const desc = lang === 'en' ? e.description_en ?? e.description_fr : e.description_fr ?? e.description_en
   const dist = pos.pos && e.lat != null && e.lng != null ? formatDistance(distanceMeters(pos.pos, { lat: e.lat, lng: e.lng })) : null
   const wa = e.whatsapp ? whatsappHref(e.whatsapp) : null
@@ -134,7 +136,7 @@ export function Detail() {
   return (
     <article className="stack">
       {res.stale && <StaleNotice savedAt={res.savedAt} />}
-      {hasAcceptedPhoto(photos) ? <PhotoHero photos={photos} name={e.name} /> : embassyFlag(e.categories?.slug, e.name) ? <FlagHero src={embassyFlag(e.categories?.slug, e.name)!} name={e.name} /> : ext ? (
+      {hasAcceptedPhoto(photos) ? <PhotoHero photos={photos} name={e.name} /> : emblem ? <FlagHero src={emblem.src} kind={emblem.kind} credit={emblem.credit} name={e.name} /> : ext ? (
         <figure className="photo-hero">
           <img src={ext.url} alt={e.name} decoding="async" referrerPolicy="no-referrer" />
           <figcaption>{ext.creditUrl ? <a href={ext.creditUrl} target="_blank" rel="noopener noreferrer">{ext.credit}</a> : ext.credit}</figcaption>
