@@ -6,6 +6,13 @@ import { CityIllustration } from './Illustrations'
 import { searchEstablishments } from '../lib/api'
 import { dayIndex } from '../lib/guides'
 import { useLoaded } from '../lib/hooks'
+import { usePrimaryPhoto } from '../lib/primaryPhotos'
+
+function PromoVisual({ id }: { id: string }) {
+  const photo = usePrimaryPhoto(id)
+  if (photo) return <div className="promo-photo"><img src={photo.url} alt="" decoding="async" title={photo.caption ?? undefined} /></div>
+  return <div className="promo-illu"><CityIllustration size={150} /></div>
+}
 
 /** « La découverte du jour » : une fiche publiée, choisie par rotation quotidienne. Jamais payante ni sponsorisée. */
 export function DailyDiscovery({ variant = 'list' }: { variant?: 'list' | 'banner' }) {
@@ -25,7 +32,7 @@ export function DailyDiscovery({ variant = 'list' }: { variant?: 'list' | 'banne
           {where && <span className="promo-sub">{where}</span>}
           <Link to={`/lieu/${e.slug}`} className="btn promo-btn">{t('ui.see')} ›</Link>
         </div>
-        <div className="promo-illu"><CityIllustration size={150} /></div>
+        <PromoVisual id={e.id} />
         <p className="sr-only">{t('guides.dailyNote')}</p>
       </section>
     )

@@ -7,6 +7,7 @@ import { useFavorites } from '../lib/favorites'
 import { formatDistance } from '../lib/geo'
 import { TOP_ICON_BY_SLUG } from '../lib/categories'
 import type { OpenResult } from '../lib/openSearch'
+import { usePrimaryPhoto } from '../lib/primaryPhotos'
 
 export function EstablishmentCard({ e, categoryLabel, variant = 'row' }: { e: OpenResult; categoryLabel?: string; variant?: 'row' | 'tile' }) {
   const { t } = useTranslation()
@@ -14,6 +15,7 @@ export function EstablishmentCard({ e, categoryLabel, variant = 'row' }: { e: Op
   const nav = useNavigate()
   const fav = ids.has(e.id)
   const dist = formatDistance(e.distance_m)
+  const photo = usePrimaryPhoto(e.id)
 
   async function onFav() {
     try { navigator.vibrate?.(10) } catch { /* retour haptique facultatif, après action volontaire */ }
@@ -31,7 +33,9 @@ export function EstablishmentCard({ e, categoryLabel, variant = 'row' }: { e: Op
   if (variant === 'tile') {
     return (
       <li className="tile">
-        <Link to={`/lieu/${e.slug}`} className="tile-media" aria-label={e.name}>{icon}</Link>
+        <Link to={`/lieu/${e.slug}`} className={`tile-media${photo ? ' has-photo' : ''}`} aria-label={e.name}>
+          {photo ? <img src={photo.url} alt="" loading="lazy" decoding="async" title={photo.caption ?? undefined} /> : icon}
+        </Link>
         {favBtn}
         {e.is_open != null && <span className={`badge tile-badge ${e.is_open ? 'ok' : 'bad'}`}>{e.is_open ? t('now.open') : t('now.closed')}</span>}
         <Link to={`/lieu/${e.slug}`} className="tile-name">{e.name}</Link>
@@ -48,7 +52,7 @@ export function EstablishmentCard({ e, categoryLabel, variant = 'row' }: { e: Op
     <li className="item">
       <div className="row spread">
         <Link to={`/lieu/${e.slug}`} className="title" style={{ color: 'inherit', textDecoration: 'none' }}>
-          {wantsOrgMark(e.category_slug) ? <OrgMark name={e.name} categorySlug={e.category_slug} /> : <Icon name={TOP_ICON_BY_SLUG[e.category_slug] ?? 'map-pin'} size={18} />} {e.name}
+          {photo ? <img className="item-photo" src={photo.url} alt="" loading="lazy" decoding="async" title={photo.caption ?? undefined} /> : wantsOrgMark(e.category_slug) ? <OrgMark name={e.name} categorySlug={e.category_slug} /> : <Icon name={TOP_ICON_BY_SLUG[e.category_slug] ?? 'map-pin'} size={18} />} {e.name}
         </Link>
         <button className="btn small icon" onClick={onFav} aria-pressed={fav}
           aria-label={fav ? t('detail.unfavorite') : t('detail.favorite')}>

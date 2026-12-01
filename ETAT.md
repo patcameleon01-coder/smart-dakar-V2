@@ -271,3 +271,4 @@ data/seed/sante-2026-11-15.csv OK. Autres thèmes fait (18-19/11, dpl_ELmDC1iC7M
 - Textes : i18n/lotf.{fr,en}.json. Pas de connexion par SMS ni Google/Apple/Facebook (fournisseurs non configurés dans Supabase).
 
 - 01/12/2026 : photos libres Wikimedia Commons (lot test monuments/musées/plages) : 14 fiches, photos en attente (moderation open) à valider dans Admin → Images. storage_path = URL thumb.wikimedia.org (+ ?sd=id pour l unicité), affichée sans signature (isFreeLicensePhoto), CSP img-src élargie à upload/thumb.wikimedia.org, crédit auteur + licence en légende (PhotoHero sur la fiche).
+- 01/12/2026 : photo principale aussi sur les cartes (recherche, accueil, favoris, découverte du jour) via lib/primaryPhotos.ts (requêtes regroupées).
