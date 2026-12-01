@@ -8,6 +8,16 @@ function accepted(photos: Photo[]) {
   return photos.filter((p) => p.moderation === 'accepted').sort((a, b) => Number(b.is_primary) - Number(a.is_primary) || (a.position ?? 0) - (b.position ?? 0))
 }
 
+/** Drapeau du pays en grand, au même format que la photo de profil (fiches d'ambassade sans photo). */
+export function FlagHero({ src, name }: { src: string; name: string }) {
+  return (
+    <figure className="photo-hero flag-hero">
+      <div className="flag-bg" style={{ backgroundImage: `url(${src})` }} aria-hidden="true" />
+      <img src={src} alt={name} decoding="async" />
+    </figure>
+  )
+}
+
 /** Photo de profil de la fiche (photo principale approuvée), avec crédit visible de l'auteur et de la licence. */
 export function PhotoHero({ photos, name }: { photos: Photo[]; name: string }) {
   const first = useMemo(() => accepted(photos)[0], [photos])

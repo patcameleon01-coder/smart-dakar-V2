@@ -53,3 +53,10 @@ export function countryName(code: string, lang: string): string {
   if (code === 'XK') return lang === 'en' ? 'Kosovo' : 'Kosovo'
   try { return new Intl.DisplayNames([lang], { type: 'region' }).of(code) ?? code } catch { return code }
 }
+
+/** Drapeau à utiliser comme image d'une fiche d'ambassade/consulat sans photo (SVG local, libre de droits). */
+export function embassyFlag(categorySlug: string | null | undefined, name: string): string | null {
+  if (categorySlug !== 'ambassades') return null
+  const code = countryCode(name)
+  return code ? flagUrl(code) : null
+}

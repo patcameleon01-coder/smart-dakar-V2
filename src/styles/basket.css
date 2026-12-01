@@ -243,3 +243,10 @@ section > h2::before { display: none; }
 .promo-photo { position: relative; z-index: 1; width: 120px; height: 120px; border-radius: 16px; overflow: hidden; box-shadow: 0 6px 16px rgb(0 0 0 / .25); border: 3px solid rgb(255 255 255 / .9); }
 .promo-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
 @media (max-width: 360px) { .promo-photo { display: none; } }
+.flag-hero { display: grid; place-items: center; height: 230px; }
+.flag-hero .flag-bg { position: absolute; inset: -20px; background-size: cover; background-position: center; filter: blur(18px) saturate(1.2); opacity: .55; transform: scale(1.1); }
+.flag-hero img { position: relative; width: auto !important; height: 150px !important; max-width: 86%; object-fit: contain !important; border-radius: 10px; box-shadow: 0 10px 26px rgb(0 0 0 / .28); background: #fff; }
+.tile-media.is-flag { background: var(--surface-2); padding: 14px; }
+.tile-media.is-flag img { object-fit: contain; border-radius: 6px; box-shadow: 0 4px 12px rgb(0 0 0 / .18); width: auto; max-width: 100%; height: 100%; margin: 0 auto; }
+.item .title > .item-photo.is-flag { object-fit: contain; padding: 9px 6px; background: var(--surface-2); }
+@media (min-width: 640px) { .flag-hero { height: 320px; } .flag-hero img { height: 210px !important; } }

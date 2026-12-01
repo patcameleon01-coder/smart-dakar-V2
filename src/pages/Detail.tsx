@@ -3,12 +3,13 @@ import { useState, type FormEvent } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { TOP_ICON_BY_SLUG } from '../lib/categories'
+import { embassyFlag } from '../lib/countries'
 import { Icon } from '../components/Icon'
 import { TripPlanner } from '../components/TripPlanner'
 import { BackendMissing, Empty, ErrorBox, Field, Loading, Notice, StaleNotice, VerificationBadge } from '../components/Ui'
 import { useCategoryLabel } from '../components/CategoryGrid'
 import { createReport, getEstablishment } from '../lib/api'
-import { Gallery, PhotoHero, hasAcceptedPhoto } from '../components/Gallery'
+import { FlagHero, Gallery, PhotoHero, hasAcceptedPhoto } from '../components/Gallery'
 import { PhotoUpload } from '../components/PhotoUpload'
 import { useAuth } from '../lib/auth'
 import { useFavorites } from '../lib/favorites'
@@ -125,13 +126,13 @@ export function Detail() {
   return (
     <article className="stack">
       {res.stale && <StaleNotice savedAt={res.savedAt} />}
-      {hasAcceptedPhoto(photos) ? <PhotoHero photos={photos} name={e.name} /> : (
+      {hasAcceptedPhoto(photos) ? <PhotoHero photos={photos} name={e.name} /> : embassyFlag(e.categories?.slug, e.name) ? <FlagHero src={embassyFlag(e.categories?.slug, e.name)!} name={e.name} /> : (
         <div className="detail-hero" aria-hidden="true">
           <span className="detail-hero-ico"><Icon name={TOP_ICON_BY_SLUG[e.categories?.slug ?? ''] ?? 'map-pin'} size={44} /></span>
         </div>
       )}
       <header className="stack page-head">
-        <h1>{e.categories?.slug === 'ambassades' && <><OrgMark name={e.name} categorySlug="ambassades" />{' '}</>}{e.name}</h1>
+        <h1>{e.categories?.slug === 'ambassades' && !embassyFlag(e.categories?.slug, e.name) && <><OrgMark name={e.name} categorySlug="ambassades" />{' '}</>}{e.name}</h1>
         <div className="row">
           <span className="muted">{label(e.categories?.slug) ?? (lang === 'en' ? e.categories?.name_en : e.categories?.name_fr) ?? NA}</span>
           <VerificationBadge status={e.verification} />
