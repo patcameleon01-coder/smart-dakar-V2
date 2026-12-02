@@ -22,11 +22,14 @@ export function autoDescription(
   category: string | null,
   lang: 'fr' | 'en',
 ): string {
-  const area = [e.neighborhood, e.commune].filter(Boolean).filter((v, i, a) => a.indexOf(v) === i).join(', ')
-  if (lang === 'en') {
-    const what = category ? `${category}` : 'Place'
-    return `${what} in ${area || 'Dakar'}${e.address ? `, ${e.address}` : ''}.`
-  }
-  const what = category ? `${category}` : 'Lieu'
-  return `${what} à ${area || 'Dakar'}${e.address ? `, ${e.address}` : ''}.`
+  const parts = [e.neighborhood, e.commune].filter((v): v is string => !!v).filter((v, i, a) => a.indexOf(v) === i)
+  const area = parts.join(', ') || 'Dakar'
+  // L'adresse reprend souvent le quartier : on retire ce qui est déjà dit.
+  let street = (e.address ?? '').trim()
+  for (const p of parts) street = street.replace(new RegExp(`,?\\s*${p.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\s*`, 'gi'), ' ')
+  street = street.replace(/\s+/g, ' ').replace(/^[\s,]+|[\s,]+$/g, '')
+  const what = category ?? (lang === 'en' ? 'Place' : 'Lieu')
+  return lang === 'en'
+    ? `${what} · ${area}${street ? `. Address: ${street}` : ''}.`
+    : `${what} · ${area}${street ? `. Adresse : ${street}` : ''}.`
 }

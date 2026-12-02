@@ -125,7 +125,8 @@
     "suggestEdit": "Suggest a correction",
     "toConfirm": "Hours taken from OpenStreetMap, to be confirmed with the place.",
     "toConfirmShort": "to be confirmed",
-    "osmSource": "OpenStreetMap (© contributors, ODbL licence)"
+    "osmSource": "OpenStreetMap (© contributors, ODbL licence)",
+    "allDay": "Open 24 hours"
   },
   "days": {
     "sun": "Sunday",

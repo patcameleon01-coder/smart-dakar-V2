@@ -125,7 +125,8 @@
     "suggestEdit": "Proposer une correction",
     "toConfirm": "Horaires repris d'OpenStreetMap, à confirmer auprès de l'établissement.",
     "toConfirmShort": "à confirmer",
-    "osmSource": "OpenStreetMap (© contributeurs, licence ODbL)"
+    "osmSource": "OpenStreetMap (© contributeurs, licence ODbL)",
+    "allDay": "24h/24"
   },
   "days": {
     "sun": "Dimanche",

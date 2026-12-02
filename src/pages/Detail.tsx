@@ -255,7 +255,7 @@ export function Detail() {
         {e.hours_source === 'osm' && hours.length > 0 && <p className="muted small">{t('detail.toConfirm')}</p>}
         {hours.length === 0 ? <p className="muted">{NA}</p> : (
           <dl className="kv">
-            {hours.map((h) => (<><dt key={`d${h.id}`}>{t(`days.${DAYS[h.weekday]}`)}</dt><dd key={`v${h.id}`}>{h.opens.slice(0, 5)} – {h.closes.slice(0, 5)}</dd></>))}
+            {hours.map((h) => (<><dt key={`d${h.id}`}>{t(`days.${DAYS[h.weekday]}`)}</dt><dd key={`v${h.id}`}>{h.opens.slice(0, 5) === '00:00' && h.closes.slice(0, 5) === '00:00' ? t('detail.allDay') : `${h.opens.slice(0, 5)} – ${h.closes.slice(0, 5)}`}</dd></>))}
           </dl>
         )}
         {canEdit && <HoursEditor establishmentId={e.id} initial={e.opening_hours} onSaved={res.reload} />}
