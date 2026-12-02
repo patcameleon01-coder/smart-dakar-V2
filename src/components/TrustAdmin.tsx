@@ -6,7 +6,7 @@ import { useLoaded } from '../lib/hooks'
 import { requireSupabase } from '../lib/supabase'
 import { Empty, ErrorBox, Loading, Notice } from './Ui'
 
-interface Summary { verified: number; community: number; to_check: number; grace_until: string | null }
+interface Summary { verified: number; community: number; to_check: number; grace_until: string | null; checked: number; found: number; not_found: number; closed: number }
 interface Row { id: string; slug: string; name: string; trust_reason: string | null; updated_at: string }
 
 /**
@@ -22,7 +22,7 @@ export function TrustAdmin() {
     const { data, error } = await sb.rpc('admin_trust_summary')
     if (error) throw error
     const r = (data as Summary[])[0]
-    return { data: { verified: Number(r.verified), community: Number(r.community), to_check: Number(r.to_check), grace_until: r.grace_until }, stale: false }
+    return { data: { verified: Number(r.verified), community: Number(r.community), to_check: Number(r.to_check), grace_until: r.grace_until, checked: Number(r.checked), found: Number(r.found), not_found: Number(r.not_found), closed: Number(r.closed) }, stale: false }
   }, [])
   const queue = useLoaded(async () => {
     const { data, error } = await sb.from('establishments').select('id,slug,name,trust_reason,updated_at')
@@ -53,6 +53,11 @@ export function TrustAdmin() {
           <span className="badge">{en ? 'To confirm' : 'À confirmer'} : {s.community}</span>
           <span className="badge warn">{en ? 'To check' : 'À vérifier'} : {s.to_check}</span>
         </div>
+      )}
+      {s && (
+        <p className="muted">{s.checked === 0
+          ? (en ? 'Automatic existence check (Google Maps): waiting for the GOOGLE_PLACES_SERVER_KEY secret in Supabase.' : 'Contrôle automatique d’existence (Google Maps) : en attente du secret GOOGLE_PLACES_SERVER_KEY dans Supabase.')
+          : (en ? `Automatic check: ${s.checked} places checked — ${s.found} found, ${s.not_found} not found, ${s.closed} permanently closed.` : `Contrôle automatique : ${s.checked} fiches contrôlées — ${s.found} trouvées, ${s.not_found} introuvables, ${s.closed} fermées définitivement.`)}</p>
       )}
 
       <h2>{en ? 'Places to check' : 'Fiches à vérifier'}</h2>

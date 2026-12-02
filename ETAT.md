@@ -319,3 +319,11 @@ data/seed/sante-2026-11-15.csv OK. Autres thèmes fait (18-19/11, dpl_ELmDC1iC7M
 - Positions : Abass Ndao (Wikidata) + 11 ambassades/consulats au niveau de la rue (geo_precision='street', mention sur la fiche). Reste 44 sans position.
 - 17 sourcé (communiqué DGPN 9 oct. 2026), numéro vert police 800 00 17 00 ; 18 : site officiel BNSP ne l'affiche pas (dit sur la fiche).
 - Recherche : badge calculé renvoyé (trust), tri par trust ; « hôpital » → catégorie hôpitaux.
+
+## 2026-12-02 (6) — Validation automatique : transition + contrôle Google Maps (préparé)
+- Transition appliquée : legacy_grace_until = 2027-06-01 → 1 396 vérifiées (53 sources officielles + 1 343 validées en lot), 1 130 à confirmer.
+- Wikidata écarté : correspondances = copies des mêmes données OSM (0–1 m) ou quartiers. Pas de liste officielle des pharmacies téléchargeable.
+- Contrôle d'existence Google Maps : table place_checks + places_to_check / ingest_place_checks (service_role) + règle refresh_trust
+  (trouvé ≤ 45 j → vérifié ; fermé → à vérifier) APPLIQUÉS en base. Restent à déployer (accord requis) : fonction Supabase
+  verify-places, planification nocturne pg_cron/pg_net (migration 20261202000018), front (résumé Admin).
+- Seule action utilisateur : secret GOOGLE_PLACES_SERVER_KEY dans Supabase (Places API (New) activée, facturation active).

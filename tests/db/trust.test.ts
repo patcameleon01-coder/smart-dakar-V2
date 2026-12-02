@@ -33,6 +33,7 @@ describe('vérification automatique', () => {
   it('source officielle → vérifiée ; source collaborative → à confirmer', async () => {
     const a = await place('test-officiel', high)
     const b = await place('test-osm', low, true)
+    await db.query(`update trust_settings set value = null where key = 'legacy_grace_until'`)
     await db.query('select refresh_trust(null)')
     expect((await trust(a)).trust).toBe('verified')
     expect(await trust(b)).toEqual({ trust: 'community', trust_reason: 'Source collaborative, à confirmer' })
@@ -80,5 +81,21 @@ describe('vérification automatique', () => {
 
   it('un visiteur ne peut pas forcer le recalcul global', async () => {
     await expect(as(db, { role: 'anon' }, () => db.query('select refresh_trust(null)'))).rejects.toThrow()
+  })
+  it('contrôle automatique : réservé au service interne ; lieu trouvé → vérifié ; fermé → à vérifier', async () => {
+    await db.query(`update trust_settings set value = null where key = 'legacy_grace_until'`)
+    const a = await place('test-google-ok', low)
+    const b = await place('test-google-ferme', low)
+    await db.query(`update establishments set lat = 14.67, lng = -17.44 where id in ($1, $2)`, [a, b])
+    const rows = JSON.stringify([{ id: a, status: 'found', place_id: 'ChIJtest' }, { id: b, status: 'closed', place_id: 'ChIJtest2' }])
+    await expect(as(db, { role: 'anon' }, () => db.query(`select * from places_to_check(10)`))).rejects.toThrow()
+    await expect(as(db, { role: 'anon' }, () => db.query(`select ingest_place_checks($1::jsonb)`, [rows]))).rejects.toThrow()
+    const todo = await as(db, { role: 'service_role' }, async () => (await db.query<{ id: string }>(`select id from places_to_check(200)`)).rows)
+    expect(todo.some((r) => r.id === a)).toBe(true)
+    await as(db, { role: 'service_role' }, () => db.query(`select ingest_place_checks($1::jsonb)`, [rows]))
+    expect(await trust(a)).toEqual({ trust: 'verified', trust_reason: 'Existence confirmée par contrôle automatique' })
+    expect((await trust(b)).trust).toBe('to_check')
+    const direct = await as(db, { role: 'anon' }, async () => (await db.query('select * from place_checks')).rows.length)
+    expect(direct).toBe(0)
   })
 })

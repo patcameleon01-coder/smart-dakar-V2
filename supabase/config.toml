@@ -7,6 +7,9 @@ verify_jwt = false   # Wave n'envoie pas de JWT : l'authenticité repose sur la 
 [functions.create-payment]
 verify_jwt = true
 
+[functions.verify-places]
+verify_jwt = true   # lancée chaque nuit par pg_cron avec la clé publique ; plafonnée à 1 contrôle par fiche et par 30 jours
+
 [functions.delete-account]
 verify_jwt = true
 
