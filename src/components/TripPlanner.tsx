@@ -8,8 +8,8 @@ import { directionsUrl, formatDistance } from '../lib/geo'
 import { useAsync, useDebounced } from '../lib/hooks'
 import { usePosition } from '../lib/position'
 import {
-  adviceForDistance, linesForPlace, nearestHubs, nearestStations, placeTerms, planTrip, straight, walkMinutes,
-  type Point, type TripOption,
+  adviceForDistance, linesForPlace, nearestHubs, nearestStations, placeTerms, planTripV2, straight, walkMinutes,
+  type Point, type TripLeg, type TripPlan,
 } from '../lib/transit'
 
 interface Dest extends Point { name: string; neighborhood?: string | null; commune?: string | null }
@@ -29,14 +29,15 @@ export function TripPlanner({ dest }: { dest: Dest }) {
   const D = { lat: dest.lat, lng: dest.lng }
 
   const found = useAsync(async () => (dq.trim().length >= 2 ? (await searchEstablishments({ q: dq, pageSize: 5 })).data.filter((r) => r.lat != null && r.lng != null) : []), [dq])
-  const trips = useAsync(() => (origin ? planTrip(origin, D) : Promise.resolve([] as TripOption[])), [origin?.lat, origin?.lng, dest.lat, dest.lng])
+  const plans = useAsync(() => (origin ? planTripV2(origin, D) : Promise.resolve([] as TripPlan[])), [origin?.lat, origin?.lng, dest.lat, dest.lng])
   const area = useAsync(() => linesForPlace(placeTerms(dest)), [dest.neighborhood, dest.commune])
   const rail = useAsync(() => nearestStations(D), [dest.lat, dest.lng])
   const hubs = useAsync(() => nearestHubs(D), [dest.lat, dest.lng])
 
   const dist = origin ? straight(origin, D) : null
   const advice = dist != null ? adviceForDistance(dist) : null
-  const directIds = new Set((trips.data ?? []).map((x) => x.line_id))
+  const usedCodes = new Set((plans.data ?? []).flatMap((p) => p.legs.filter((l) => l.type === 'ride').map((l) => `${l.network}-${l.code}`)))
+  const hasPlans = (plans.data ?? []).length > 0
   const netLabel = (n: string) => t(`trip.network.${n}`)
 
   return (
@@ -89,21 +90,13 @@ export function TripPlanner({ dest }: { dest: Dest }) {
 
       {origin && (
         <div className="stack">
-          <h3>{t('trip.directTitle')}</h3>
-          {trips.loading ? <Loading /> : trips.error ? <ErrorBox error={trips.error} onRetry={trips.reload} /> : (trips.data ?? []).length > 0 ? (
-            <ul className="list">
-              {(trips.data ?? []).map((x) => (
-                <li key={x.line_id} className="item">
-                  <span className="title"><span className="badge">{netLabel(x.network)}</span> {t('trip.line')} {x.code}{x.network === 'ter' ? '' : ''}</span>
-                  <span>{t('trip.walkTo', { m: x.walk_start_m, name: x.board_name ?? t('trip.unnamedStop') })}</span>
-                  <span>{t('trip.rideStops', { n: x.stops_count, name: x.alight_name ?? t('trip.unnamedStop') })}</span>
-                  <span>{t('trip.walkEnd', { m: x.walk_end_m })}</span>
-                  {x.fare_fcfa != null && <span className="muted">{t('trip.fare', { n: x.fare_fcfa })}</span>}
-                  <span className="muted small">{t('verification.unverified')} · {x.name}</span>
-                </li>
-              ))}
-            </ul>
-          ) : <p className="muted">{t('trip.noDirect')}</p>}
+          <h3>{t('trip.bestTitle')}</h3>
+          <p className="muted small">{t('trip.bestHelp')}</p>
+          {plans.loading ? <Loading /> : plans.error ? <ErrorBox error={plans.error} onRetry={plans.reload} /> : hasPlans ? (
+            <ol className="list trip-plans">
+              {(plans.data ?? []).map((p, i) => <PlanCard key={i} plan={p} best={i === 0} />)}
+            </ol>
+          ) : <p className="muted">{t('trip.noneFound')}</p>}
         </div>
       )}
 
@@ -122,12 +115,12 @@ export function TripPlanner({ dest }: { dest: Dest }) {
         </div>
       )}
 
-      {(area.data ?? []).filter((l) => !directIds.has(l.line_id)).length > 0 && (
+      {!hasPlans && (area.data ?? []).filter((l) => !usedCodes.has(`${l.network}-${l.code}`)).length > 0 && (
         <div className="stack">
           <h3>{t('trip.areaTitle', { place: dest.neighborhood || dest.commune || dest.name })}</h3>
           <p className="muted small">{t('trip.areaHelp')}</p>
           <ul className="list">
-            {(area.data ?? []).filter((l) => !directIds.has(l.line_id)).slice(0, 10).map((l) => (
+            {(area.data ?? []).filter((l) => !usedCodes.has(`${l.network}-${l.code}`)).slice(0, 10).map((l) => (
               <li key={l.line_id} className="item">
                 <span className="title"><span className="badge">{netLabel(l.network)}</span> {t('trip.line')} {l.code}</span>
                 <span className="muted">{[l.terminus_a, l.terminus_b].filter(Boolean).join(' ⇄ ')}</span>
@@ -161,4 +154,49 @@ export function TripPlanner({ dest }: { dest: Dest }) {
       <Notice kind="warn">{t('transport.disclaimer')}</Notice>
     </section>
   )
+}
+
+function PlanCard({ plan, best }: { plan: TripPlan; best: boolean }) {
+  const { t } = useTranslation()
+  const net = (n?: string) => (n ? t(`trip.network.${n}`) : '')
+  const first = plan.legs[0]
+  return (
+    <li className={`item trip-plan${best ? ' is-best' : ''}`}>
+      <span className="title">
+        {t('trip.minutes', { n: plan.minutes })}
+        {' · '}{plan.legs.filter((l) => l.type === 'ride').map((l) => `${net(l.network)} ${l.code}`).join(' → ')}
+      </span>
+      <span className="muted small">
+        {plan.kind === 'direct' ? t('trip.direct') : t('trip.transfer')} · {t('trip.walkTotal', { m: plan.walk_m })}
+        {plan.fare != null && <> · {t('trip.fareTotal', { n: plan.fare })}</>}
+      </span>
+      <ol className="trip-legs">
+        {plan.legs.map((l, i) => <li key={i}><Leg leg={l} index={i} last={i === plan.legs.length - 1} /></li>)}
+      </ol>
+      {plan.approx && <span className="muted small">{t('trip.approx')}</span>}
+      {first?.lat != null && first.lng != null && first.m > 50 && (
+        <a className="btn small" target="_blank" rel="noopener noreferrer" href={directionsUrl({ lat: first.lat, lng: first.lng }, 'walking')}>
+          <Icon name="navigation" size={16} />{t('trip.walkToBoard')}
+        </a>
+      )}
+    </li>
+  )
+}
+
+function Leg({ leg, index, last }: { leg: TripLeg; index: number; last: boolean }) {
+  const { t } = useTranslation()
+  if (leg.type === 'ride') {
+    return (
+      <span>
+        <strong>{t('trip.legRide', { net: t(`trip.network.${leg.network}`), code: leg.code })}</strong>
+        {leg.toward && <> {t('trip.legToward', { name: leg.toward })}</>}
+        <br />
+        <span className="muted">{t('trip.legFromTo', { from: leg.from ?? t('trip.unnamedStop'), to: leg.to ?? t('trip.unnamedStop'), km: (leg.m / 1000).toFixed(1) })}</span>
+      </span>
+    )
+  }
+  if (leg.transfer) return <span>{leg.m < 30 ? t('trip.legTransferHere') : t('trip.legTransfer', { m: leg.m, name: leg.to ?? t('trip.unnamedStop') })}</span>
+  if (last) return <span>{t('trip.legArrive', { m: leg.m })}</span>
+  if (index === 0) return <span>{leg.to ? t('trip.legWalkTo', { m: leg.m, name: leg.to }) : t('trip.legWalkStart', { m: leg.m })}</span>
+  return <span>{t('trip.legWalkStart', { m: leg.m })}</span>
 }

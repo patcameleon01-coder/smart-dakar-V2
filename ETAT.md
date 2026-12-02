@@ -333,3 +333,12 @@ data/seed/sante-2026-11-15.csv OK. Autres thèmes fait (18-19/11, dpl_ELmDC1iC7M
 - Front : section « À savoir avant d'y aller » + ligne Spécialité (Detail.tsx). Tests : 114 OK, build OK.
 - Doublons : 5 archivés EN LIGNE (migration 20261202000020, accord « Archiver les doublons »), redirections vérifiées via resolve_slug.
 - Attente : accord pour appliquer 000019 en ligne et déployer (question non répondue). 26/26 noms vérifiés présents.
+
+## (8) Itinéraires v2 + revue doublons — 2026-12-02
+- EN LIGNE : migration 000019 (spécialités) appliquée, commit 404e9cb déployé sur les 2 sites (READY). Vérifié en visiteur : section « À savoir » visible après mise à jour du service worker ; redirection des doublons archivés OK.
+- PRÊT, NON appliqué (refus du garde-fou, accord explicite requis) :
+  * 000021 : 8 doublons certains (Musée Théodore Monod ×2, CCIAD ×2, CEM Unité 19 ×2, Poste Guédiawaye ×2, Espace Thialy ×2, Poste de santé Unité 26 ×2, Terminus DDD P11 ×2, Mosquée de hobbi ×2) + numéro Polyclinique Louis Pasteur (BCEAO 33 836 59 59).
+  * 000022 : plan_trip_v2 (direct + 1 correspondance sur tracé, durée estimée), transit_segments. Front TripPlanner v2 prêt (non poussé).
+- APPLIQUÉ : 000023 transit_geocode (574 repères AFTU/DDD à géocoder via Photon depuis pg_net). Géocodage : 6/574 ; Photon renvoie 503 si > ~5 requêtes simultanées → besoin d'une tâche cron temporaire (refusée sans accord).
+- Ensuite : build.py (Viterbi) à porter en SQL ou exécuter sur l'export de transit_geocode → arrêts « approx » → rebuild_transit_segments().
+- Cas à trancher par l'utilisateur : Keur Bibou / Le Petit Marrakech (même tél., même rue) ; Yoffoise / Sabara (même tél.) ; Cathédrale du Souvenir africain (monument + église, même bâtiment).

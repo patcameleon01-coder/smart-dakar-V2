@@ -132,3 +132,27 @@ export async function nearestHubs(to: Point): Promise<Hub[]> {
   }
   return [...hubs.values()]
 }
+
+export interface TripLeg {
+  type: 'walk' | 'ride'
+  m: number
+  to?: string | null
+  from?: string | null
+  lat?: number
+  lng?: number
+  transfer?: boolean
+  network?: Network
+  code?: string
+  line?: string
+  toward?: string | null
+  verification?: 'unverified' | 'verified'
+}
+export interface TripPlan { kind: 'direct' | 'transfer'; minutes: number; walk_m: number; fare: number | null; approx: boolean; legs: TripLeg[] }
+
+/** Itinéraires calculés sur le tracé des lignes : directs et avec une correspondance, classés par durée estimée. */
+export async function planTripV2(from: Point, to: Point): Promise<TripPlan[]> {
+  if (!supabase) return []
+  const { data, error } = await supabase.rpc('plan_trip_v2', { o_lat: from.lat, o_lng: from.lng, d_lat: to.lat, d_lng: to.lng })
+  if (error) throw error
+  return (data ?? []) as TripPlan[]
+}
