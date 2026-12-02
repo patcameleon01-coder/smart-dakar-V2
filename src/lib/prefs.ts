@@ -3,9 +3,9 @@ import { useSyncExternalStore } from 'react'
 /** Préférences de personnalisation : stockées uniquement sur l'appareil, modifiables et supprimables à tout moment. */
 export type ProfileKind = 'student' | 'resident' | 'tourist' | 'entrepreneur'
 export const PROFILES: ProfileKind[] = ['student', 'resident', 'tourist', 'entrepreneur']
-export const GOALS = ['housing', 'discover', 'restaurant', 'move', 'study', 'work', 'entrepreneur', 'services', 'leisure', 'admin'] as const
+export const GOALS = ['health', 'housing', 'discover', 'restaurant', 'move', 'study', 'work', 'entrepreneur', 'services', 'leisure', 'admin'] as const
 export type Goal = (typeof GOALS)[number]
-export const ZONES = ['plateau', 'almadies', 'yoff', 'ouakam', 'ngor', 'parcelles', 'grand-yoff', 'pikine', 'guediawaye', 'rufisque', 'other'] as const
+export const ZONES = ['plateau', 'almadies', 'yoff', 'ouakam', 'ngor', 'parcelles', 'grand-yoff', 'pikine', 'guediawaye', 'rufisque', 'medina', 'fann-point-e', 'mermoz-sacre-coeur', 'liberte-hlm', 'keur-massar', 'other'] as const
 export type Zone = (typeof ZONES)[number]
 
 export interface Prefs {

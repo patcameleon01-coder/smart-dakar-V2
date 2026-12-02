@@ -12,7 +12,8 @@
     "profile": "Profil",
     "signin": "Connexion",
     "skip": "Aller au contenu",
-    "main": "Navigation principale"
+    "main": "Navigation principale",
+    "transport": "Transports"
   },
   "state": {
     "loading": "Chargement…",
@@ -81,7 +82,16 @@
     "allInCategory": "Tout",
     "neighborhood": "Quartier",
     "neighborhoodHint": "Ex. : Médina, Ouakam…",
-    "note": "Seules les fiches publiées sont listées ; le badge indique leur niveau de vérification. Hors ligne, les derniers résultats enregistrés sont signalés comme tels."
+    "note": "Seules les fiches publiées sont listées ; le badge indique leur niveau de vérification. Hors ligne, les derniers résultats enregistrés sont signalés comme tels.",
+    "count_one": "{{count}} lieu trouvé",
+    "count_other": "{{count}} lieux trouvés",
+    "dutyShortcut": "Voir les pharmacies de garde de la semaine",
+    "emptyFor": "Aucun lieu trouvé pour « {{q}} ».",
+    "emptyHelp": "Essayez un mot plus simple (ex. « pharmacie », « banque ») ou retirez un filtre. Ce lieu manque ? Proposez-le : l'équipe le vérifie avant publication.",
+    "reset": "Effacer la recherche",
+    "proposePlace": "Proposer un lieu",
+    "count": "{{count}} lieux trouvés",
+    "emptyCategory": "Cette catégorie n'a pas encore de lieu vérifié. Vous en connaissez un ? Proposez-le."
   },
   "map": {
     "title": "Carte",
@@ -89,7 +99,8 @@
     "stopSharing": "Arrêter le partage de position",
     "tilesUnavailable": "Le fond de carte est indisponible (réseau). La liste reste utilisable.",
     "details": "Voir la fiche",
-    "attribution": "Données cartographiques © contributeurs OpenStreetMap."
+    "attribution": "Données cartographiques © contributeurs OpenStreetMap.",
+    "noneVisible": "Aucun lieu dans cette partie de la carte : déplacez-la ou dézoomez."
   },
   "detail": {
     "notFound": "Fiche introuvable.",
@@ -225,7 +236,8 @@
   },
   "favorites": {
     "loginRequired": "Connectez-vous pour enregistrer des favoris synchronisés sur tous vos appareils.",
-    "empty": "Aucun favori pour le moment."
+    "empty": "Aucun favori pour le moment.",
+    "localNote": "Vos favoris sont gardés sur ce téléphone. Connectez-vous pour les retrouver sur tous vos appareils."
   },
   "transport": {
     "title": "Transports et itinéraires",

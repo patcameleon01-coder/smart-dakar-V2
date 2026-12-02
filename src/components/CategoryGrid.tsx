@@ -17,10 +17,13 @@ export function useCategoryLabel() {
   return { label, categories: cats.data ?? [], loading: cats.loading }
 }
 
+import { hasPlaces, useCategoryCounts } from '../lib/categoryCounts'
+
 export function CategoryGrid({ limit, variant = 'grid' }: { limit?: number; variant?: 'grid' | 'pills' }) {
   const { i18n } = useTranslation()
   const { categories } = useCategoryLabel()
-  const tops = categories.filter((c) => !c.parent_id).slice(0, limit)
+  const counts = useCategoryCounts()
+  const tops = categories.filter((c) => !c.parent_id && hasPlaces(counts, c.slug)).slice(0, limit)
   if (variant === 'pills') {
     return (
       <div className="cat-pills">

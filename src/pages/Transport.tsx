@@ -1,3 +1,4 @@
+import { hasPlaces, useCategoryCounts } from '../lib/categoryCounts'
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
@@ -14,6 +15,7 @@ const MODES = ['TER', 'BRT', 'dakar-dem-dikk', 'aftu', 'taxis', 'gares-routieres
 export function TransportPage() {
   const { t } = useTranslation()
   const { label } = useCategoryLabel()
+  const counts = useCategoryCounts()
   const [q, setQ] = useState('')
   const [mode, setMode] = useState<TravelMode>('transit')
   const [picked, setPicked] = useState<{ lat: number; lng: number; name: string; neighborhood: string | null; commune: string | null } | null>(null)
@@ -25,8 +27,9 @@ export function TransportPage() {
       <BackendMissing />
       <h1>{t('transport.title')}</h1>
       <div className="grid-cats">
-        {MODES.map((m) => {
+        {MODES.filter((m) => m === 'aftu' || hasPlaces(counts, m.toLowerCase())).map((m) => {
           const slug = m.toLowerCase()
+          if (slug === 'aftu') return <Link key={slug} className="cat" to="/lignes"><Icon name="bus" size={24} /><span>{label(slug) ?? m}</span></Link>
           return <Link key={slug} className="cat" to={`/categorie/${slug}`}><Icon name="bus" size={24} /><span>{label(slug) ?? m}</span></Link>
         })}
       </div>

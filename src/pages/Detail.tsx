@@ -230,7 +230,6 @@ export function Detail() {
 
       {desc && <p>{desc}</p>}
 
-      {e.lat != null && e.lng != null && <TripPlanner dest={{ lat: e.lat, lng: e.lng, name: e.name, neighborhood: e.neighborhood, commune: e.commune }} />}
 
       <section className="card stack" aria-labelledby="h-info">
         <h2 id="h-info">{t('detail.info')}</h2>
@@ -260,6 +259,8 @@ export function Detail() {
         )}
         {canEdit && <HoursEditor establishmentId={e.id} initial={e.opening_hours} onSaved={res.reload} />}
       </section>
+
+      {e.lat != null && e.lng != null && <TripPlanner dest={{ lat: e.lat, lng: e.lng, name: e.name, neighborhood: e.neighborhood, commune: e.commune }} />}
 
       <section className="card stack" aria-labelledby="h-price">
         <h2 id="h-price">{t('detail.prices')}</h2>

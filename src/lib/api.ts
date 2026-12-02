@@ -189,6 +189,20 @@ export async function listFavorites(): Promise<Loaded<SearchResult[]>> {
   })
 }
 
+/** Fiches publiées par identifiants (favoris d'un visiteur sans compte). */
+export async function listByIds(ids: string[]): Promise<SearchResult[]> {
+  if (!ids.length) return []
+  const sb = requireSupabase()
+  const { data, error } = await sb.from('establishments')
+    .select('id,slug,name,commune,neighborhood,address,lat,lng,phone,verification,price_min,price_max,price_as_of,updated_at,categories(slug)')
+    .in('id', ids.slice(0, 200)).eq('status', 'published')
+  if (error) throw error
+  type Row = Omit<SearchResult, 'category_slug' | 'distance_m'> & { categories: { slug: string } | null }
+  const order = new Map(ids.map((id, i) => [id, i]))
+  return (data as unknown as Row[]).map((e) => ({ ...e, category_slug: e.categories?.slug ?? '', distance_m: null }))
+    .sort((a, b) => (order.get(b.id) ?? 0) - (order.get(a.id) ?? 0))
+}
+
 export async function setFavorite(establishmentId: string, userId: string, on: boolean): Promise<void> {
   const sb = requireSupabase()
   const q = on

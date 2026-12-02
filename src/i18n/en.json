@@ -12,7 +12,8 @@
     "profile": "Profile",
     "signin": "Sign in",
     "skip": "Skip to content",
-    "main": "Main navigation"
+    "main": "Main navigation",
+    "transport": "Transport"
   },
   "state": {
     "loading": "Loading…",
@@ -81,7 +82,16 @@
     "allInCategory": "All",
     "neighborhood": "Neighbourhood",
     "neighborhoodHint": "E.g. Médina, Ouakam…",
-    "note": "Only published listings are shown; the badge shows their verification level. Offline, the last saved results are flagged as such."
+    "note": "Only published listings are shown; the badge shows their verification level. Offline, the last saved results are flagged as such.",
+    "count_one": "{{count}} place found",
+    "count_other": "{{count}} places found",
+    "dutyShortcut": "See this week’s on-duty pharmacies",
+    "emptyFor": "No place found for “{{q}}”.",
+    "emptyHelp": "Try a simpler word (e.g. “pharmacy”, “bank”) or remove a filter. Missing place? Suggest it: our team checks it before publishing.",
+    "reset": "Clear search",
+    "proposePlace": "Suggest a place",
+    "count": "{{count}} places found",
+    "emptyCategory": "No verified place in this category yet. Know one? Suggest it."
   },
   "map": {
     "title": "Map",
@@ -89,7 +99,8 @@
     "stopSharing": "Stop sharing location",
     "tilesUnavailable": "The map background is unavailable (network). The list still works.",
     "details": "View listing",
-    "attribution": "Map data © OpenStreetMap contributors."
+    "attribution": "Map data © OpenStreetMap contributors.",
+    "noneVisible": "No place in this part of the map: move or zoom out."
   },
   "detail": {
     "notFound": "Listing not found.",
@@ -225,7 +236,8 @@
   },
   "favorites": {
     "loginRequired": "Sign in to save favorites synced across all your devices.",
-    "empty": "No favorites yet."
+    "empty": "No favorites yet.",
+    "localNote": "Your favourites are kept on this phone. Sign in to get them on all your devices."
   },
   "transport": {
     "title": "Transport and routes",

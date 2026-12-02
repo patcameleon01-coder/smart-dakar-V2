@@ -52,6 +52,7 @@ export interface SearchResult {
   price_as_of: string | null
   updated_at: string
   distance_m: number | null
+  total_count?: number
 }
 
 export interface Source {

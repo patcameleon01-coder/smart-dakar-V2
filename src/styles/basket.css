@@ -269,3 +269,17 @@ section > h2::before { display: none; }
 .duty-link span { display: grid; gap: 2px; }
 .duty-link small { color: var(--ink-2); font-size: .75rem; }
 .duty-link > svg { color: var(--green); }
+
+/* Ordinateur : le menu passe en haut, au centre de l'en-tête, au lieu de flotter sur le contenu. */
+@media (min-width: 860px) {
+  .bottomnav {
+    inset: 10px auto auto 50%; transform: translateX(-50%);
+    width: min(480px, calc(100vw - 440px)); padding: .2rem .4rem;
+    border-radius: 999px; box-shadow: var(--shadow); z-index: 30;
+  }
+  .bottomnav a { flex: 1; min-height: 40px; padding: .25rem .5rem; flex-direction: row; justify-content: center; gap: .35rem; font-size: .85rem; }
+  .bottomnav a.nav-center .nav-bubble { width: 30px; height: 30px; margin-top: 0; }
+  .main { padding-bottom: 2.5rem; }
+  .detail-cta { bottom: 1rem; }
+  .fab-sos { bottom: 1.5rem; }
+}

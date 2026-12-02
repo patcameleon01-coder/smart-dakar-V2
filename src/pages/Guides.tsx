@@ -1,3 +1,4 @@
+import { hasPlaces, useCategoryCounts } from '../lib/categoryCounts'
 import { Link, Navigate, useParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { GUIDES } from '../lib/guides'
@@ -25,6 +26,7 @@ export function GuidePage() {
   const { t } = useTranslation()
   const { profile } = useParams()
   const { label } = useCategoryLabel()
+  const counts = useCategoryCounts()
   if (!PROFILES.includes(profile as ProfileKind)) return <Navigate to="/guides" replace />
   const p = profile as ProfileKind
   return (
@@ -37,7 +39,7 @@ export function GuidePage() {
           <h2 id={`g-${s.key}`}>{t(`guides.section.${s.key}`)}</h2>
           <p className="muted">{t(`guides.tip.${s.key}`)}</p>
           <div className="row" style={{ flexWrap: 'wrap' }}>
-            {s.cats.map((c) => <Link key={c} className="btn small" to={`/categorie/${c}`}>{label(c) ?? c}</Link>)}
+            {s.cats.filter((c) => hasPlaces(counts, c)).map((c) => <Link key={c} className="btn small" to={`/categorie/${c}`}>{label(c) ?? c}</Link>)}
           </div>
         </section>
       ))}

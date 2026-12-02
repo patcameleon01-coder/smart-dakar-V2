@@ -22,10 +22,12 @@ export function OnboardingPage({ editing = false, onDone }: { editing?: boolean;
   const [q, setQ] = useState('')
 
   const countries = useMemo(() => {
-    const n = q.trim().toLowerCase()
+    // Recherche sans accents (« senegal » trouve « Sénégal ») ; le Sénégal est proposé en premier.
+    const fold = (v: string) => v.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+    const n = fold(q.trim())
     return COUNTRY_CODES.map((c) => ({ c, name: countryName(c, i18n.language) }))
-      .filter((x) => !n || x.name.toLowerCase().includes(n))
-      .sort((a, b) => a.name.localeCompare(b.name, i18n.language))
+      .filter((x) => !n || fold(x.name).includes(n))
+      .sort((a, b) => (a.c === 'SN' ? -1 : b.c === 'SN' ? 1 : a.name.localeCompare(b.name, i18n.language)))
   }, [q, i18n.language])
 
   const toggle = <T,>(list: T[], v: T): T[] => (list.includes(v) ? list.filter((x) => x !== v) : [...list, v])
@@ -42,7 +44,7 @@ export function OnboardingPage({ editing = false, onDone }: { editing?: boolean;
     const k = intro === 0 ? 'intro1' : 'intro2'
     return (
       <div className="intro">
-        <div className="intro-top"><button className="linkbtn" onClick={() => setIntro(2)}>{t('ui.skip')}</button></div>
+        <div className="intro-top"><button className="linkbtn" onClick={() => finish(true)}>{t('ui.skip')}</button></div>
         <div className="intro-body">
           <h1><span>{t(`ui.${k}t1`)}</span><br />{t(`ui.${k}t2`)}</h1>
           <p className="muted">{t(`ui.${k}`)}</p>

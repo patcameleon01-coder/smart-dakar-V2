@@ -42,6 +42,8 @@ export function MapPage() {
   const markers = useRef(new Map<string, L.Marker>())
   const [active, setActive] = useState<string | null>(null)
   const [tilesFailed, setTilesFailed] = useState(false)
+  // Zone visible de la carte : la liste à côté montre les lieux visibles, du centre vers l'extérieur.
+  const [view, setView] = useState<{ b: L.LatLngBounds; c: L.LatLng } | null>(null)
 
   const category = sp.get('cat') ?? ''
   const q = sp.get('q') ?? ''
@@ -75,6 +77,9 @@ export function MapPage() {
     tiles.addTo(m)
     cluster.current = L.markerClusterGroup({ showCoverageOnHover: false, maxClusterRadius: 50, chunkedLoading: true })
     m.addLayer(cluster.current)
+    const sync = () => setView({ b: m.getBounds(), c: m.getCenter() })
+    m.on('moveend', sync)
+    sync()
     map.current = m
     return () => { m.remove(); map.current = null; cluster.current = null }
   }, [])
@@ -91,12 +96,24 @@ export function MapPage() {
       markers.current.set(r.id, mk)
       g.addLayer(mk)
     })
-    if (rows.length > 0) {
+    // Sans filtre, on reste sur le centre de Dakar (ou sur vous) plutôt que d'afficher toute la région.
+    if (!q && !category) {
+      map.current.setView(pos.pos ? [pos.pos.lat, pos.pos.lng] : [config.dakarCenter.lat, config.dakarCenter.lng], pos.pos ? 15 : 13)
+    } else if (rows.length > 0) {
       const b = L.latLngBounds(rows.map((r) => [r.lat as number, r.lng as number] as [number, number]))
       if (pos.pos) b.extend([pos.pos.lat, pos.pos.lng])
       map.current.fitBounds(b.pad(0.2), { maxZoom: 16 })
     }
-  }, [rows, pos.pos])
+  }, [rows, pos.pos, q, category])
+
+  const visible = useMemo(() => {
+    if (!view) return rows
+    return rows
+      .filter((r) => view.b.contains([r.lat as number, r.lng as number]))
+      .map((r) => ({ r, d: view.c.distanceTo([r.lat as number, r.lng as number]) }))
+      .sort((a, b) => a.d - b.d)
+      .map((x) => x.r)
+  }, [rows, view])
 
   useEffect(() => {
     const byId = new Map(rows.map((x) => [x.id, x]))
@@ -162,9 +179,9 @@ export function MapPage() {
               </div>
             </div>
           )}
-          {res.loading ? <Loading /> : rows.length === 0 && !res.error ? <Empty>{t('search.empty')}</Empty> : (
+          {res.loading ? <Loading /> : visible.length === 0 && !res.error ? <Empty>{rows.length ? t('map.noneVisible') : t('search.empty')}</Empty> : (
             <ul className="list" style={{ maxHeight: '48vh', overflow: 'auto' }}>
-              {rows.map((r) => (
+              {visible.slice(0, 60).map((r) => (
                 <li key={r.id}>
                   <button className="item" style={{ width: '100%', textAlign: 'left', font: 'inherit', cursor: 'pointer' }} aria-pressed={r.id === active} onClick={() => setActive(r.id)}>
                     <span className="title">{r.name}</span>

@@ -154,7 +154,7 @@ export function Home() {
         <div className="section-head"><h2 id="h-mob">{t('home.mobility')}</h2><Link to="/lignes">{t('ui.lines')} ›</Link></div>
         <div className="grid-cats">
           {['ter', 'brt', 'dakar-dem-dikk', 'aftu'].map((s) => (
-            <Link key={s} className="cat" to={`/categorie/${s}`}><Icon name="bus" size={24} /><span>{label(s) ?? s}</span></Link>
+            <Link key={s} className="cat" to={s === 'aftu' ? '/lignes' : `/categorie/${s}`}><Icon name="bus" size={24} /><span>{label(s) ?? s}</span></Link>
           ))}
         </div>
         <Link to="/transports" className="btn">{t('home.mobilityMore')}</Link>

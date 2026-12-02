@@ -1,3 +1,4 @@
+import { hasPlaces, useCategoryCounts } from '../lib/categoryCounts'
 import { useEffect, useMemo, useState } from 'react'
 import { Link, useParams, useSearchParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
@@ -59,7 +60,9 @@ export function SearchPage() {
 
   const current = categories.find((c) => c.slug === category)
   const top = current?.parent_id ? categories.find((c) => c.slug === current.parent_id || c.id === current.parent_id) : current
-  const children = categories.filter((c) => top && (c.parent_id === top.slug || c.parent_id === top.id))
+  const counts = useCategoryCounts()
+  const children = categories.filter((c) => top && (c.parent_id === top.slug || c.parent_id === top.id) && (c.slug === current?.slug || hasPlaces(counts, c.slug)))
+  const emptyCategory = !!current && counts != null && counts.get(current.slug) === 0
   const tops = categories.filter((c) => !c.parent_id)
   const hasMore = (res.data?.length ?? 0) === PAGE
 
@@ -93,7 +96,7 @@ export function SearchPage() {
           <Field id="f-cat" label={t('search.category')}>
             <select id="f-cat" value={category} onChange={(e) => setParam('cat', e.target.value)} disabled={Boolean(slug)}>
               <option value="">{t('search.allCategories')}</option>
-              {tops.map((c) => <option key={c.slug} value={c.slug}>{i18n.language === 'en' ? c.name_en : c.name_fr}</option>)}
+              {tops.filter((c) => hasPlaces(counts, c.slug)).map((c) => <option key={c.slug} value={c.slug}>{i18n.language === 'en' ? c.name_en : c.name_fr}</option>)}
             </select>
           </Field>
           <Field id="f-commune" label={t('search.commune')}>
@@ -128,7 +131,12 @@ export function SearchPage() {
         <Link to={`/carte?${new URLSearchParams({ ...(category ? { cat: category } : {}), ...(q ? { q } : {}) }).toString()}`} className="btn small"><Icon name="map" size={16} />{t('search.seeOnMap')}</Link>
       </div>
 
-      <p className="muted">{t('search.note')}</p>
+      {/garde/i.test(q) && (
+        <Link to="/pharmacies-de-garde" className="banner duty-link"><Icon name="clock" size={18} />{t('search.dutyShortcut')}</Link>
+      )}
+      {!res.loading && rows.length > 0 && (
+        <p className="muted" aria-live="polite"><strong>{t('search.count', { count: rows[0].total_count ?? rows.length })}</strong></p>
+      )}
       {res.stale && <StaleNotice savedAt={res.savedAt} />}
       {res.error && <ErrorBox error={res.error} onRetry={res.reload} />}
       {rows.length > 0 && (
@@ -137,7 +145,18 @@ export function SearchPage() {
         </ul>
       )}
       {res.loading && <Loading />}
-      {!res.loading && !res.error && rows.length === 0 && <Empty>{t('search.empty')}</Empty>}
+      {!res.loading && !res.error && rows.length === 0 && (
+        <div className="stack">
+          <Empty>{emptyCategory ? t('search.emptyCategory') : q ? t('search.emptyFor', { q }) : t('search.empty')}</Empty>
+          <p className="muted">{t('search.emptyHelp')}</p>
+          <div className="row">
+            {(q || category || commune || neighborhood || onlyOpen) && <Link className="btn small" to="/recherche">{t('search.reset')}</Link>}
+            <Link className="btn small" to="/contribuer"><Icon name="plus" size={16} />{t('search.proposePlace')}</Link>
+            {/taxi|bus|car rapide|ndiaga|transport/i.test(q) && <Link className="btn small" to="/transports">{t('nav.transport')}</Link>}
+          </div>
+        </div>
+      )}
+      <p className="muted small">{t('search.note')}</p>
       {hasMore && !res.loading && (
         <button className="btn" onClick={() => { setAcc(rows); setPage((p) => p + 1) }}>{t('search.loadMore')}</button>
       )}

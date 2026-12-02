@@ -9,6 +9,7 @@ import { TOP_ICON_BY_SLUG } from '../lib/categories'
 import type { OpenResult } from '../lib/openSearch'
 import { usePrimaryPhoto } from '../lib/primaryPhotos'
 import { emblemFor } from '../lib/emblems'
+import { placeLine } from '../lib/format'
 
 export function EstablishmentCard({ e, categoryLabel, variant = 'row' }: { e: OpenResult; categoryLabel?: string; variant?: 'row' | 'tile' }) {
   const { t } = useTranslation()
@@ -42,7 +43,7 @@ export function EstablishmentCard({ e, categoryLabel, variant = 'row' }: { e: Op
         {favBtn}
         {e.is_open != null && <span className={`badge tile-badge ${e.is_open ? 'ok' : 'bad'}`}>{e.is_open ? t('now.open') : t('now.closed')}</span>}
         <Link to={`/lieu/${e.slug}`} className="tile-name">{e.name}</Link>
-        <span className="tile-meta">{[e.neighborhood ?? e.commune ?? categoryLabel].filter(Boolean).join('') || t('common.unknown')}</span>
+        <span className="tile-meta">{placeLine(e) ?? categoryLabel ?? t('common.unknown')}</span>
         <div className="tile-foot">
           <strong>{dist ?? '—'}</strong>
           <Link to={`/lieu/${e.slug}`} className="tile-go" aria-label={e.name}><Icon name="navigation" size={16} /></Link>
@@ -63,7 +64,7 @@ export function EstablishmentCard({ e, categoryLabel, variant = 'row' }: { e: Op
         </button>
       </div>
       <div className="muted">
-        {[categoryLabel, e.neighborhood, e.commune].filter(Boolean).join(' · ') || t('common.unknown')}
+        {[categoryLabel, placeLine(e)].filter(Boolean).join(' · ') || t('common.unknown')}
         {dist && <> · <strong>{dist}</strong></>}
       </div>
       <div className="row">

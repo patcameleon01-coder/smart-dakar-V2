@@ -60,3 +60,14 @@ export function slugify(input: string): string {
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-+|-+$/g, '')
 }
+
+/** Où se trouve le lieu, en une ligne courte : quartier et commune sans répétition, sinon le début de l'adresse. */
+export function placeLine(e: { neighborhood?: string | null; commune?: string | null; address?: string | null }): string | null {
+  const norm = (v: string) => v.trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+  const parts: string[] = []
+  for (const v of [e.neighborhood, e.commune]) if (v && v.trim() && !parts.some((p) => norm(p) === norm(v))) parts.push(v.trim())
+  if (parts.length) return parts.join(', ')
+  const a = e.address?.trim()
+  if (!a) return null
+  return a.length > 48 ? `${a.slice(0, 46).trimEnd()}…` : a
+}
