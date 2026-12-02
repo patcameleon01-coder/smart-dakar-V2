@@ -112,6 +112,9 @@ export interface EstablishmentDetail {
   website: string | null
   payment_methods: string[]
   services: string[]
+  /** Particularités sourcées (« à savoir avant d'y aller »). */
+  highlights?: string[] | null
+  highlights_source?: string | null
   price_min: number | null
   price_max: number | null
   price_currency: string

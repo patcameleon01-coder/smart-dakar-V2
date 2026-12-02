@@ -327,3 +327,9 @@ data/seed/sante-2026-11-15.csv OK. Autres thèmes fait (18-19/11, dpl_ELmDC1iC7M
   (trouvé ≤ 45 j → vérifié ; fermé → à vérifier) APPLIQUÉS en base. Restent à déployer (accord requis) : fonction Supabase
   verify-places, planification nocturne pg_cron/pg_net (migration 20261202000018), front (résumé Admin).
 - Seule action utilisateur : secret GOOGLE_PLACES_SERVER_KEY dans Supabase (Places API (New) activée, facturation active).
+
+## (7) Spécialités et particularités — 2026-12-02 (préparé, NON appliqué en ligne)
+- Migration 20261202000019_specialties_highlights.sql : colonnes highlights[] + highlights_source ; catégorie centres-commerciaux (Sea Plaza, Dakar City, China Mall → Mermoz) ; 29 fiches sourcées (BCEAO, ministère Santé, presse) ; spécialité lue dans le nom pour ~90 autres ; recherche par spécialité (cardiologue, ophtalmo, yeux, pédiatre, gynéco, dialyse, cancer, mall…).
+- Front : section « À savoir avant d'y aller » + ligne Spécialité (Detail.tsx). Tests : 114 OK, build OK.
+- Doublons : 5 archivés EN LIGNE (migration 20261202000020, accord « Archiver les doublons »), redirections vérifiées via resolve_slug.
+- Attente : accord pour appliquer 000019 en ligne et déployer (question non répondue). 26/26 noms vérifiés présents.

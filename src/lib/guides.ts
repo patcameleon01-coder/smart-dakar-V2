@@ -11,7 +11,7 @@ export const GUIDES: Record<ProfileKind, { sections: { key: string; cats: string
     { key: 'admin', cats: ['administration', 'banques'] },
   ] },
   resident: { sections: [
-    { key: 'shop', cats: ['supermarches', 'marches', 'boulangeries'] },
+    { key: 'shop', cats: ['supermarches', 'centres-commerciaux', 'marches', 'boulangeries'] },
     { key: 'health', cats: ['pharmacies', 'pharmacies-de-nuit', 'hopitaux', 'centres-de-sante'] },
     { key: 'money', cats: ['banques', 'distributeurs', 'mobile-money', 'paiement-factures'] },
     { key: 'move', cats: ['transport', 'aftu', 'dakar-dem-dikk', 'taxis'] },

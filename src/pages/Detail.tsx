@@ -229,10 +229,19 @@ export function Detail() {
 
       {desc && <p lang={lang === 'en' && !e.description_en && !isImportNote(rawDesc) ? 'fr' : undefined}>{desc}</p>}
 
+      {(e.highlights?.length ?? 0) > 0 && (
+        <section className="card stack highlights" aria-labelledby="h-highlights">
+          <h2 id="h-highlights">{t('detail.highlights')}</h2>
+          <ul lang={lang === 'en' ? 'fr' : undefined}>{e.highlights!.map((h) => <li key={h}>{h}</li>)}</ul>
+          {e.highlights_source && <p className="muted small">{t('detail.highlightsSource')} : {e.highlights_source}</p>}
+        </section>
+      )}
+
 
       <section className="card stack" aria-labelledby="h-info">
         <h2 id="h-info">{t('detail.info')}</h2>
         <dl className="kv">
+          {e.subcategory && <><dt>{t('detail.specialty')}</dt><dd>{e.subcategory}</dd></>}
           <dt>{t('detail.address')}</dt><dd>{e.address ?? NA}</dd>
           <dt>{t('detail.area')}</dt><dd>{[e.neighborhood, e.commune].filter(Boolean).join(', ') || NA}</dd>
           {dist && (<><dt>{t('detail.distance')}</dt><dd>{dist}</dd></>)}

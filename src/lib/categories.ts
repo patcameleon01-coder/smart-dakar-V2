@@ -57,6 +57,7 @@ export const CATEGORY_SEED: CategorySeed[] = [
     slug: 'commerce', fr: 'Alimentation et commerce', en: 'Food & shopping', icon: 'shopping-basket',
     children: [
       { slug: 'supermarches', fr: 'Supermarchés et supérettes', en: 'Supermarkets & grocers' },
+      { slug: 'centres-commerciaux', fr: 'Centres commerciaux', en: 'Shopping centres' },
       { slug: 'marches', fr: 'Marchés', en: 'Markets' },
       { slug: 'boulangeries', fr: 'Boulangeries et pâtisseries', en: 'Bakeries & pastry shops' },
       { slug: 'restaurants', fr: 'Restaurants, fast-foods et cafés', en: 'Restaurants, fast food & cafés' },
