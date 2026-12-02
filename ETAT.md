@@ -296,3 +296,8 @@ data/seed/sante-2026-11-15.csv OK. Autres thèmes fait (18-19/11, dpl_ELmDC1iC7M
 - Liens directs sans écran d'accueil imposé ; bouton Urgence masqué sur les fiches (SOS déjà dans l'en-tête).
 - Accessibilité : 0 violation axe sur 14 écrans, clair et sombre. Premier chargement 216 → 191 Ko.
 - Sécurité : fonctions admin toutes protégées (_require_admin / is_staff) ; has_role/is_staff laissées ouvertes car utilisées par les règles de lecture publique. À faire par l'utilisateur : activer « Leaked password protection » dans Supabase → Authentication.
+
+## 2026-12-02 (3) — 6 propositions appliquées et déployées (commit 4fa5cfa), puis test critique
+- Recherche v4 en base (synonymes → catégories, seuil 0,6, tri par type de lieu, total_count) ; category_counts() ; 8 doublons archivés (audit_log).
+- Noms « #n » conservés : lieux distincts à la même adresse approximative (contrainte establishments_dedupe_idx).
+- Test critique : voir le rapport du 2 décembre dans la conversation (GPS manquant sur hôpitaux/TER/pompiers, « Vérifié » sur 1 214 fiches OSM, pages légales brouillon, lang=fr en anglais, « pharmacie de garde » liste 278 pharmacies, 404 en 200, recherches en langage naturel sans résultat).
