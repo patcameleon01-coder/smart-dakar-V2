@@ -21,7 +21,9 @@ export function DailyDiscovery({ variant = 'list' }: { variant?: 'list' | 'banne
   const r = useLoaded(() => searchEstablishments({ pageSize: 50 }), [])
   const list = r.data ?? []
   if (r.loading || r.error || list.length === 0) return null
-  const e = list[dayIndex() % list.length]
+  // Ordre fixe (par identifiant) : la fiche du jour ne change pas si le tri de la recherche évolue dans la journée.
+  const stable = [...list].sort((x, y) => x.id.localeCompare(y.id))
+  const e = stable[dayIndex() % stable.length]
   if (variant === 'banner') {
     const where = [label(e.category_slug), e.neighborhood ?? e.commune].filter(Boolean).join(' · ')
     return (

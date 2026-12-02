@@ -137,7 +137,8 @@
     "toConfirm": "Horaires repris d'OpenStreetMap, à confirmer auprès de l'établissement.",
     "toConfirmShort": "à confirmer",
     "osmSource": "OpenStreetMap (© contributeurs, licence ODbL)",
-    "allDay": "24h/24"
+    "allDay": "24h/24",
+    "hoursUnknown": "Horaires pas encore connus. Vous les connaissez ? Utilisez « Signaler un problème » en bas de la fiche."
   },
   "days": {
     "sun": "Dimanche",
@@ -262,7 +263,7 @@
   "emergency": {
     "title": "Numéros d'urgence",
     "intro": "Numéros à composer en cas d'urgence à Dakar. Chaque numéro indique d'où il vient et quand il a été relevé.",
-    "caution": "En cas de doute, composez le numéro et confirmez auprès du service joint. Ces numéros n'ont pas encore été vérifiés auprès d'un texte officiel.",
+    "caution": "En cas de doute, composez le numéro et confirmez auprès du service joint. Chaque numéro indique sa source : seuls ceux issus d'un site officiel sont présentés comme tels.",
     "call": "Appeler le {{number}}",
     "source": "Source",
     "consulted": "relevé le {{date}}",
@@ -439,13 +440,12 @@
     "privacyTitle": "Confidentialité",
     "termsTitle": "Conditions d'utilisation",
     "aboutTitle": "À propos",
-    "reviewNeeded": "Texte de base à faire relire par un juriste et à compléter (éditeur, contact, droit applicable) avant le lancement public.",
     "aboutText": "Smart Dakar est un guide pratique gratuit de Dakar. La qualité et la traçabilité des informations priment sur leur quantité : chaque fiche indique sa source et sa date de vérification quand elles existent.",
     "version": "Version {{v}}",
     "privacy": {
       "collect": {
         "h": "Données collectées",
-        "p": "Consulter l'annuaire ne demande aucun compte. Si vous créez un compte, nous enregistrons votre e-mail, votre nom affiché facultatif, vos favoris, vos signalements et vos contributions."
+        "p": "Consulter l'annuaire ne demande aucun compte. Sans compte, vos favoris restent sur votre appareil. Si vous créez un compte, nous enregistrons votre e-mail, votre nom affiché facultatif, vos favoris, vos signalements et vos contributions. Les signalements et messages envoyés sans compte sont liés à un identifiant aléatoire de l'appareil, pour limiter les abus."
       },
       "geo": {
         "h": "Localisation",
@@ -453,11 +453,11 @@
       },
       "cache": {
         "h": "Stockage sur l'appareil",
-        "p": "Pour fonctionner hors ligne, l'application garde sur votre appareil une copie des dernières fiches consultées, votre langue et votre thème. Vous pouvez l'effacer dans Paramètres."
+        "p": "Pour fonctionner hors ligne, l'application garde sur votre appareil une copie des dernières fiches consultées, vos favoris sans compte, votre langue et votre thème. Vous pouvez tout effacer depuis la page Profil ou les réglages de votre navigateur."
       },
       "rights": {
         "h": "Vos droits",
-        "p": "Vous pouvez supprimer votre compte depuis votre profil. Vous pouvez demander l'accès, la rectification ou l'effacement de vos données via le contact de l'éditeur."
+        "p": "Vous pouvez supprimer votre compte depuis votre profil. Pour demander l'accès, la rectification ou l'effacement de vos données, utilisez le formulaire de contact de la page À propos."
       },
       "retention": {
         "h": "Conservation",
@@ -493,7 +493,15 @@
         "h": "Responsabilité",
         "p": "L'éditeur ne peut être tenu responsable d'une décision prise sur la base d'une information obsolète ou erronée malgré ses efforts de vérification."
       }
-    }
+    },
+    "publisherTitle": "Éditeur et contact",
+    "publisherText": "Smart Dakar est édité par l'équipe Smart Dakar, à Dakar. Pour toute question, demande d'accès, de rectification ou d'effacement de vos données :",
+    "contactLink": "écrivez-nous via le formulaire de contact.",
+    "contactTitle": "Nous écrire",
+    "contactMessage": "Votre message",
+    "contactReply": "Adresse e-mail pour vous répondre (facultatif)",
+    "contactReplyHint": "Elle ne sert qu'à vous répondre.",
+    "contactThanks": "Merci, votre message a bien été transmis à l'équipe."
   },
   "payment": {
     "pending": "En attente",

@@ -137,7 +137,8 @@
     "toConfirm": "Hours taken from OpenStreetMap, to be confirmed with the place.",
     "toConfirmShort": "to be confirmed",
     "osmSource": "OpenStreetMap (© contributors, ODbL licence)",
-    "allDay": "Open 24 hours"
+    "allDay": "Open 24 hours",
+    "hoursUnknown": "Opening hours not known yet. Know them? Use “Report a problem” at the bottom of this page."
   },
   "days": {
     "sun": "Sunday",
@@ -262,7 +263,7 @@
   "emergency": {
     "title": "Emergency numbers",
     "intro": "Numbers to dial in an emergency in Dakar. Each number shows where it comes from and when it was noted.",
-    "caution": "If in doubt, dial the number and confirm with the service you reach. These numbers have not yet been checked against an official text.",
+    "caution": "If in doubt, call and confirm with the service you reach. Each number shows its source: only those from an official website are presented as official.",
     "call": "Call {{number}}",
     "source": "Source",
     "consulted": "noted on {{date}}",
@@ -439,13 +440,12 @@
     "privacyTitle": "Privacy",
     "termsTitle": "Terms of use",
     "aboutTitle": "About",
-    "reviewNeeded": "Baseline text to be reviewed by a lawyer and completed (publisher, contact, governing law) before public launch.",
     "aboutText": "Smart Dakar is a free practical guide to Dakar. Quality and traceability of information come before quantity: each listing shows its source and verification date when they exist.",
     "version": "Version {{v}}",
     "privacy": {
       "collect": {
         "h": "Data collected",
-        "p": "Browsing the directory requires no account. If you create an account, we store your email, optional display name, favorites, reports and contributions."
+        "p": "Browsing the directory needs no account. Without an account, your favourites stay on your device. If you create an account, we store your email, optional display name, favourites, reports and contributions. Reports and messages sent without an account are tied to a random device identifier, to limit abuse."
       },
       "geo": {
         "h": "Location",
@@ -453,11 +453,11 @@
       },
       "cache": {
         "h": "On-device storage",
-        "p": "To work offline, the app keeps on your device a copy of the last listings you viewed, your language and your theme. You can erase it in Settings."
+        "p": "To work offline, the app keeps on your device a copy of recently viewed places, your favourites without an account, your language and theme. You can clear everything from the Profile page or your browser settings."
       },
       "rights": {
         "h": "Your rights",
-        "p": "You can delete your account from your profile. You can request access, correction or erasure of your data through the publisher's contact."
+        "p": "You can delete your account from your profile. To request access, correction or deletion of your data, use the contact form on the About page."
       },
       "retention": {
         "h": "Retention",
@@ -493,7 +493,15 @@
         "h": "Liability",
         "p": "The publisher cannot be held liable for a decision based on outdated or incorrect information despite its verification efforts."
       }
-    }
+    },
+    "publisherTitle": "Publisher and contact",
+    "publisherText": "Smart Dakar is published by the Smart Dakar team in Dakar. For any question, or to access, correct or delete your data:",
+    "contactLink": "write to us through the contact form.",
+    "contactTitle": "Contact us",
+    "contactMessage": "Your message",
+    "contactReply": "Email to reply to you (optional)",
+    "contactReplyHint": "Used only to reply to you.",
+    "contactThanks": "Thank you, your message has been sent to the team."
   },
   "payment": {
     "pending": "Pending",

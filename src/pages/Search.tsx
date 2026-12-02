@@ -1,6 +1,6 @@
 import { hasPlaces, useCategoryCounts } from '../lib/categoryCounts'
 import { useEffect, useMemo, useState } from 'react'
-import { Link, useParams, useSearchParams } from 'react-router-dom'
+import { Link, Navigate, useParams, useSearchParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { EstablishmentCard } from '../components/EstablishmentCard'
 import { useCategoryLabel } from '../components/CategoryGrid'
@@ -65,6 +65,9 @@ export function SearchPage() {
   const emptyCategory = !!current && counts != null && counts.get(current.slug) === 0
   const tops = categories.filter((c) => !c.parent_id)
   const hasMore = (res.data?.length ?? 0) === PAGE
+
+  // « pharmacie de garde » : la seule réponse fiable est la liste officielle de la semaine, pas toutes les pharmacies.
+  if (/\bgarde\b/i.test(dq) && (/pharma/i.test(dq) || dq.trim().toLowerCase() === 'garde')) return <Navigate to="/pharmacies-de-garde" replace />
 
   return (
     <div className="stack">
@@ -131,9 +134,6 @@ export function SearchPage() {
         <Link to={`/carte?${new URLSearchParams({ ...(category ? { cat: category } : {}), ...(q ? { q } : {}) }).toString()}`} className="btn small"><Icon name="map" size={16} />{t('search.seeOnMap')}</Link>
       </div>
 
-      {/garde/i.test(q) && (
-        <Link to="/pharmacies-de-garde" className="banner duty-link"><Icon name="clock" size={18} />{t('search.dutyShortcut')}</Link>
-      )}
       {!res.loading && rows.length > 0 && (
         <p className="muted" aria-live="polite"><strong>{t('search.count', { count: rows[0].total_count ?? rows.length })}</strong></p>
       )}

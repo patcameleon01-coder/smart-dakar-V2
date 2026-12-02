@@ -1,6 +1,6 @@
 // Page d'une fiche pour les moteurs de recherche et les aperçus de partage :
 // on sert l'application habituelle, en remplaçant l'en-tête par le titre, la description et les données structurées du lieu.
-import { esc, origin, sb } from './_seo'
+import { esc, origin, sb, SB_KEY, SB_URL } from './_seo'
 
 export const config = { runtime: 'edge' }
 
@@ -18,10 +18,26 @@ export default async function handler(req: Request): Promise<Response> {
   if (!/^[a-z0-9-]{1,160}$/.test(slug)) return new Response(html, { headers: { 'content-type': 'text/html; charset=utf-8' } })
 
   let e: Row | undefined
+  let lookupFailed = false
   try {
     const rows = await sb<Row[]>(`establishments?slug=eq.${encodeURIComponent(slug)}&status=eq.published&select=slug,name,description_fr,address,phone,website,neighborhood,commune,lat,lng,status,categories(name_fr,slug)&limit=1`)
     e = rows[0]
-  } catch { /* sans données : page générique */ }
+  } catch { lookupFailed = true /* base injoignable : page générique, jamais un faux 404 */ }
+
+  if (!e && !lookupFailed) {
+    // Doublon archivé : redirection permanente vers la fiche conservée.
+    try {
+      const r = await fetch(`${SB_URL}/rest/v1/rpc/resolve_slug`, {
+        method: 'POST', headers: { apikey: SB_KEY, Authorization: `Bearer ${SB_KEY}`, 'content-type': 'application/json' },
+        body: JSON.stringify({ p_slug: slug }),
+      })
+      const kept = r.ok ? ((await r.json()) as string | null) : null
+      if (kept && kept !== slug && /^[a-z0-9-]{1,160}$/.test(kept)) return Response.redirect(`${base}/lieu/${kept}`, 301)
+    } catch { /* sans réponse : page 404 ci-dessous */ }
+    // Fiche inexistante : vraie réponse 404 (et non indexable), l'application affiche son message.
+    html = html.replace('</head>', '    <meta name="robots" content="noindex" />\n  </head>')
+    return new Response(html, { status: 404, headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'public, max-age=0, s-maxage=600' } })
+  }
 
   if (e) {
     const place = [e.neighborhood, e.commune].filter(Boolean).join(', ')

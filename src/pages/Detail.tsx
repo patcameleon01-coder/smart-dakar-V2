@@ -1,3 +1,4 @@
+import { supabase } from '../lib/supabase'
 import { requireSupabase } from '../lib/supabase'
 import { OrgMark } from '../components/OrgMark'
 import { useEffect, useState, type FormEvent } from 'react'
@@ -75,17 +76,6 @@ function ReportForm({ establishmentId }: { establishmentId: string }) {
 }
 
 /** État de fiabilité : pastille pleine = vérifiée, pointillée = à confirmer. */
-function Stamp({ verified, label }: { verified: boolean; label: string }) {
-  return (
-    <div className={`stamp ${verified ? 'ok' : ''}`} role="img" aria-label={label}>
-      <svg viewBox="0 0 20 20" aria-hidden="true">
-        <circle cx="10" cy="10" r="7.5" fill={verified ? '#2f7a55' : '#e2cf7a'} stroke={verified ? '#2f7a55' : '#5c6b63'} strokeWidth="1.5" strokeDasharray={verified ? '0' : '3 2'} />
-        {verified && <path d="M6.5 10.2l2.4 2.4 4.6-5" fill="none" stroke="#fff" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />}
-      </svg>
-      <span>{label}</span>
-    </div>
-  )
-}
 
 /** Mission de contribution : les informations qui manquent pour faire monter la fiche. */
 function Mission({ slug, lang, missing, done }: { slug: string; lang: 'fr' | 'en'; missing: string[]; done: number }) {
@@ -138,6 +128,15 @@ export function Detail() {
   const pos = usePosition()
   const { ids, toggle } = useFavorites()
   const res = useLoaded(() => getEstablishment(slug), [slug])
+  // Fiche archivée comme doublon : on ouvre directement la fiche conservée.
+  useEffect(() => {
+    if (res.loading || res.error || res.data !== null || !supabase) return
+    let live = true
+    supabase.rpc('resolve_slug', { p_slug: slug }).then(({ data }) => {
+      if (live && typeof data === 'string' && data && data !== slug) nav(`/lieu/${data}`, { replace: true })
+    })
+    return () => { live = false }
+  }, [res.loading, res.error, res.data, slug]) // eslint-disable-line react-hooks/exhaustive-deps
   const [showReport, setShowReport] = useState(false)
   const [showPhoto, setShowPhoto] = useState(false)
   const lang = i18n.language === 'en' ? 'en' : 'fr'
@@ -210,7 +209,6 @@ export function Detail() {
         </div>
       </header>
 
-      <Stamp verified={e.verification === 'verified'} label={e.verification === 'verified' ? t('verification.verified') : t('verification.unverified')} />
       {e.verification !== 'verified' && <Mission slug={e.slug} lang={lang} missing={missing} done={4 - missing.length} />}
 
       <Gallery photos={photos} name={e.name} skipFirst />
@@ -228,7 +226,7 @@ export function Detail() {
         <button className="btn" aria-pressed={fav} onClick={onFav}><Icon name="heart" size={18} style={fav ? { fill: 'currentColor', color: 'var(--red)' } : undefined} />{fav ? t('detail.unfavorite') : t('detail.favorite')}</button>
       </div>
 
-      {desc && <p>{desc}</p>}
+      {desc && <p lang={lang === 'en' && !e.description_en && !isImportNote(rawDesc) ? 'fr' : undefined}>{desc}</p>}
 
 
       <section className="card stack" aria-labelledby="h-info">
@@ -238,11 +236,10 @@ export function Detail() {
           <dt>{t('detail.area')}</dt><dd>{[e.neighborhood, e.commune].filter(Boolean).join(', ') || NA}</dd>
           {dist && (<><dt>{t('detail.distance')}</dt><dd>{dist}</dd></>)}
           <dt>{t('detail.phone')}</dt><dd>{e.phone ?? NA}{e.phone && e.phone_source === 'osm' && <span className="muted small"> · {t('detail.toConfirmShort')}</span>}</dd>
-          <dt>WhatsApp</dt><dd>{e.whatsapp ?? NA}</dd>
-          <dt>{t('detail.website')}</dt>
-          <dd>{e.website ? <a href={e.website} target="_blank" rel="noopener noreferrer nofollow">{e.website.replace(/^https?:\/\//, '')}</a> : NA}</dd>
-          <dt>{t('detail.payments')}</dt><dd>{e.payment_methods.length ? e.payment_methods.join(', ') : NA}</dd>
-          <dt>{t('detail.services')}</dt><dd>{e.services.length ? e.services.join(', ') : NA}</dd>
+          {e.whatsapp && <><dt>WhatsApp</dt><dd>{e.whatsapp}</dd></>}
+          {e.website && <><dt>{t('detail.website')}</dt><dd><a href={e.website} target="_blank" rel="noopener noreferrer nofollow">{e.website.replace(/^https?:\/\//, '').replace(/\/$/, '')}</a></dd></>}
+          {e.payment_methods.length > 0 && <><dt>{t('detail.payments')}</dt><dd>{e.payment_methods.join(', ')}</dd></>}
+          {e.services.length > 0 && <><dt>{t('detail.services')}</dt><dd>{e.services.join(', ')}</dd></>}
         </dl>
       </section>
 
@@ -252,7 +249,7 @@ export function Detail() {
           {openNow != null && <span className={`badge ${openNow ? 'ok' : 'bad'}`}>{openNow ? t('now.open') : t('now.closed')}</span>}
         </div>
         {e.hours_source === 'osm' && hours.length > 0 && <p className="muted small">{t('detail.toConfirm')}</p>}
-        {hours.length === 0 ? <p className="muted">{NA}</p> : (
+        {hours.length === 0 ? <p className="muted">{t('detail.hoursUnknown')}</p> : (
           <dl className="kv">
             {hours.map((h) => (<><dt key={`d${h.id}`}>{t(`days.${DAYS[h.weekday]}`)}</dt><dd key={`v${h.id}`}>{h.opens.slice(0, 5) === '00:00' && h.closes.slice(0, 5) === '00:00' ? t('detail.allDay') : `${h.opens.slice(0, 5)} – ${h.closes.slice(0, 5)}`}</dd></>))}
           </dl>
@@ -262,6 +259,7 @@ export function Detail() {
 
       {e.lat != null && e.lng != null && <TripPlanner dest={{ lat: e.lat, lng: e.lng, name: e.name, neighborhood: e.neighborhood, commune: e.commune }} />}
 
+      {(e.price_min != null || e.price_history.length > 0) && (
       <section className="card stack" aria-labelledby="h-price">
         <h2 id="h-price">{t('detail.prices')}</h2>
         {e.price_min == null ? <p className="muted">{NA}</p> : (
@@ -279,6 +277,7 @@ export function Detail() {
           </table>
         )}
       </section>
+      )}
 
       <section className="card stack" aria-labelledby="h-prov">
         <h2 id="h-prov">{t('detail.provenance')}</h2>

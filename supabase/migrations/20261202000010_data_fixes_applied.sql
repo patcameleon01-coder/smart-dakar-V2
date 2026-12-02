@@ -1,0 +1,11 @@
+-- Opérations de données appliquées le 2026-12-02 (accord : « lance pour tout »), chacune tracée dans audit_log :
+--  • phone_formatted (61) : téléphones sans indicatif → « +221 XX XXX XX XX » ;
+--  • name_typo_fixed (5) : Commisariat/Comissariat → Commissariat, Phamacie → Pharmacie, Grand Mosqué → Grande Mosquée ;
+--  • name_capitalized (26) : majuscule initiale des noms écrits tout en minuscules ;
+--  • description_unsupported_claim_removed (2) : Pharmacie Guigon, Hôpital Principal ;
+--  • gps_from_osm (18) : positions OpenStreetMap concordant avec l'adresse connue (hôpitaux, centres de santé, gares TER, CCIAD, 4 ambassades) ;
+--  • ter_station_republished_gps (10) : gares TER archivées faute de position, republiées avec la position OSM ;
+--  • emergency_numbers : SAMU (1515) sourcé sur sante.gouv.sn ; ajout du numéro vert 800 00 50 50 (même source).
+-- Les requêtes exactes figurent dans l'historique des migrations Supabase (data_cleanup_phones_names, fix_unsupported_descriptions,
+-- gps_from_osm_and_ter_stations, ter_stations_republished_with_gps, emergency_samu_official).
+select 1;
