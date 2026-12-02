@@ -348,3 +348,8 @@ data/seed/sante-2026-11-15.csv OK. Autres thèmes fait (18-19/11, dpl_ELmDC1iC7M
 - Tracés approx : AFTU 50/64 lignes, Dem Dikk sans tracé OSM 17/22 (585 repères). Non tracées (données insuffisantes) : AFTU 1,2,25,26,29,3,31,36,39,4,45,5,54,56,62,65,74 (liste à revoir) ; DDD 15,18,20,228,319.
 - transit_place_line(line) : DP + contrôles (≥4 repères, ≥50 %, localité nommée ⇒ candidat à < 4,5 km, sauts ≤ 9 km, détour ≤ 3×+3 km). Après tout import : select rebuild_transit_segments().
 - Front (TripPlanner v2, PlanCard) prêt, tests 119 OK — déploiement à faire après accord.
+
+## (10) Itinéraires rapides — 2026-12-02 23:45
+- 000026 appliqué (accord via la demande Supabase) : transit_transfers précalculé (11 727 points), plan_trip_v2 en 0,08 s (12 s avant). rebuild_transit_segments() ≈ 27 s, à relancer après tout import de lignes.
+- Testé en visiteur (Chrome) : Parcelles → Hôpital Principal = BRT B1 puis Dem Dikk 16B (≈ 55 min), étapes détaillées OK.
+- Local, non déployé : libellé « position approximative » rendu générique (AFTU + Dem Dikk).
