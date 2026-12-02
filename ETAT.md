@@ -288,3 +288,11 @@ data/seed/sante-2026-11-15.csv OK. Autres thèmes fait (18-19/11, dpl_ELmDC1iC7M
 - Test transports aligné (« Dakar » seul exclu volontairement). 91/91 tests OK.
 - Description SEO : la note « Donnée OpenStreetMap… » n'est plus publiée, remplacée par une description générée.
 - Reste côté utilisateur : valider les 57 photos (Admin → Images), saisir les gardes (Admin → Gardes), confirmer les horaires des 3 pharmacies « de nuit », soumettre le sitemap à Google Search Console.
+
+## 2026-12-02 (2) — 8 améliorations (accord : « Tout mettre en ligne »)
+- Base : phone_source / hours_source (« à confirmer »), déclencheurs de confirmation, report_anonymous (5/jour/appareil, 20/jour/fiche), index.
+- Données OSM (API officielle, lues le 2026-12-02) : +12 téléphones (78 autres fiches avaient déjà un numéro, non écrasé), horaires sur 50 fiches (314 créneaux). 3 formats d'horaires non standard ignorés.
+- Fiche : note d'import remplacée par une phrase lisible, source OSM liée, badge ouvert/fermé (0 = dimanche), signalement sans compte + raccourcis.
+- Liens directs sans écran d'accueil imposé ; bouton Urgence masqué sur les fiches (SOS déjà dans l'en-tête).
+- Accessibilité : 0 violation axe sur 14 écrans, clair et sombre. Premier chargement 216 → 191 Ko.
+- Sécurité : fonctions admin toutes protégées (_require_admin / is_staff) ; has_role/is_staff laissées ouvertes car utilisées par les règles de lecture publique. À faire par l'utilisateur : activer « Leaked password protection » dans Supabase → Authentication.
