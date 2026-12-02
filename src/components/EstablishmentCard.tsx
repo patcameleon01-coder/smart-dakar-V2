@@ -68,7 +68,7 @@ export function EstablishmentCard({ e, categoryLabel, variant = 'row' }: { e: Op
         {dist && <> · <strong>{dist}</strong></>}
       </div>
       <div className="row">
-        <VerificationBadge status={e.verification} />
+        <VerificationBadge status={e.verification} trust={e.trust} />
         {e.is_open != null && <span className={`badge ${e.is_open ? 'ok' : 'bad'}`}>{e.is_open ? t('now.open') : t('now.closed')}</span>}
       </div>
     </li>

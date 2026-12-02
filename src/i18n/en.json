@@ -138,7 +138,8 @@
     "toConfirmShort": "to be confirmed",
     "osmSource": "OpenStreetMap (© contributors, ODbL licence)",
     "allDay": "Open 24 hours",
-    "hoursUnknown": "Opening hours not known yet. Know them? Use “Report a problem” at the bottom of this page."
+    "hoursUnknown": "Opening hours not known yet. Know them? Use “Report a problem” at the bottom of this page.",
+    "status": "Status"
   },
   "days": {
     "sun": "Sunday",
@@ -508,5 +509,17 @@
     "succeeded": "Succeeded",
     "failed": "Failed",
     "cancelled": "Cancelled"
+  },
+  "trust": {
+    "toCheck": "To check",
+    "community": "To confirm",
+    "question": "Is this information correct?",
+    "yes": "Yes, it’s correct",
+    "no": "No, something is wrong",
+    "thanks": "Thank you! Your answer helps verify this place.",
+    "counts": "{{yes}} confirmation(s) · {{no}} disagreement(s)",
+    "approx": "Approximate location: the street of the known address, not the exact building.",
+    "howTitle": "How a place is verified",
+    "how": "“Verified” is given automatically: official source, place managed by the business, or at least 3 visitors confirming the information. A reported place becomes “To check”."
   }
 }

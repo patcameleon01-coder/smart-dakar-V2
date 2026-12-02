@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { Icon } from './Icon'
 import { config, backendConfigured } from '../lib/config'
 import { formatDate } from '../lib/format'
-import type { Verification } from '../lib/types'
+import type { Verification, Trust } from '../lib/types'
 
 export function Loading() {
   const { t } = useTranslation()
@@ -53,8 +53,12 @@ export function StaleNotice({ savedAt }: { savedAt?: number }) {
   )
 }
 
-export function VerificationBadge({ status }: { status: Verification }) {
+export function VerificationBadge({ status, trust, reason }: { status: Verification; trust?: Trust; reason?: string | null }) {
   const { t } = useTranslation()
+  // Niveau calculé automatiquement quand il est connu ; sinon (démo, ancien cache) l'ancien statut.
+  if (trust === 'verified') return <span className="badge ok" title={reason ?? undefined}><Icon name="badge-check" size={14} />{t('verification.verified')}</span>
+  if (trust === 'to_check') return <span className="badge warn" title={reason ?? undefined}>{t('trust.toCheck')}</span>
+  if (trust === 'community') return <span className="badge" title={reason ?? undefined}>{t('trust.community')}</span>
   if (status === 'verified') return <span className="badge ok"><Icon name="badge-check" size={14} />{t('verification.verified')}</span>
   if (status === 'pending') return <span className="badge warn">{t('verification.pending')}</span>
   if (status === 'rejected') return <span className="badge bad">{t('verification.rejected')}</span>

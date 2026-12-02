@@ -35,6 +35,8 @@ export interface EmergencyNumber {
 }
 
 /** Ligne renvoyée par la fonction SQL search_establishments. */
+export type Trust = 'verified' | 'community' | 'to_check'
+
 export interface SearchResult {
   id: string
   slug: string
@@ -53,6 +55,8 @@ export interface SearchResult {
   updated_at: string
   distance_m: number | null
   total_count?: number
+  /** Niveau de confiance calculé automatiquement (voir refresh_trust). */
+  trust?: Trust
 }
 
 export interface Source {
@@ -115,6 +119,9 @@ export interface EstablishmentDetail {
   status: 'draft' | 'published' | 'archived' | 'closed'
   featured: boolean
   verification: Verification
+  trust?: Trust
+  trust_reason?: string | null
+  geo_precision?: 'exact' | 'street'
   verified_at: string | null
   source_checked_on: string | null
   updated_at: string

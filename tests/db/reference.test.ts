@@ -65,7 +65,7 @@ describe("numéros d'urgence", () => {
     const rows = await as(db, { role: 'anon' }, async () =>
       (await db.query<{ number: string; source_url: string; consulted_on: string }>(
         'select number, source_url, consulted_on from emergency_numbers order by sort_order')).rows)
-    expect(rows.map((r) => r.number)).toEqual(['17', '18', '1515'])
+    expect(rows.map((r) => r.number)).toEqual(['17', '18', '1515', '800 00 50 50', '800 00 17 00'])
     expect(rows.every((r) => r.source_url.startsWith('https://') && r.consulted_on)).toBe(true)
   })
 
@@ -94,11 +94,12 @@ describe("numéros d'urgence", () => {
     const n = (await db.query<{ number: string }>(`select number from emergency_numbers where slug = 'samu'`)).rows[0].number
     expect(n).toBe('1515')
 
+    const count = () => as(db, { role: 'authenticated', uid: adm }, async () =>
+      (await db.query<{ n: number }>(`select count(*)::int as n from audit_log where entity = 'emergency_numbers' and action = 'UPDATE'`)).rows[0].n)
+    const before = await count()
     await as(db, { role: 'authenticated', uid: adm }, () =>
       db.query(`update emergency_numbers set sort_order = 31 where slug = 'samu'`))
-    const log = await as(db, { role: 'authenticated', uid: adm }, async () =>
-      (await db.query(`select count(*)::int as n from audit_log where entity = 'emergency_numbers' and action = 'UPDATE'`)).rows[0])
-    expect(log).toEqual({ n: 1 })
+    expect(await count()).toBe(before + 1)
   })
 
   it('refuse un numéro au format invalide', async () => {

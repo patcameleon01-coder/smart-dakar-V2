@@ -309,3 +309,13 @@ data/seed/sante-2026-11-15.csv OK. Autres thèmes fait (18-19/11, dpl_ELmDC1iC7M
   SAMU sourcé sur sante.gouv.sn + numéro vert 800 00 50 50.
 - Reste : 56 fiches sans position (surtout 36 ambassades, Abass Ndao, siège BNSP, commissariats central/Plateau, BRT, gare AIBD) ;
   17 et 18 sans source officielle sénégalaise trouvée ; badge « Vérifié » conservé (choix utilisateur) ; relecture juridique recommandée.
+
+## 2026-12-02 (5) — Vérification automatique (règle stricte), positions, numéros d'urgence
+- trust (verified/community/to_check) calculé par refresh_trust : source ≥ 3, fiche gérée par l'établissement, ou 3 visiteurs ;
+  signalements → to_check. Recalcul nocturne pg_cron « refresh-trust-daily » (03:17 UTC) + immédiat après avis/signalement.
+  Transition : aucune (choix utilisateur, règle stricte) → 53 vérifiées, 2 473 à confirmer. Réglable dans Admin → À vérifier.
+- « Ces informations sont-elles exactes ? » sur chaque fiche (confirm_place, 1 avis/appareil/fiche, 20/jour).
+- Admin : onglet « À vérifier » par défaut (seules les fiches signalées/contestées).
+- Positions : Abass Ndao (Wikidata) + 11 ambassades/consulats au niveau de la rue (geo_precision='street', mention sur la fiche). Reste 44 sans position.
+- 17 sourcé (communiqué DGPN 9 oct. 2026), numéro vert police 800 00 17 00 ; 18 : site officiel BNSP ne l'affiche pas (dit sur la fiche).
+- Recherche : badge calculé renvoyé (trust), tri par trust ; « hôpital » → catégorie hôpitaux.

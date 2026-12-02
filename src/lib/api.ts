@@ -104,7 +104,7 @@ export async function listFeatured(): Promise<Loaded<SearchResult[]>> {
   return withCache('featured', async () => {
     const { data, error } = await sb
       .from('establishments')
-      .select('id,slug,name,commune,neighborhood,address,lat,lng,phone,verification,price_min,price_max,price_as_of,updated_at,categories(slug)')
+      .select('id,slug,name,commune,neighborhood,address,lat,lng,phone,verification,trust,price_min,price_max,price_as_of,updated_at,categories(slug)')
       .eq('featured', true).eq('status', 'published').limit(8)
     if (error) throw error
     return (data as unknown as (Omit<SearchResult, 'category_slug' | 'distance_m'> & { categories: { slug: string } | null })[]).map((r) => ({
@@ -179,7 +179,7 @@ export async function listFavorites(): Promise<Loaded<SearchResult[]>> {
   return withCache('favorites', async () => {
     const { data, error } = await sb
       .from('favorites')
-      .select('establishments(id,slug,name,commune,neighborhood,address,lat,lng,phone,verification,price_min,price_max,price_as_of,updated_at,categories(slug))')
+      .select('establishments(id,slug,name,commune,neighborhood,address,lat,lng,phone,verification,trust,price_min,price_max,price_as_of,updated_at,categories(slug))')
       .order('created_at', { ascending: false })
     if (error) throw error
     type Row = { establishments: (Omit<SearchResult, 'category_slug' | 'distance_m'> & { categories: { slug: string } | null }) | null }
@@ -194,7 +194,7 @@ export async function listByIds(ids: string[]): Promise<SearchResult[]> {
   if (!ids.length) return []
   const sb = requireSupabase()
   const { data, error } = await sb.from('establishments')
-    .select('id,slug,name,commune,neighborhood,address,lat,lng,phone,verification,price_min,price_max,price_as_of,updated_at,categories(slug)')
+    .select('id,slug,name,commune,neighborhood,address,lat,lng,phone,verification,trust,price_min,price_max,price_as_of,updated_at,categories(slug)')
     .in('id', ids.slice(0, 200)).eq('status', 'published')
   if (error) throw error
   type Row = Omit<SearchResult, 'category_slug' | 'distance_m'> & { categories: { slug: string } | null }

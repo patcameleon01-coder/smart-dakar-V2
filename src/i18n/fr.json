@@ -138,7 +138,8 @@
     "toConfirmShort": "à confirmer",
     "osmSource": "OpenStreetMap (© contributeurs, licence ODbL)",
     "allDay": "24h/24",
-    "hoursUnknown": "Horaires pas encore connus. Vous les connaissez ? Utilisez « Signaler un problème » en bas de la fiche."
+    "hoursUnknown": "Horaires pas encore connus. Vous les connaissez ? Utilisez « Signaler un problème » en bas de la fiche.",
+    "status": "Statut"
   },
   "days": {
     "sun": "Dimanche",
@@ -508,5 +509,17 @@
     "succeeded": "Réussi",
     "failed": "Échoué",
     "cancelled": "Annulé"
+  },
+  "trust": {
+    "toCheck": "À vérifier",
+    "community": "À confirmer",
+    "question": "Ces informations sont-elles exactes ?",
+    "yes": "Oui, c’est exact",
+    "no": "Non, il y a une erreur",
+    "thanks": "Merci ! Votre avis aide à vérifier la fiche.",
+    "counts": "{{yes}} confirmation(s) · {{no}} désaccord(s)",
+    "approx": "Position approximative : la rue de l’adresse connue, pas le bâtiment exact.",
+    "howTitle": "Comment une fiche est vérifiée",
+    "how": "« Vérifié » est attribué automatiquement : source officielle, fiche gérée par l’établissement, ou au moins 3 visiteurs qui confirment les informations. Une fiche signalée devient « À vérifier »."
   }
 }

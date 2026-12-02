@@ -1,3 +1,4 @@
+import { ConfirmPlace } from '../components/ConfirmPlace'
 import { supabase } from '../lib/supabase'
 import { requireSupabase } from '../lib/supabase'
 import { OrgMark } from '../components/OrgMark'
@@ -203,13 +204,13 @@ export function Detail() {
         <h1>{e.categories?.slug === 'ambassades' && !embassyFlag(e.categories?.slug, e.name) && <><OrgMark name={e.name} categorySlug="ambassades" />{' '}</>}{e.name}</h1>
         <div className="row">
           <span className="muted">{label(e.categories?.slug) ?? (lang === 'en' ? e.categories?.name_en : e.categories?.name_fr) ?? NA}</span>
-          <VerificationBadge status={e.verification} />
+          <VerificationBadge status={e.verification} trust={e.trust} reason={e.trust_reason} />
           {e.status !== 'published' && <span className="badge warn">{t(`status.${e.status}`)}</span>}
           {onDuty && <Link to="/pharmacies-de-garde" className="badge ok">{t('duty.badge')}</Link>}
         </div>
       </header>
 
-      {e.verification !== 'verified' && <Mission slug={e.slug} lang={lang} missing={missing} done={4 - missing.length} />}
+      {(e.trust ? e.trust !== 'verified' : e.verification !== 'verified') && <Mission slug={e.slug} lang={lang} missing={missing} done={4 - missing.length} />}
 
       <Gallery photos={photos} name={e.name} skipFirst />
 
@@ -257,6 +258,7 @@ export function Detail() {
         {canEdit && <HoursEditor establishmentId={e.id} initial={e.opening_hours} onSaved={res.reload} />}
       </section>
 
+      {e.lat != null && e.geo_precision === 'street' && <p className="muted small">{t('trust.approx')}</p>}
       {e.lat != null && e.lng != null && <TripPlanner dest={{ lat: e.lat, lng: e.lng, name: e.name, neighborhood: e.neighborhood, commune: e.commune }} />}
 
       {(e.price_min != null || e.price_history.length > 0) && (
@@ -283,12 +285,14 @@ export function Detail() {
         <h2 id="h-prov">{t('detail.provenance')}</h2>
         <dl className="kv">
           <dt>{t('detail.source')}</dt><dd>{osm ? <a href={osm.url} target="_blank" rel="noopener noreferrer">{t('detail.osmSource')}</a> : e.sources ? (e.sources.url ? <a href={e.sources.url} target="_blank" rel="noopener noreferrer">{e.sources.name}</a> : e.sources.name) : NA}</dd>
-          <dt>{t('detail.verifiedOn')}</dt><dd>{e.verification === 'verified' ? formatDate(e.verified_at, i18n.language) ?? NA : t('verification.unverified')}</dd>
+          <dt>{t('detail.status')}</dt><dd>{e.trust_reason ?? (e.verification === 'verified' ? t('verification.verified') : t('verification.unverified'))}</dd>
           <dt>{t('detail.updatedOn')}</dt><dd>{formatDate(e.updated_at, i18n.language) ?? NA}</dd>
         </dl>
-        {e.verification !== 'verified' && <p className="muted">{t('detail.unverifiedNote')}</p>}
+        {(e.trust ? e.trust !== 'verified' : e.verification !== 'verified') && <p className="muted">{t('detail.unverifiedNote')}</p>}
         {updatedAge != null && updatedAge > STALE_AFTER_DAYS && <Notice kind="warn">{t('detail.oldNote')}</Notice>}
       </section>
+
+      <ConfirmPlace establishmentId={e.id} onNo={() => { setShowReport(true); setTimeout(() => document.getElementById('r-msg')?.focus(), 80) }} />
 
       <section className="stack" aria-labelledby="h-fix">
         <h2 id="h-fix">{t('detail.fix')}</h2>
