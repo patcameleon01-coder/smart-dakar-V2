@@ -27,7 +27,10 @@ export default async function handler(req: Request): Promise<Response> {
     const place = [e.neighborhood, e.commune].filter(Boolean).join(', ')
     const cat = e.categories?.name_fr ?? 'Lieu'
     const title = `${e.name}${place ? ` — ${place}` : ''} | Smart Dakar`
-    const desc = (e.description_fr?.trim() || `${e.name} — ${cat}${place ? `, ${place}` : ''}, Dakar.${e.address ? ` Adresse : ${e.address}.` : ''}${e.phone ? ` Téléphone : ${e.phone}.` : ''} Itinéraire et informations pratiques sur Smart Dakar.`).slice(0, 300)
+    // Les notes techniques d'import (« Donnée OpenStreetMap … ») ne sont pas des descriptions pour les lecteurs.
+    const own = e.description_fr?.trim()
+    const usable = own && !/^Donnée OpenStreetMap/i.test(own) ? own : ''
+    const desc = (usable || `${e.name} — ${cat}${place ? `, ${place}` : ''}, Dakar.${e.address ? ` Adresse : ${e.address}.` : ''}${e.phone ? ` Téléphone : ${e.phone}.` : ''} Itinéraire et informations pratiques sur Smart Dakar.`).slice(0, 300)
     const url = `${base}/lieu/${e.slug}`
     const ld: Record<string, unknown> = {
       '@context': 'https://schema.org', '@type': e.categories?.slug?.startsWith('pharmac') ? 'Pharmacy' : 'Place',
