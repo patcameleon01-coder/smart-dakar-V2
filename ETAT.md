@@ -281,3 +281,10 @@ data/seed/sante-2026-11-15.csv OK. Autres thèmes fait (18-19/11, dpl_ELmDC1iC7M
 - 01/12/2026 : +20 logos (Commons via Wikidata et recherche Chrome) : CBAO, Banque Atlantique, BCEAO, Orange, Casino, Brioche Dorée, Petrosen, Novotel, ibis, Pullman, Radisson, Dem Dikk, TER (cat. ter), UCAD (cat. universites), ISM, Institut français, Mozdahir, Croix-Rouge, RTS, UNICEF ; test emblems.test.ts. Sans logo libre : Carrefour, Super U, Senelec, Sen Eau, PAMECAS, BICIS, UBA… En attente d autorisation de déploiement.
 - 01/12/2026 : mise en attente de paiement manuelle (choix de Mabanza : aucune fiche masquée en masse) ; onglet Admin « En attente de paiement » + bouton admin sur chaque fiche ; migration 20261201000001_payment_holds appliquée.
 - 01/12/2026 : pharmacies de garde (table pharmacy_duty, saisie admin « Gardes » avec rapprochement pg_trgm, page /pharmacies-de-garde, badge, raccourci accueil) ; éditeur d horaires sur la fiche (personnel/propriétaire) ; approbation groupée des photos libres ; SEO : api/lieu (meta, OG, JSON-LD), api/sitemap, api/robots (fonctions Edge Vercel). En attente d autorisation de déploiement.
+
+## 2026-12-02 — Mise en ligne (accord : « finalise tout »)
+- Déployé sur smart-dakar-v2 et smart-dakar-v2-final (commit cc059af) : pharmacies de garde, éditeur d'horaires, approbation groupée des photos libres, pages /lieu/:slug avec titre + JSON-LD, sitemap (2 533 URL), robots.
+- Index ajouté : pharmacy_duty.created_by (migration 20261202000001, appliquée).
+- Test transports aligné (« Dakar » seul exclu volontairement). 91/91 tests OK.
+- Description SEO : la note « Donnée OpenStreetMap… » n'est plus publiée, remplacée par une description générée.
+- Reste côté utilisateur : valider les 57 photos (Admin → Images), saisir les gardes (Admin → Gardes), confirmer les horaires des 3 pharmacies « de nuit », soumettre le sitemap à Google Search Console.
