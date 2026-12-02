@@ -1,4 +1,4 @@
--- Revue complète des doublons (2026-12-02). 8 doublons certains archivés (réversible), photos rattachées à la fiche conservée,
+-- Revue complète des doublons (2026-12-02). 8 doublons certains archivés (réversible), (photos laissées sur la fiche archivée : leur modération est réservée à l'équipe),
 -- anciennes adresses redirigées (audit 'duplicate_archived'). Les cas incertains restent publiés (voir ETAT.md).
 -- Correction : la Polyclinique Louis Pasteur (Rufisque) portait le numéro de l'Institut Pasteur ; numéro de la liste BCEAO.
 create temp table dup(keep_slug text, drop_slug text, copy_website boolean) on commit drop;
@@ -21,7 +21,6 @@ begin
     select id, name, website into d, dn, dw from public.establishments where slug = r.drop_slug and status = 'published';
     if k is null or d is null then raise exception 'doublon introuvable : % / %', r.keep_slug, r.drop_slug; end if;
     if r.copy_website then update public.establishments set website = coalesce(website, dw) where id = k; end if;
-    update public.photos set establishment_id = k, is_primary = false where establishment_id = d;
     update public.favorites f set establishment_id = k where establishment_id = d
       and not exists (select 1 from public.favorites g where g.establishment_id = k and g.user_id = f.user_id);
     update public.establishments set status = 'archived', updated_at = now() where id = d;

@@ -45,7 +45,7 @@ create or replace function public.rebuild_transit_segments()
 returns int language plpgsql security definer set search_path = public as $$
 declare n int;
 begin
-  delete from transit_segments;
+  delete from transit_segments where true;
   insert into transit_segments (line_id, seq, a_name, a_lat, a_lng, b_name, b_lat, b_lng, len_m, cum_m, approx)
   select line_id, seq, a_name, a_lat, a_lng, b_name, b_lat, b_lng, len_m,
          coalesce(sum(len_m) over (partition by line_id order by seq rows between unbounded preceding and 1 preceding), 0),
@@ -71,7 +71,9 @@ revoke execute on function public.rebuild_transit_segments() from public, anon, 
 create or replace function public.plan_trip_v2(o_lat double precision, o_lng double precision, d_lat double precision, d_lng double precision,
   max_walk int default 1000)
 returns jsonb language sql stable set search_path = public as $$
-with seg as (select s.*, l.network, l.code, l.name line_name, l.fare_fcfa, l.verification, l.terminus_a, l.terminus_b from transit_segments s join transit_lines l on l.id = s.line_id),
+with seg as (select s.*, l.network, l.code, l.name line_name, l.fare_fcfa, l.verification, coalesce(l.terminus_a, (select x.a_name from transit_segments x where x.line_id = s.line_id order by x.seq limit 1)) terminus_a,
+  coalesce(l.terminus_b, (select x.b_name from transit_segments x where x.line_id = s.line_id order by x.seq desc limit 1)) terminus_b
+  from transit_segments s join transit_lines l on l.id = s.line_id),
 po as (select seg.*, (tp_proj(o_lat, o_lng, a_lat, a_lng, b_lat, b_lng)).* from seg
        where a_lat between least(o_lat, d_lat) - 0.3 and greatest(o_lat, d_lat) + 0.3),
 pd as (select seg.*, (tp_proj(d_lat, d_lng, a_lat, a_lng, b_lat, b_lng)).* from seg
@@ -149,8 +151,10 @@ one as (
   where abs(x.pos1 - o.pos) >= 500 and abs(d.pos - x.pos2) >= 500
 ),
 alls as (select j, score from direct union all select j, score from one),
--- une seule option par combinaison de lignes, en gardant la plus rapide ; directs avant correspondances à durée proche
-ranked as (select j, score from alls order by score limit 40)
+-- une seule option par combinaison de lignes (les deux sens d'une même ligne comptent pour une), la plus rapide
+ranked as (select distinct on (sig) j, score from (
+  select j, score, (select string_agg((l ->> 'network') || ':' || (l ->> 'code'), '>') from jsonb_array_elements(j -> 'legs') l where l ->> 'type' = 'ride') sig
+  from alls) a order by sig, score)
 select coalesce(jsonb_agg(j order by score), '[]'::jsonb) from (select j, score from ranked order by score limit 5) z
 $$;
 grant execute on function public.plan_trip_v2(double precision, double precision, double precision, double precision, int) to anon, authenticated;

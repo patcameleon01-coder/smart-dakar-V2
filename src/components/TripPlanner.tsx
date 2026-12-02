@@ -156,7 +156,7 @@ export function TripPlanner({ dest }: { dest: Dest }) {
   )
 }
 
-function PlanCard({ plan, best }: { plan: TripPlan; best: boolean }) {
+export function PlanCard({ plan, best }: { plan: TripPlan; best: boolean }) {
   const { t } = useTranslation()
   const net = (n?: string) => (n ? t(`trip.network.${n}`) : '')
   const first = plan.legs[0]
@@ -164,7 +164,7 @@ function PlanCard({ plan, best }: { plan: TripPlan; best: boolean }) {
     <li className={`item trip-plan${best ? ' is-best' : ''}`}>
       <span className="title">
         {t('trip.minutes', { n: plan.minutes })}
-        {' · '}{plan.legs.filter((l) => l.type === 'ride').map((l) => `${net(l.network)} ${l.code}`).join(' → ')}
+        {' · '}{plan.legs.filter((l) => l.type === 'ride').map((l) => lineLabel(net(l.network), l.code)).join(' → ')}
       </span>
       <span className="muted small">
         {plan.kind === 'direct' ? t('trip.direct') : t('trip.transfer')} · {t('trip.walkTotal', { m: plan.walk_m })}
@@ -188,7 +188,7 @@ function Leg({ leg, index, last }: { leg: TripLeg; index: number; last: boolean 
   if (leg.type === 'ride') {
     return (
       <span>
-        <strong>{t('trip.legRide', { net: t(`trip.network.${leg.network}`), code: leg.code })}</strong>
+        <strong>{sameAsNet(t(`trip.network.${leg.network}`), leg.code) ? t('trip.legRideNet', { net: t(`trip.network.${leg.network}`) }) : t('trip.legRide', { net: t(`trip.network.${leg.network}`), code: leg.code })}</strong>
         {leg.toward && <> {t('trip.legToward', { name: leg.toward })}</>}
         <br />
         <span className="muted">{t('trip.legFromTo', { from: leg.from ?? t('trip.unnamedStop'), to: leg.to ?? t('trip.unnamedStop'), km: (leg.m / 1000).toFixed(1) })}</span>
@@ -200,3 +200,6 @@ function Leg({ leg, index, last }: { leg: TripLeg; index: number; last: boolean 
   if (index === 0) return <span>{leg.to ? t('trip.legWalkTo', { m: leg.m, name: leg.to }) : t('trip.legWalkStart', { m: leg.m })}</span>
   return <span>{t('trip.legWalkStart', { m: leg.m })}</span>
 }
+
+const sameAsNet = (net: string, code?: string) => !code || code.trim().toLowerCase() === net.trim().toLowerCase()
+const lineLabel = (net: string, code?: string) => (sameAsNet(net, code) ? net : `${net} ${code}`)

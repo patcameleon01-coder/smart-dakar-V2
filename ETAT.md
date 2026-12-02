@@ -342,3 +342,9 @@ data/seed/sante-2026-11-15.csv OK. Autres thèmes fait (18-19/11, dpl_ELmDC1iC7M
 - APPLIQUÉ : 000023 transit_geocode (574 repères AFTU/DDD à géocoder via Photon depuis pg_net). Géocodage : 6/574 ; Photon renvoie 503 si > ~5 requêtes simultanées → besoin d'une tâche cron temporaire (refusée sans accord).
 - Ensuite : build.py (Viterbi) à porter en SQL ou exécuter sur l'export de transit_geocode → arrêts « approx » → rebuild_transit_segments().
 - Cas à trancher par l'utilisateur : Keur Bibou / Le Petit Marrakech (même tél., même rue) ; Yoffoise / Sabara (même tél.) ; Cathédrale du Souvenir africain (monument + église, même bâtiment).
+
+## (9) Itinéraires v2 EN BASE — 2026-12-02
+- Appliqué (accord « 1, 2, 3 ») : 8 doublons archivés + n° Polyclinique Louis Pasteur corrigé ; plan_trip_v2 + transit_segments ; géocodage Nominatim des repères (411/574 trouvés), tâche cron « transit-geocode » SUPPRIMÉE à la fin.
+- Tracés approx : AFTU 50/64 lignes, Dem Dikk sans tracé OSM 17/22 (585 repères). Non tracées (données insuffisantes) : AFTU 1,2,25,26,29,3,31,36,39,4,45,5,54,56,62,65,74 (liste à revoir) ; DDD 15,18,20,228,319.
+- transit_place_line(line) : DP + contrôles (≥4 repères, ≥50 %, localité nommée ⇒ candidat à < 4,5 km, sauts ≤ 9 km, détour ≤ 3×+3 km). Après tout import : select rebuild_transit_segments().
+- Front (TripPlanner v2, PlanCard) prêt, tests 119 OK — déploiement à faire après accord.

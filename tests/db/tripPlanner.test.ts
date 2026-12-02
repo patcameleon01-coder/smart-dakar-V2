@@ -44,6 +44,22 @@ describe('itinéraire v2', () => {
     expect(t!.legs.filter((l) => l.type === 'ride').map((l) => l.code)).toEqual(['A', 'B'])
     expect(t!.minutes).toBeGreaterThan(10)
   })
+  it('place les repères d’une ligne à partir du géocodage, en écartant le candidat incohérent', async () => {
+    const l = await db.query<{ id: string }>(`insert into transit_lines (network, code, name, source, status, via)
+      values ('aftu', 'T', 'Ligne T', 'test', 'published', array['Alpha','Avenue Inutile','Bravo','Charlie','Delta','Echo']) returning id`)
+    const g = (name: string, pts: Array<[number, number, string]>) => db.query(`insert into transit_geocode (name, query, results) values ($1, $1, $2::jsonb)`,
+      [name, JSON.stringify(pts.map(([lat, lng, nm]) => ({ lat, lng, k: 'place', name: nm, dist: '' })))])
+    await g('Alpha', [[14.70, -17.48, 'Alpha']])
+    // « Bravo » : le 1er candidat est à 20 km (homonyme), le 2e est sur le trajet
+    await g('Bravo', [[14.88, -17.10, 'Bravo'], [14.705, -17.47, 'Bravo']])
+    await g('Charlie', [[14.71, -17.46, 'Charlie']])
+    await g('Delta', [[14.715, -17.45, 'Delta']])
+    await g('Echo', [[14.72, -17.44, 'Echo sans rapport']])
+    const n = await db.query<{ n: number }>(`select transit_place_line($1) n`, [l.rows[0].id])
+    expect(n.rows[0].n).toBe(5)
+    const b = await db.query<{ lat: number }>(`select s.lat from transit_line_stops ls join transit_stops s on s.id = ls.stop_id where ls.line_id = $1 and s.name = 'Bravo'`, [l.rows[0].id])
+    expect(b.rows[0].lat).toBeCloseTo(14.705)
+  })
   it('aucune ligne à proximité : liste vide', async () => {
     expect(await plan([14.80, -17.30], [14.85, -17.25])).toEqual([])
   })
