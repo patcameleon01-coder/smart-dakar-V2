@@ -219,6 +219,12 @@ export async function createProposal(input: { establishmentId: string | null; us
   if (error) throw error
 }
 
+/** Signalement sans compte : limité côté base (5 par appareil et par jour). */
+export async function reportAnonymous(input: { establishmentId: string; type: ReportRow['type']; message: string; anonId: string }): Promise<void> {
+  const { error } = await requireSupabase().rpc('report_anonymous', { p_est: input.establishmentId, p_type: input.type, p_message: input.message, p_anon: input.anonId })
+  if (error) throw new Error(error.message)
+}
+
 export interface ProposalRow {
   id: string
   establishment_id: string | null
@@ -328,7 +334,7 @@ export async function deletePhoto(p: Pick<ModPhoto, 'id' | 'storage_path'>): Pro
 }
 
 // --- Administration (toutes ces lectures/écritures sont protégées par RLS côté serveur) ---------------
-export interface AdminReport extends ReportRow { reporter_id: string }
+export interface AdminReport extends ReportRow { reporter_id: string | null; anon_id?: string | null }
 export async function adminListReports(): Promise<AdminReport[]> {
   const { data, error } = await requireSupabase().from('reports').select('*').in('status', ['open', 'in_review']).order('created_at')
   if (error) throw error

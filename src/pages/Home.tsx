@@ -95,6 +95,7 @@ export function Home() {
   return (
     <div className="stack">
       <BackendMissing />
+      <h1 className="sr-only">Smart Dakar</h1>
       <header className="home-head">
         <div className="home-hello">
           <span>{t('ui.hello')}</span>

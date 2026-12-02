@@ -18,7 +18,7 @@ export function Welcome({ onDone }: { onDone: () => void }) {
     onDone()
   }
   return (
-    <div className="splash">
+    <main className="splash">
       <div className="splash-top"><TriStripe width={96} /></div>
       <div className="splash-logo">
         <div className="splash-mark"><Flag width={72} className="brand-mark" /></div>
@@ -37,6 +37,6 @@ export function Welcome({ onDone }: { onDone: () => void }) {
           <button className="btn block" lang="en" onClick={() => choose('en')}>Continue in English</button>
         </div>
       )}
-    </div>
+    </main>
   )
 }

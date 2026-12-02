@@ -101,6 +101,8 @@ export interface EstablishmentDetail {
   lat: number | null
   lng: number | null
   phone: string | null
+  phone_source?: string | null
+  hours_source?: string | null
   whatsapp: string | null
   website: string | null
   payment_methods: string[]

@@ -122,7 +122,10 @@
     "unverifiedNote": "This listing has not been verified by the team. Confirm important details before you travel.",
     "oldNote": "This listing has not been updated for over a year.",
     "fix": "Spotted a mistake?",
-    "suggestEdit": "Suggest a correction"
+    "suggestEdit": "Suggest a correction",
+    "toConfirm": "Hours taken from OpenStreetMap, to be confirmed with the place.",
+    "toConfirmShort": "to be confirmed",
+    "osmSource": "OpenStreetMap (© contributors, ODbL licence)"
   },
   "days": {
     "sun": "Sunday",
@@ -166,6 +169,20 @@
       "duplicate": "Duplicate",
       "fraud": "Fraud or scam",
       "other": "Other"
+    },
+    "quick": "Common problem",
+    "anonymousNote": "No account needed. Our team reviews every report before changing anything.",
+    "quickLabel": {
+      "phone": "Wrong phone",
+      "hours": "Wrong hours",
+      "closed": "Permanently closed",
+      "place": "Wrong location"
+    },
+    "quickText": {
+      "phone": "The phone number is wrong. The right number is: ",
+      "hours": "The opening hours are wrong. The real hours are: ",
+      "closed": "This place has permanently closed.",
+      "place": "The place is not at this spot on the map. It is located: "
     }
   },
   "reports": {

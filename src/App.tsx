@@ -12,19 +12,24 @@ import { getPrefs } from './lib/prefs'
 import { Home } from './pages/Home'
 import { SearchPage } from './pages/Search'
 import { Detail } from './pages/Detail'
-import { FavoritesPage } from './pages/Favorites'
-import { TransportPage } from './pages/Transport'
-import { LinesPage } from './pages/Lines'
-import { GuidesPage, GuidePage } from './pages/Guides'
-import { TipsPage } from './pages/Tips'
 import { EmergencyPage } from './pages/Emergency'
-import { OnDutyPage } from './pages/OnDuty'
-import { AuthPage, NewPasswordPage } from './pages/Auth'
-import { ProfilePage } from './pages/Profile'
-import { ReportsPage } from './pages/Reports'
-import { ContributePage } from './pages/Contribute'
-import { AboutPage, PrivacyPage, TermsPage } from './pages/Legal'
 
+// Pages secondaires : chargées à la demande (déjà mises en cache par le service worker pour le hors-ligne).
+const FavoritesPage = lazy(() => import('./pages/Favorites').then((x) => ({ default: x.FavoritesPage })))
+const TransportPage = lazy(() => import('./pages/Transport').then((x) => ({ default: x.TransportPage })))
+const LinesPage = lazy(() => import('./pages/Lines').then((x) => ({ default: x.LinesPage })))
+const GuidesPage = lazy(() => import('./pages/Guides').then((x) => ({ default: x.GuidesPage })))
+const GuidePage = lazy(() => import('./pages/Guides').then((x) => ({ default: x.GuidePage })))
+const TipsPage = lazy(() => import('./pages/Tips').then((x) => ({ default: x.TipsPage })))
+const OnDutyPage = lazy(() => import('./pages/OnDuty').then((x) => ({ default: x.OnDutyPage })))
+const AuthPage = lazy(() => import('./pages/Auth').then((x) => ({ default: x.AuthPage })))
+const NewPasswordPage = lazy(() => import('./pages/Auth').then((x) => ({ default: x.NewPasswordPage })))
+const ProfilePage = lazy(() => import('./pages/Profile').then((x) => ({ default: x.ProfilePage })))
+const ReportsPage = lazy(() => import('./pages/Reports').then((x) => ({ default: x.ReportsPage })))
+const ContributePage = lazy(() => import('./pages/Contribute').then((x) => ({ default: x.ContributePage })))
+const AboutPage = lazy(() => import('./pages/Legal').then((x) => ({ default: x.AboutPage })))
+const PrivacyPage = lazy(() => import('./pages/Legal').then((x) => ({ default: x.PrivacyPage })))
+const TermsPage = lazy(() => import('./pages/Legal').then((x) => ({ default: x.TermsPage })))
 // Chargement différé : Leaflet, l'espace pro et l'administration n'alourdissent pas le premier affichage.
 const MapPage = lazy(() => import('./pages/MapPage').then((m) => ({ default: m.MapPage })))
 const ProPage = lazy(() => import('./pages/Pro').then((m) => ({ default: m.ProPage })))
@@ -40,8 +45,10 @@ function OnboardingGate({ onDone }: { onDone: () => void }) {
 export default function App() {
   const [welcomed, setWelcomed] = useState(hasChosenLang())
   const [onboarded, setOnboarded] = useState(getPrefs().onboarded)
-  if (!welcomed) return <Welcome onDone={() => setWelcomed(true)} />
-  if (!onboarded) return <BrowserRouter><OnboardingGate onDone={() => setOnboarded(true)} /></BrowserRouter>
+  // Lien direct (Google, partage WhatsApp, urgences) : on ouvre la page demandée sans passer par l'accueil.
+  const deepLink = window.location.pathname !== '/'
+  if (!welcomed && !deepLink) return <Welcome onDone={() => setWelcomed(true)} />
+  if (!onboarded && !deepLink) return <BrowserRouter><OnboardingGate onDone={() => setOnboarded(true)} /></BrowserRouter>
   return (
     <BrowserRouter>
       <AuthProvider>

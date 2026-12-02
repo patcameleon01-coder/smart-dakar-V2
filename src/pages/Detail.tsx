@@ -13,7 +13,7 @@ import { Icon } from '../components/Icon'
 import { TripPlanner } from '../components/TripPlanner'
 import { BackendMissing, Empty, ErrorBox, Field, Loading, Notice, StaleNotice, VerificationBadge } from '../components/Ui'
 import { useCategoryLabel } from '../components/CategoryGrid'
-import { createReport, getEstablishment } from '../lib/api'
+import { createReport, getEstablishment, reportAnonymous } from '../lib/api'
 import { FlagHero, Gallery, PhotoHero, hasAcceptedPhoto } from '../components/Gallery'
 import { PhotoUpload } from '../components/PhotoUpload'
 import { useAuth } from '../lib/auth'
@@ -23,6 +23,9 @@ import { directionsUrl, distanceMeters, formatDistance } from '../lib/geo'
 import { useLoaded } from '../lib/hooks'
 import { usePosition } from '../lib/position'
 import type { ReportRow } from '../lib/types'
+import { autoDescription, isImportNote, osmRef } from '../lib/describe'
+import { isOpenAt } from '../lib/hours'
+import { anonId } from '../lib/analytics'
 
 const DAYS = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'] as const
 
@@ -33,21 +36,29 @@ function ReportForm({ establishmentId }: { establishmentId: string }) {
   const [message, setMessage] = useState('')
   const [state, setState] = useState<'idle' | 'sending' | 'done' | 'error'>('idle')
 
-  if (!user) return <Notice>{t('report.loginRequired')} <Link to="/connexion">{t('auth.signin')}</Link></Notice>
-  if (state === 'done') return <Notice>{t('report.thanks')} <Link to="/signalements">{t('report.track')}</Link></Notice>
+  const [why, setWhy] = useState('')
+  if (state === 'done') return <Notice>{t('report.thanks')} {user && <Link to="/signalements">{t('report.track')}</Link>}</Notice>
 
   async function submit(e: FormEvent) {
     e.preventDefault()
-    if (!user) return
     setState('sending')
     try {
-      await createReport({ establishmentId, userId: user.id, type, message: message.trim() })
+      if (user) await createReport({ establishmentId, userId: user.id, type, message: message.trim() })
+      else await reportAnonymous({ establishmentId, type, message: message.trim(), anonId: anonId() ?? crypto.randomUUID() })
       setState('done')
-    } catch { setState('error') }
+    } catch (err) {
+      setWhy(err instanceof Error && /Trop de signalements|beaucoup de signalements/.test(err.message) ? err.message : '')
+      setState('error')
+    }
   }
 
   return (
     <form className="stack card" onSubmit={submit}>
+      <div className="row chips" role="group" aria-label={t('report.quick')}>
+        {(['phone', 'hours', 'closed', 'place'] as const).map((k) => (
+          <button key={k} type="button" className="btn small" onClick={() => { setType(k === 'closed' ? 'closed' : 'error'); setMessage(t(`report.quickText.${k}`)) }}>{t(`report.quickLabel.${k}`)}</button>
+        ))}
+      </div>
       <Field id="r-type" label={t('report.type')}>
         <select id="r-type" value={type} onChange={(e) => setType(e.target.value as ReportRow['type'])}>
           {(['error', 'closed', 'duplicate', 'fraud', 'other'] as const).map((k) => <option key={k} value={k}>{t(`report.types.${k}`)}</option>)}
@@ -56,7 +67,8 @@ function ReportForm({ establishmentId }: { establishmentId: string }) {
       <Field id="r-msg" label={t('report.message')} hint={t('report.messageHint')}>
         <textarea id="r-msg" required minLength={5} maxLength={2000} value={message} onChange={(e) => setMessage(e.target.value)} />
       </Field>
-      {state === 'error' && <Notice kind="bad">{t('state.error')}</Notice>}
+      {state === 'error' && <Notice kind="bad">{why || t('state.error')}</Notice>}
+      {!user && <p className="muted small">{t('report.anonymousNote')}</p>}
       <button className="btn primary" disabled={state === 'sending'}>{t('report.send')}</button>
     </form>
   )
@@ -153,13 +165,17 @@ export function Detail() {
 
   const NA = t('common.unknown')
   const emblem = emblemFor(e.categories?.slug, e.name)
-  const desc = lang === 'en' ? e.description_en ?? e.description_fr : e.description_fr ?? e.description_en
+  const rawDesc = lang === 'en' ? e.description_en ?? e.description_fr : e.description_fr ?? e.description_en
+  const osm = osmRef(e.description_fr)
+  const catName = label(e.categories?.slug) ?? (lang === 'en' ? e.categories?.name_en : e.categories?.name_fr) ?? null
+  const desc = isImportNote(rawDesc) ? autoDescription(e, catName, lang) : rawDesc
   const dist = pos.pos && e.lat != null && e.lng != null ? formatDistance(distanceMeters(pos.pos, { lat: e.lat, lng: e.lng })) : null
   const wa = e.whatsapp ? whatsappHref(e.whatsapp) : null
   const priceAge = ageInDays(e.price_as_of)
   const updatedAge = ageInDays(e.updated_at)
   const fav = ids.has(e.id)
   const hours = [...e.opening_hours].sort((a, b) => a.weekday - b.weekday || a.opens.localeCompare(b.opens))
+  const openNow = isOpenAt(hours)
   const photos = e.photos ?? []
   const missing = [!e.address && 'address', !e.phone && 'phone', hours.length === 0 && 'hours', photos.length === 0 && 'photo'].filter(Boolean) as string[]
 
@@ -222,7 +238,7 @@ export function Detail() {
           <dt>{t('detail.address')}</dt><dd>{e.address ?? NA}</dd>
           <dt>{t('detail.area')}</dt><dd>{[e.neighborhood, e.commune].filter(Boolean).join(', ') || NA}</dd>
           {dist && (<><dt>{t('detail.distance')}</dt><dd>{dist}</dd></>)}
-          <dt>{t('detail.phone')}</dt><dd>{e.phone ?? NA}</dd>
+          <dt>{t('detail.phone')}</dt><dd>{e.phone ?? NA}{e.phone && e.phone_source === 'osm' && <span className="muted small"> · {t('detail.toConfirmShort')}</span>}</dd>
           <dt>WhatsApp</dt><dd>{e.whatsapp ?? NA}</dd>
           <dt>{t('detail.website')}</dt>
           <dd>{e.website ? <a href={e.website} target="_blank" rel="noopener noreferrer nofollow">{e.website.replace(/^https?:\/\//, '')}</a> : NA}</dd>
@@ -232,7 +248,11 @@ export function Detail() {
       </section>
 
       <section className="card stack" aria-labelledby="h-hours">
-        <h2 id="h-hours">{t('detail.hours')}</h2>
+        <div className="row spread">
+          <h2 id="h-hours">{t('detail.hours')}</h2>
+          {openNow != null && <span className={`badge ${openNow ? 'ok' : 'bad'}`}>{openNow ? t('now.open') : t('now.closed')}</span>}
+        </div>
+        {e.hours_source === 'osm' && hours.length > 0 && <p className="muted small">{t('detail.toConfirm')}</p>}
         {hours.length === 0 ? <p className="muted">{NA}</p> : (
           <dl className="kv">
             {hours.map((h) => (<><dt key={`d${h.id}`}>{t(`days.${DAYS[h.weekday]}`)}</dt><dd key={`v${h.id}`}>{h.opens.slice(0, 5)} – {h.closes.slice(0, 5)}</dd></>))}
@@ -262,7 +282,7 @@ export function Detail() {
       <section className="card stack" aria-labelledby="h-prov">
         <h2 id="h-prov">{t('detail.provenance')}</h2>
         <dl className="kv">
-          <dt>{t('detail.source')}</dt><dd>{e.sources ? (e.sources.url ? <a href={e.sources.url} target="_blank" rel="noopener noreferrer">{e.sources.name}</a> : e.sources.name) : NA}</dd>
+          <dt>{t('detail.source')}</dt><dd>{osm ? <a href={osm.url} target="_blank" rel="noopener noreferrer">{t('detail.osmSource')}</a> : e.sources ? (e.sources.url ? <a href={e.sources.url} target="_blank" rel="noopener noreferrer">{e.sources.name}</a> : e.sources.name) : NA}</dd>
           <dt>{t('detail.verifiedOn')}</dt><dd>{e.verification === 'verified' ? formatDate(e.verified_at, i18n.language) ?? NA : t('verification.unverified')}</dd>
           <dt>{t('detail.updatedOn')}</dt><dd>{formatDate(e.updated_at, i18n.language) ?? NA}</dd>
         </dl>

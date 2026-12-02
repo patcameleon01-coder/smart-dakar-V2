@@ -7,7 +7,7 @@ import { supabase } from './supabase'
 const ANON = 'sd_anon'
 const LAST = 'sd_visit_day'
 
-function anonId(): string | null {
+export function anonId(): string | null {
   try {
     let v = localStorage.getItem(ANON)
     if (!v) { v = crypto.randomUUID(); localStorage.setItem(ANON, v) }

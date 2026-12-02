@@ -16,7 +16,7 @@ export function Layout() {
   const { pathname } = useLocation()
   useEffect(() => { trackUsage(); return listenInstall() }, [])
   // Le bouton flottant n'apparaît ni sur la page Urgences ni sur les écrans de saisie, pour ne rien masquer.
-  const showFab = !/^\/(urgences|connexion|contribuer|pro|admin)/.test(pathname)
+  const showFab = !/^\/(urgences|connexion|contribuer|pro|admin|lieu\/)/.test(pathname)
 
   const nav = [
     { to: '/', icon: 'home', label: t('nav.home'), end: true },
@@ -38,9 +38,9 @@ export function Layout() {
       {!backendConfigured && config.demoData && <div className="banner demo" role="status" style={{ margin: '0.5rem 1rem 0' }}>{t('state.demoBanner')}</div>}
       <main id="main" className="main"><Outlet /></main>
       {showFab && (
-        <Link to="/urgences" className={`fab-sos${pathname.startsWith('/lieu/') ? ' raised' : ''}`} aria-label={t('emergency.fab')} onClick={() => { try { navigator.vibrate?.(12) } catch { /* retour haptique facultatif */ } }}>
+        <aside aria-label={t('emergency.fab')}><Link to="/urgences" className="fab-sos" aria-label={t('emergency.fab')} onClick={() => { try { navigator.vibrate?.(12) } catch { /* retour haptique facultatif */ } }}>
           <Icon name="phone" size={20} /><span>{t('emergency.fab')}</span>
-        </Link>
+        </Link></aside>
       )}
       <nav className="bottomnav" aria-label={t('nav.main')}>
         {nav.map((n) => (
