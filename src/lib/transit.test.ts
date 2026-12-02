@@ -12,7 +12,9 @@ describe('transit', () => {
     expect(adviceForDistance(9000)).toBe('transit')
   })
   it('ne garde que les libellés de lieu utiles', () => {
-    expect(placeTerms({ neighborhood: 'Ouakam', commune: 'Dakar' })).toEqual(['Ouakam', 'Dakar'])
+    // « Dakar » seul désigne toute la ville : il est écarté pour éviter les faux rapprochements.
+    expect(placeTerms({ neighborhood: 'Ouakam', commune: 'Dakar' })).toEqual(['Ouakam'])
+    expect(placeTerms({ neighborhood: 'Ouakam', commune: 'Pikine' })).toEqual(['Ouakam', 'Pikine'])
     expect(placeTerms({ neighborhood: 'HLM', commune: null })).toEqual([])
   })
 })
