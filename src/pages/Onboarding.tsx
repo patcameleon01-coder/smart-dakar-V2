@@ -4,7 +4,6 @@ import { useTranslation } from 'react-i18next'
 import { COUNTRY_CODES, GOALS, PROFILES, ZONES, countryName, getPrefs, savePrefs, type Goal, type ProfileKind, type Zone } from '../lib/prefs'
 import { Flag } from '../components/Flag'
 import { CountryFlag } from '../components/CountryFlag'
-import { BusIllustration } from '../components/Illustrations'
 
 const ICON: Record<ProfileKind, string> = { student: '🎓', resident: '🏠', tourist: '🌴', entrepreneur: '💼' }
 
@@ -40,7 +39,6 @@ export function OnboardingPage({ editing = false, onDone }: { editing?: boolean;
 
   // Deux écrans d'introduction (première ouverture uniquement), puis les préférences facultatives.
   if (intro < 2) {
-    const Illu = BusIllustration
     const k = intro === 0 ? 'intro1' : 'intro2'
     return (
       <div className="intro">
@@ -50,7 +48,7 @@ export function OnboardingPage({ editing = false, onDone }: { editing?: boolean;
           <p className="muted">{t(`ui.${k}`)}</p>
           <div className="intro-illu">{intro === 0
             ? <img className="intro-photo" src="/onboarding-dakar.webp" width={399} height={501} decoding="async" fetchPriority="high" alt={t('ui.intro1Alt')} />
-            : <Illu size={280} />}</div>
+            : <img className="intro-photo wide" src="/onboarding-brt.webp" width={1200} height={667} decoding="async" alt={t('ui.intro2Alt')} />}</div>
         </div>
         <div className="intro-foot stack">
           <div className="dots" role="img" aria-label={t('onb.step', { n: intro + 1, total: 2 })}>{[0, 1].map((i) => <i key={i} className={i === intro ? 'on' : ''} />)}</div>
