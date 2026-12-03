@@ -48,6 +48,10 @@ export function OnDutyPage() {
             ))}
           </ul>
           <p className="muted">{t('duty.verify')}</p>
+          <div className="row">
+            <Link className="btn" to="/categorie/pharmacies-de-nuit"><Icon name="moon" size={18} />{t('duty.night')}</Link>
+            <Link className="btn danger" to="/urgences"><Icon name="phone" size={18} />{t('home.emergency')}</Link>
+          </div>
         </>
       )}
     </div>

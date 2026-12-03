@@ -176,3 +176,10 @@ revoke execute on function public.enrich_mairies() from public, anon, authentica
 --    https://arp.sn/publications/arrete-n-034185-du-26-octobre-2026-fixant-les-conditions-d-organisation-des-services-de-garde-des-officines-de-pharmacie
 --    Gardes : l'arrêté confie le calendrier à l'Ordre des pharmaciens (art. 2) ; aucun calendrier
 --    Dakar publié en ligne par l'Ordre ou le SPPS trouvé (seulement des agrégateurs privés).
+--  * Gardes (option choisie par Mabanza : reprise de Pharmanuit, source citée) :
+--    - 17 pharmacies 24 h/24 (https://pharmanuit.com/pharmacie-24h-24-dakar/) : horaires 7j/7
+--      00:00–23:59, hours_source 'pharmanuit', catégorie 'pharmacies-de-nuit' (18 au total) ;
+--      8 fiches créées (slug *-pharmanuit).
+--    - Gardes de la zone de Yoff (seule zone publiant un planning daté, APPZY) : 7 lignes
+--      pharmacy_duty (source 'Pharmanuit — …'), lues dans data-garde-24h / data-dimanches.
+--    - Mise à jour automatique : tâche planifiée chaque samedi 05:37 (Dakar), id trig_01V5ErC2k9eRwW63ao5iYKiD.
