@@ -276,7 +276,17 @@
     "source": "Source",
     "consulted": "relevé le {{date}}",
     "empty": "Aucun numéro d'urgence publié pour le moment.",
-    "fab": "Urgence"
+    "fab": "Urgence",
+    "places": "Hôpitaux, pharmacies 24 h/24 et police",
+    "savedOnPhone": "Liste gardée sur votre téléphone : elle reste disponible sans connexion (mise à jour du {{date}}).",
+    "offlineNow": "Vous êtes hors connexion : liste enregistrée le {{date}}. Appelez avant de vous déplacer.",
+    "sortByDistance": "Trier par distance",
+    "showAll": "Voir les {{n}} lieux",
+    "kind": {
+      "hopital": "Hôpitaux",
+      "pharmacie24": "Pharmacies 24 h/24",
+      "police": "Police"
+    }
   },
   "auth": {
     "signin": "Se connecter",

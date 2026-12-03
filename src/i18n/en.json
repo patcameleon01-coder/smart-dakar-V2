@@ -276,7 +276,17 @@
     "source": "Source",
     "consulted": "noted on {{date}}",
     "empty": "No emergency number published yet.",
-    "fab": "Emergency"
+    "fab": "Emergency",
+    "places": "Hospitals, 24/7 pharmacies and police",
+    "savedOnPhone": "List saved on your phone: it stays available offline (updated {{date}}).",
+    "offlineNow": "You are offline: list saved on {{date}}. Call before you go.",
+    "sortByDistance": "Sort by distance",
+    "showAll": "Show all {{n}} places",
+    "kind": {
+      "hopital": "Hospitals",
+      "pharmacie24": "24/7 pharmacies",
+      "police": "Police"
+    }
   },
   "auth": {
     "signin": "Sign in",

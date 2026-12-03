@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { readCache, writeCache } from './cache'
 import { supabase } from './supabase'
 
 export interface DutyPharmacy {
@@ -14,11 +15,21 @@ export async function fetchOnDuty(): Promise<DutyPharmacy[]> {
   if (cache && Date.now() - cache.at < 10 * 60_000) return cache.data
   if (!supabase) return []
   pending ??= (async () => {
-    const { data, error } = await supabase!.rpc('pharmacies_on_duty')
-    pending = null
-    if (error) throw error
-    cache = { at: Date.now(), data: (data ?? []) as DutyPharmacy[] }
-    return cache.data
+    try {
+      const { data, error } = await supabase!.rpc('pharmacies_on_duty')
+      if (error) throw error
+      cache = { at: Date.now(), data: (data ?? []) as DutyPharmacy[] }
+      writeCache('duty', cache.data)
+      return cache.data
+    } catch (err) {
+      // Hors connexion : dernière liste connue, seulement si sa période couvre aujourd'hui.
+      const today = new Date().toISOString().slice(0, 10)
+      const hit = readCache<DutyPharmacy[]>('duty')?.data.filter((p) => p.starts_on <= today && today <= p.ends_on)
+      if (hit && hit.length > 0) return hit
+      throw err
+    } finally {
+      pending = null
+    }
   })()
   return pending
 }

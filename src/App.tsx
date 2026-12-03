@@ -1,4 +1,4 @@
-import { lazy, Suspense, useState } from 'react'
+import { lazy, Suspense, useEffect, useState } from 'react'
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
 import { Layout } from './components/Layout'
 import { Loading } from './components/Ui'
@@ -9,6 +9,8 @@ import { hasChosenLang } from './i18n'
 import { Welcome } from './pages/Welcome'
 import { OnboardingPage } from './pages/Onboarding'
 import { getPrefs } from './lib/prefs'
+import { refreshOfflinePack } from './lib/offlinePack'
+import { listEmergencyNumbers } from './lib/api'
 import { Home } from './pages/Home'
 import { SearchPage } from './pages/Search'
 import { Detail } from './pages/Detail'
@@ -43,6 +45,13 @@ function OnboardingGate({ onDone }: { onDone: () => void }) {
 }
 
 export default function App() {
+  // Paquet hors ligne (hôpitaux, pharmacies 24 h/24, police, numéros d'urgence) : rafraîchi en arrière-plan.
+  useEffect(() => {
+    const go = () => { void refreshOfflinePack(); void listEmergencyNumbers().catch(() => undefined) }
+    const id = window.setTimeout(go, 3000)
+    window.addEventListener('online', go)
+    return () => { window.clearTimeout(id); window.removeEventListener('online', go) }
+  }, [])
   const [welcomed, setWelcomed] = useState(hasChosenLang())
   const [onboarded, setOnboarded] = useState(getPrefs().onboarded)
   // Lien direct (Google, partage WhatsApp, urgences) : on ouvre la page demandée sans passer par l'accueil.

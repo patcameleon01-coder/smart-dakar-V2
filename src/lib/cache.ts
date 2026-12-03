@@ -2,6 +2,8 @@ import type { Loaded } from './types'
 
 const PREFIX = 'sd:cache:'
 const MAX_ENTRIES = 60
+/** Entrées essentielles au mode hors ligne : jamais évincées par le nettoyage. */
+const KEEP = new Set([PREFIX + 'offline-pack', PREFIX + 'emergency', PREFIX + 'duty'])
 
 interface Entry<T> {
   data: T
@@ -29,7 +31,7 @@ function prune(): void {
     const keys: { k: string; t: number }[] = []
     for (let i = 0; i < localStorage.length; i++) {
       const k = localStorage.key(i)
-      if (k?.startsWith(PREFIX)) {
+      if (k?.startsWith(PREFIX) && !KEEP.has(k)) {
         const raw = safeGet(k)
         let t = 0
         try { t = (JSON.parse(raw ?? '{}') as Entry<unknown>).savedAt ?? 0 } catch { /* entrée corrompue */ }
