@@ -423,3 +423,8 @@ data/seed/sante-2026-11-15.csv OK. Autres thèmes fait (18-19/11, dpl_ELmDC1iC7M
 - Restent sans coordonnées : 29 ambassades + 15 fiches (Auchan ×4, commissariats ×4, BRT ×2, BNSP, COUS, 2 centres de santé, Gare TER AIBD) — absentes de la carte.
 - Supabase : aucun avertissement critique ; fonctions admin protégées par _require_admin ; option « mots de passe compromis » désactivée (réglage du tableau de bord).
 - Site en ligne : 22 pages testées sans erreur JS, images de la vitrine OK, sitemap 2 606 URL, robots OK.
+
+## Géolocalisation des fiches sans coordonnées — 2026-12-03
+- 31 fiches placées après recherche Google Maps dans Chrome, chaque résultat comparé à l'adresse de la fiche (geo_precision 'exact'; 'street' pour Norvège et Suède placées à l'adresse partagée Rue du Portugal, et pour la BNSP à la caserne Malick Sy).
+- Doublon fusionné : « Auchan Virage » archivée, gardée « Auchan — Virage (Ngor) » (+ site web).
+- 12 restent sans position : Libye et Namibie (adresse Google ≠ fiche), Danemark (Google ne connaît qu'un consulat au Plateau), Qatar, Haïti, Maurice, Consulat Norvège, Philippines, Sri Lanka, Ordre de Malte, Centre de santé Brigham & Younger, Sûreté urbaine (même bâtiment que le Commissariat central ?).
