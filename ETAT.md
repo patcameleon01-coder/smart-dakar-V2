@@ -410,3 +410,4 @@ data/seed/sante-2026-11-15.csv OK. Autres thèmes fait (18-19/11, dpl_ELmDC1iC7M
 - Accueil : vitrine « Lieux emblématiques » (10 lieux, colonnes featured_rank/tagline/kicker/image/image_pos/credit ; l’ancien drapeau featured n’est plus lu par l’accueil).
 - Mise à jour automatique de l’appli installée : rechargement dès qu’une nouvelle version prend la main (sauf saisie en cours), vérification au retour dans l’appli et toutes les 30 min. Version 0.2.2.
 - Écran d’accueil « Trouvez tout à Dakar » : photo aérienne de la place de l’Indépendance fournie par l’utilisateur (public/onboarding-dakar.webp, 399×501), taille adaptée à tous les écrans.
+- Onboarding : écran « Déplacez-vous » avec photo Sunu BRT (fournie par l’utilisateur) ; « Qui êtes-vous ? » avec 5 profils (Sénégalais ajouté en 1er) illustrés par des SVG originaux (ProfileArt.tsx).
