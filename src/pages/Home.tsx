@@ -5,7 +5,8 @@ import { Icon } from '../components/Icon'
 import { CategoryGrid, useCategoryLabel } from '../components/CategoryGrid'
 import { EstablishmentCard } from '../components/EstablishmentCard'
 import { BackendMissing, Empty, ErrorBox, Loading, StaleNotice } from '../components/Ui'
-import { listFeatured, listTips, searchEstablishments } from '../lib/api'
+import { listShowcase, listTips, searchEstablishments } from '../lib/api'
+import { Showcase } from '../components/Showcase'
 import { formatClock } from '../lib/format'
 import { useLoaded, useNow } from '../lib/hooks'
 import { usePosition } from '../lib/position'
@@ -80,7 +81,7 @@ export function Home() {
   const [q, setQ] = useState('')
   const pos = usePosition()
   const { label } = useCategoryLabel()
-  const featured = useLoaded(listFeatured, [])
+  const featured = useLoaded(listShowcase, [])
   const tips = useLoaded(listTips, [])
   const nearby = useLoaded(
     () => (pos.pos ? searchEstablishments({ lat: pos.pos.lat, lng: pos.pos.lng, pageSize: 6 }) : Promise.resolve({ data: [], stale: false })),
@@ -146,7 +147,7 @@ export function Home() {
         <p className="muted">{t('home.landmarksCriteria')}</p>
         {featured.stale && <StaleNotice savedAt={featured.savedAt} />}
         {featured.loading ? <Loading /> : featured.error ? <ErrorBox error={featured.error} onRetry={featured.reload} /> : featured.data && featured.data.length > 0
-          ? <ul className="list">{featured.data.map((e) => <EstablishmentCard key={e.id} e={e} categoryLabel={label(e.category_slug)} />)}</ul>
+          ? <Showcase places={featured.data} label={label} />
           : <Empty>{t('home.landmarksEmpty')}</Empty>}
       </section>
 

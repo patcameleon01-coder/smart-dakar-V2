@@ -113,6 +113,30 @@ export async function listFeatured(): Promise<Loaded<SearchResult[]>> {
   })
 }
 
+export interface ShowcasePlace {
+  id: string; slug: string; name: string; commune: string | null; category_slug: string
+  tagline_fr: string | null; tagline_en: string | null; image: string | null; credit: string | null
+}
+
+/** Vitrine de l'accueil : lieux emblématiques choisis et ordonnés par l'équipe (featured_rank), avec accroche et visuel libre de droits. */
+export async function listShowcase(): Promise<Loaded<ShowcasePlace[]>> {
+  if (useDemo()) return { data: [], stale: false }
+  const sb = requireSupabase()
+  return withCache('showcase', async () => {
+    const { data, error } = await sb
+      .from('establishments')
+      .select('id,slug,name,commune,featured_rank,featured_tagline_fr,featured_tagline_en,featured_image,featured_credit,categories(slug)')
+      .not('featured_rank', 'is', null).eq('status', 'published').order('featured_rank').limit(12)
+    if (error) throw error
+    type Row = { id: string; slug: string; name: string; commune: string | null; featured_tagline_fr: string | null; featured_tagline_en: string | null; featured_image: string | null; featured_credit: string | null; categories: { slug: string } | null }
+    return (data as unknown as Row[]).map((r) => ({
+      id: r.id, slug: r.slug, name: r.name, commune: r.commune, category_slug: r.categories?.slug ?? '',
+      tagline_fr: r.featured_tagline_fr, tagline_en: r.featured_tagline_en,
+      image: r.featured_image && isFreeLicensePhoto(r.featured_image) ? r.featured_image : null, credit: r.featured_credit,
+    }))
+  })
+}
+
 /** Communes : référentiel en base ; sans serveur, la liste officielle embarquée sert de repli. */
 export async function listCommunes(): Promise<Loaded<Commune[]>> {
   const sb = supabase
