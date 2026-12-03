@@ -353,3 +353,9 @@ data/seed/sante-2026-11-15.csv OK. Autres thèmes fait (18-19/11, dpl_ELmDC1iC7M
 - 000026 appliqué (accord via la demande Supabase) : transit_transfers précalculé (11 727 points), plan_trip_v2 en 0,08 s (12 s avant). rebuild_transit_segments() ≈ 27 s, à relancer après tout import de lignes.
 - Testé en visiteur (Chrome) : Parcelles → Hôpital Principal = BRT B1 puis Dem Dikk 16B (≈ 55 min), étapes détaillées OK.
 - Local, non déployé : libellé « position approximative » rendu générique (AFTU + Dem Dikk).
+
+## (11) Tracés routiers + adresse fine — 2026-12-03
+- EN BASE : 027 (Dem Dikk 501/502/503/TO1 + noms de rues), 028 (transit_routes, tracé OSRM échantillonné tous les 200 m), 029 (colonnes loc_* + repère), 030/030_1 (tâche de fond `smart-dakar-background`, répertoire OSM local : osm_gazetteer ≈ 3 100 lieux, osm_roads ≈ 1 500 rues), 031 (points de passage v3 : repères via OSM, rues sur leur tracé), 032 (adresse fine calculée depuis OSM : rue ≤ 60 m, quartier ≤ 900 m, secteur ≤ 2,5 km).
+- Nominatim a bloqué nos requêtes (code 629) → géocodage inverse remplacé par le calcul local (locate_from_osm), appelé en fin de tâche de fond.
+- La tâche de fond se supprime seule à la fin (rebuild_transit_segments, locate_from_osm, refresh_landmarks). Si pg_net bloque : select net.worker_restart().
+- Front local (non déployé, accord requis) : marche ≤ 500 m puis repli 900 m signalé, bloc « Pour trouver l'endroit ».
