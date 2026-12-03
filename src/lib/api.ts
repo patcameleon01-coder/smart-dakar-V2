@@ -115,7 +115,7 @@ export async function listFeatured(): Promise<Loaded<SearchResult[]>> {
 
 export interface ShowcasePlace {
   id: string; slug: string; name: string; commune: string | null; category_slug: string
-  tagline_fr: string | null; tagline_en: string | null; kicker_fr: string | null; kicker_en: string | null; image: string | null; credit: string | null
+  tagline_fr: string | null; tagline_en: string | null; kicker_fr: string | null; kicker_en: string | null; image: string | null; image_pos: string | null; credit: string | null
 }
 
 /** Vitrine de l'accueil : lieux emblématiques choisis et ordonnés par l'équipe (featured_rank), avec accroche et visuel (Wikimedia libre de droits ou photo approuvée de l'appli). */
@@ -125,14 +125,14 @@ export async function listShowcase(): Promise<Loaded<ShowcasePlace[]>> {
   return withCache('showcase', async () => {
     const { data, error } = await sb
       .from('establishments')
-      .select('id,slug,name,commune,featured_rank,featured_tagline_fr,featured_tagline_en,featured_image,featured_credit,featured_kicker_fr,featured_kicker_en,categories(slug)')
+      .select('id,slug,name,commune,featured_rank,featured_tagline_fr,featured_tagline_en,featured_image,featured_credit,featured_kicker_fr,featured_kicker_en,featured_image_pos,categories(slug)')
       .not('featured_rank', 'is', null).eq('status', 'published').order('featured_rank').limit(12)
     if (error) throw error
-    type Row = { id: string; slug: string; name: string; commune: string | null; featured_tagline_fr: string | null; featured_tagline_en: string | null; featured_image: string | null; featured_credit: string | null; featured_kicker_fr: string | null; featured_kicker_en: string | null; categories: { slug: string } | null }
+    type Row = { id: string; slug: string; name: string; commune: string | null; featured_tagline_fr: string | null; featured_tagline_en: string | null; featured_image: string | null; featured_credit: string | null; featured_kicker_fr: string | null; featured_kicker_en: string | null; featured_image_pos: string | null; categories: { slug: string } | null }
     return (data as unknown as Row[]).map((r) => ({
       id: r.id, slug: r.slug, name: r.name, commune: r.commune, category_slug: r.categories?.slug ?? '',
       tagline_fr: r.featured_tagline_fr, tagline_en: r.featured_tagline_en, kicker_fr: r.featured_kicker_fr, kicker_en: r.featured_kicker_en,
-      image: r.featured_image, credit: r.featured_credit,
+      image: r.featured_image, image_pos: r.featured_image_pos, credit: r.featured_credit,
     }))
   })
 }

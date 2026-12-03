@@ -9,11 +9,11 @@ export function showcaseName(name: string): string {
 }
 
 /** Wikimedia refuse parfois une rafale d'images : on réessaie deux fois avec un délai, puis on affiche le fond de repli. */
-function ShowcaseImage({ src, eager }: { src: string; eager: boolean }) {
+function ShowcaseImage({ src, eager, pos }: { src: string; eager: boolean; pos?: string | null }) {
   const [attempt, setAttempt] = useState(0)
   if (attempt > 2) return <span className="showcase-fallback" aria-hidden="true" />
   const url = attempt === 0 ? src : `${src}${src.includes('?') ? '&' : '?'}retry=${attempt}`
-  return <img key={url} src={url} alt="" loading={eager ? 'eager' : 'lazy'} decoding="async"
+  return <img key={url} src={url} alt="" style={pos ? { objectPosition: pos } : undefined} loading={eager ? 'eager' : 'lazy'} decoding="async"
     onError={() => { setTimeout(() => setAttempt((a) => a + 1), 1200 * (attempt + 1)) }} />
 }
 
@@ -42,7 +42,7 @@ export function Showcase({ places, label }: { places: ShowcasePlace[]; label: (s
             <li key={p.id} className="showcase-item">
               <Link to={`/lieu/${p.slug}`} className="showcase-card">
                 {p.image && urls[p.image]
-                  ? <ShowcaseImage src={urls[p.image]} eager={i < 2} />
+                  ? <ShowcaseImage src={urls[p.image]} eager={i < 2} pos={p.image_pos} />
                   : <span className="showcase-fallback" aria-hidden="true" />}
                 <span className="showcase-rank" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
                 <span className="showcase-text">
