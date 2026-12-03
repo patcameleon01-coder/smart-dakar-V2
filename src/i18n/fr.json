@@ -142,7 +142,10 @@
     "osmSource": "OpenStreetMap (© contributeurs, licence ODbL)",
     "allDay": "24h/24",
     "hoursUnknown": "Horaires pas encore connus. Vous les connaissez ? Utilisez « Signaler un problème » en bas de la fiche.",
-    "status": "Statut"
+    "status": "Statut",
+    "locate": "Pour trouver l'endroit",
+    "landmark": "À {{m}} m de « {{name}} »",
+    "locateSource": "Rue et quartier au point de la fiche : OpenStreetMap ; repère : fiches Smart Dakar."
   },
   "days": {
     "sun": "Dimanche",

@@ -114,6 +114,12 @@ export interface EstablishmentDetail {
   services: string[]
   /** Particularités sourcées (« à savoir avant d'y aller »). */
   highlights?: string[] | null
+  /** Rue / quartier au point exact (géocodage inverse OSM) et repère connu le plus proche. */
+  loc_street?: string | null
+  loc_quarter?: string | null
+  loc_district?: string | null
+  loc_landmark?: string | null
+  loc_landmark_m?: number | null
   highlights_source?: string | null
   price_min: number | null
   price_max: number | null

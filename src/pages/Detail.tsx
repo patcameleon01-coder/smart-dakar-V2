@@ -243,6 +243,16 @@ export function Detail() {
         <dl className="kv">
           {e.subcategory && <><dt>{t('detail.specialty')}</dt><dd>{e.subcategory}</dd></>}
           <dt>{t('detail.address')}</dt><dd>{e.address ?? NA}</dd>
+          {(e.loc_street || e.loc_quarter || e.loc_landmark) && (
+            <>
+              <dt>{t('detail.locate')}</dt>
+              <dd>
+                {[e.loc_street, e.loc_quarter, e.loc_district && e.loc_district !== e.loc_quarter ? e.loc_district : null].filter(Boolean).join(', ')}
+                {e.loc_landmark && <><br />{t('detail.landmark', { m: e.loc_landmark_m, name: e.loc_landmark })}</>}
+                <br /><span className="muted small">{t('detail.locateSource')}</span>
+              </dd>
+            </>
+          )}
           <dt>{t('detail.area')}</dt><dd>{[e.neighborhood, e.commune].filter(Boolean).join(', ') || NA}</dd>
           {dist && (<><dt>{t('detail.distance')}</dt><dd>{dist}</dd></>)}
           <dt>{t('detail.phone')}</dt><dd>{e.phone ?? NA}{e.phone && e.phone_source === 'osm' && <span className="muted small"> · {t('detail.toConfirmShort')}</span>}</dd>

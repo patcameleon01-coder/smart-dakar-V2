@@ -60,6 +60,20 @@ describe('itinéraire v2', () => {
     const b = await db.query<{ lat: number }>(`select s.lat from transit_line_stops ls join transit_stops s on s.id = ls.stop_id where ls.line_id = $1 and s.name = 'Bravo'`, [l.rows[0].id])
     expect(b.rows[0].lat).toBeCloseTo(14.705)
   })
+  it('points de passage : repères ET rues dans l’ordre, rue incohérente ignorée', async () => {
+    const l = await db.query<{ id: string }>(`insert into transit_lines (network, code, name, source, status, via)
+      values ('aftu', 'R', 'Ligne R', 'test', 'published', array['Gare Un','Avenue Droite','Marché Deux','Rue Lointaine','Terminus Trois']) returning id`)
+    const g = (name: string, lat: number, lng: number) => db.query(`insert into transit_geocode (name, query, results) values ($1, $1, $2::jsonb)`,
+      [name, JSON.stringify([{ lat, lng, k: 'place', name, dist: '' }])])
+    await g('Gare Un', 14.70, -17.48)
+    await g('Avenue Droite', 14.70, -17.47)
+    await g('Marché Deux', 14.70, -17.46)
+    await g('Rue Lointaine', 14.85, -17.10) // à 40 km : incohérente
+    await g('Terminus Trois', 14.70, -17.44)
+    const r = await db.query<{ w: Array<{ name: string; road: boolean }> }>(`select transit_line_waypoints($1) w`, [l.rows[0].id])
+    expect(r.rows[0].w.map((x) => x.name)).toEqual(['Gare Un', 'Avenue Droite', 'Marché Deux', 'Terminus Trois'])
+    expect(r.rows[0].w[1].road).toBe(true)
+  })
   it('aucune ligne à proximité : liste vide', async () => {
     expect(await plan([14.80, -17.30], [14.85, -17.25])).toEqual([])
   })

@@ -8,7 +8,7 @@ import { directionsUrl, formatDistance } from '../lib/geo'
 import { useAsync, useDebounced } from '../lib/hooks'
 import { usePosition } from '../lib/position'
 import {
-  adviceForDistance, linesForPlace, nearestHubs, nearestStations, placeTerms, planTripV2, straight, walkMinutes,
+  adviceForDistance, linesForPlace, nearestHubs, nearestStations, placeTerms, planTripV2, straight, walkMinutes, WIDE_WALK_M,
   type Point, type TripLeg, type TripPlan,
 } from '../lib/transit'
 
@@ -29,15 +29,21 @@ export function TripPlanner({ dest }: { dest: Dest }) {
   const D = { lat: dest.lat, lng: dest.lng }
 
   const found = useAsync(async () => (dq.trim().length >= 2 ? (await searchEstablishments({ q: dq, pageSize: 5 })).data.filter((r) => r.lat != null && r.lng != null) : []), [dq])
-  const plans = useAsync(() => (origin ? planTripV2(origin, D) : Promise.resolve([] as TripPlan[])), [origin?.lat, origin?.lng, dest.lat, dest.lng])
+  const plans = useAsync(async () => {
+    if (!origin) return { list: [] as TripPlan[], wide: false }
+    const list = await planTripV2(origin, D)
+    if (list.length > 0) return { list, wide: false }
+    // Rien à 500 m de marche : on regarde jusqu'à 900 m et on le dit clairement.
+    return { list: await planTripV2(origin, D, WIDE_WALK_M), wide: true }
+  }, [origin?.lat, origin?.lng, dest.lat, dest.lng])
   const area = useAsync(() => linesForPlace(placeTerms(dest)), [dest.neighborhood, dest.commune])
   const rail = useAsync(() => nearestStations(D), [dest.lat, dest.lng])
   const hubs = useAsync(() => nearestHubs(D), [dest.lat, dest.lng])
 
   const dist = origin ? straight(origin, D) : null
   const advice = dist != null ? adviceForDistance(dist) : null
-  const usedCodes = new Set((plans.data ?? []).flatMap((p) => p.legs.filter((l) => l.type === 'ride').map((l) => `${l.network}-${l.code}`)))
-  const hasPlans = (plans.data ?? []).length > 0
+  const usedCodes = new Set((plans.data?.list ?? []).flatMap((p) => p.legs.filter((l) => l.type === 'ride').map((l) => `${l.network}-${l.code}`)))
+  const hasPlans = (plans.data?.list ?? []).length > 0
   const netLabel = (n: string) => t(`trip.network.${n}`)
 
   return (
@@ -94,7 +100,8 @@ export function TripPlanner({ dest }: { dest: Dest }) {
           <p className="muted small">{t('trip.bestHelp')}</p>
           {plans.loading ? <Loading /> : plans.error ? <ErrorBox error={plans.error} onRetry={plans.reload} /> : hasPlans ? (
             <ol className="list trip-plans">
-              {(plans.data ?? []).map((p, i) => <PlanCard key={i} plan={p} best={i === 0} />)}
+              {plans.data?.wide && <li className="notice small">{t('trip.wideWalk', { m: WIDE_WALK_M })}</li>}
+              {(plans.data?.list ?? []).map((p, i) => <PlanCard key={i} plan={p} best={i === 0} />)}
             </ol>
           ) : <p className="muted">{t('trip.noneFound')}</p>}
         </div>

@@ -149,10 +149,15 @@ export interface TripLeg {
 }
 export interface TripPlan { kind: 'direct' | 'transfer'; minutes: number; walk_m: number; fare: number | null; approx: boolean; legs: TripLeg[] }
 
+/** Marche maximale proposée pour rejoindre ou quitter une ligne (demande des usagers : 500 m). */
+export const MAX_WALK_M = 500
+/** Si rien n'est trouvé à 500 m : options avec plus de marche, présentées comme telles. */
+export const WIDE_WALK_M = 900
+
 /** Itinéraires calculés sur le tracé des lignes : directs et avec une correspondance, classés par durée estimée. */
-export async function planTripV2(from: Point, to: Point): Promise<TripPlan[]> {
+export async function planTripV2(from: Point, to: Point, maxWalk: number = MAX_WALK_M): Promise<TripPlan[]> {
   if (!supabase) return []
-  const { data, error } = await supabase.rpc('plan_trip_v2', { o_lat: from.lat, o_lng: from.lng, d_lat: to.lat, d_lng: to.lng })
+  const { data, error } = await supabase.rpc('plan_trip_v2', { o_lat: from.lat, o_lng: from.lng, d_lat: to.lat, d_lng: to.lng, max_walk: maxWalk })
   if (error) throw error
   return (data ?? []) as TripPlan[]
 }
