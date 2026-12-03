@@ -20,4 +20,7 @@ jobs:
           pg_dump "$DB_URL" --no-owner --schema=public --schema=auth --schema=storage | gzip \
             | openssl enc -aes-256-cbc -pbkdf2 -pass env:PASS -out backup.sql.gz.enc
       - uses: actions/upload-artifact@v4
-        with: { name: backup-${{ github.run_id }}, path: backup.sql.gz.enc, retention-days: 30 }
+        with:
+          name: backup-${{ github.run_id }}
+          path: backup.sql.gz.enc
+          retention-days: 30
