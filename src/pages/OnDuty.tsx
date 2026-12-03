@@ -5,6 +5,7 @@ import { Empty, ErrorBox, Loading } from '../components/Ui'
 import { useOnDuty } from '../lib/duty'
 import { formatDate, telHref } from '../lib/format'
 import { directionsUrl } from '../lib/geo'
+import { waShareUrl } from '../lib/share'
 
 /** Page publique : pharmacies de garde du jour, d'après la liste officielle de la semaine saisie par l'administrateur. */
 export function OnDutyPage() {
@@ -29,6 +30,7 @@ export function OnDutyPage() {
         </div>
       ) : (
         <>
+          <a className="btn primary" target="_blank" rel="noopener noreferrer" href={waShareUrl([`💊 *${t('duty.title')}* — ${formatDate(new Date().toISOString().slice(0, 10), i18n.language)}`, ...list.map((p) => `• *${p.name}*${[p.neighborhood, p.commune].filter(Boolean).length ? ` — ${[p.neighborhood, p.commune].filter(Boolean).join(', ')}` : ''}${p.phone ? `\n   📞 ${p.phone}` : ''}`), t('duty.verify'), `${window.location.origin}/pharmacies-de-garde`].join('\n'))}><Icon name="message" size={18} />{t('duty.shareList')}</a>
           <p className="badge ok">{t('duty.period', { from: formatDate(first.starts_on, i18n.language), to: formatDate(first.ends_on, i18n.language) })} · {t('duty.source', { s: first.source })}</p>
           <ul className="list">
             {list.map((p) => (

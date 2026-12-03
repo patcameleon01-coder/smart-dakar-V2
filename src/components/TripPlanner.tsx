@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next'
 import { Icon } from './Icon'
 import { ErrorBox, Loading, Notice } from './Ui'
 import { searchEstablishments } from '../lib/api'
+import { waShareUrl } from '../lib/share'
 import { directionsUrl, formatDistance } from '../lib/geo'
 import { useAsync, useDebounced } from '../lib/hooks'
 import { usePosition } from '../lib/position'
@@ -181,6 +182,7 @@ export function PlanCard({ plan, best }: { plan: TripPlan; best: boolean }) {
         {plan.legs.map((l, i) => <li key={i}><Leg leg={l} index={i} last={i === plan.legs.length - 1} /></li>)}
       </ol>
       {plan.approx && <span className="muted small">{t('trip.approx')}</span>}
+      <a className="btn small" target="_blank" rel="noopener noreferrer" href={waShareUrl(planShareText(plan, t))}><Icon name="message" size={16} />{t('trip.share')}</a>
       {first?.lat != null && first.lng != null && first.m > 50 && (
         <a className="btn small" target="_blank" rel="noopener noreferrer" href={directionsUrl({ lat: first.lat, lng: first.lng }, 'walking')}>
           <Icon name="navigation" size={16} />{t('trip.walkToBoard')}
@@ -210,3 +212,21 @@ function Leg({ leg, index, last }: { leg: TripLeg; index: number; last: boolean 
 
 const sameAsNet = (net: string, code?: string) => !code || code.trim().toLowerCase() === net.trim().toLowerCase()
 const lineLabel = (net: string, code?: string) => (sameAsNet(net, code) ? net : `${net} ${code}`)
+
+/** Texte brut d'un itinéraire, pour le partage WhatsApp (mêmes libellés que l'affichage). */
+export function planShareText(plan: TripPlan, t: (k: string, o?: Record<string, unknown>) => string): string {
+  const net = (n?: string) => (n ? t(`trip.network.${n}`) : '')
+  const steps = plan.legs.map((l, i) => {
+    let s: string
+    if (l.type === 'ride') {
+      s = (sameAsNet(net(l.network), l.code) ? t('trip.legRideNet', { net: net(l.network) }) : t('trip.legRide', { net: net(l.network), code: l.code }))
+        + (l.toward ? ` ${t('trip.legToward', { name: l.toward })}` : '')
+        + ` — ${t('trip.legFromTo', { from: l.from ?? t('trip.unnamedStop'), to: l.to ?? t('trip.unnamedStop'), km: (l.m / 1000).toFixed(1) })}`
+    } else if (l.transfer) s = l.m < 30 ? t('trip.legTransferHere') : t('trip.legTransfer', { m: l.m, name: l.to ?? t('trip.unnamedStop') })
+    else if (i === plan.legs.length - 1) s = t('trip.legArrive', { m: l.m })
+    else if (i === 0 && l.to) s = t('trip.legWalkTo', { m: l.m, name: l.to })
+    else s = t('trip.legWalkStart', { m: l.m })
+    return `${i + 1}. ${s}`
+  })
+  return [`🚌 *${t('trip.minutes', { n: plan.minutes })}* · ${plan.legs.filter((l) => l.type === 'ride').map((l) => lineLabel(net(l.network), l.code)).join(' → ')}`, ...steps, t('transport.disclaimer'), `${typeof window !== 'undefined' ? window.location.origin : ''}/transports`].join('\n')
+}

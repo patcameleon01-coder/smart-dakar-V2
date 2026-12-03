@@ -39,6 +39,7 @@
     "badge": "De garde",
     "verify": "Les gardes peuvent changer : appelez avant de vous déplacer.",
     "home": "Pharmacies de garde aujourd'hui",
-    "openNow": "Pharmacies ouvertes maintenant"
+    "openNow": "Pharmacies ouvertes maintenant",
+    "shareList": "Partager la liste sur WhatsApp"
   }
 }

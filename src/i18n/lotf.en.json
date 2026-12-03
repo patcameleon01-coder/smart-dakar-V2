@@ -39,6 +39,7 @@
     "badge": "On duty",
     "verify": "Duty rosters can change: call before you go.",
     "home": "On-duty pharmacies today",
-    "openNow": "Pharmacies open now"
+    "openNow": "Pharmacies open now",
+    "shareList": "Share the list on WhatsApp"
   }
 }

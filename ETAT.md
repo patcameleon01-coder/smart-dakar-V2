@@ -391,3 +391,5 @@ data/seed/sante-2026-11-15.csv OK. Autres thèmes fait (18-19/11, dpl_ELmDC1iC7M
 - DGID : 4 centres ajoutés (CME, Grand-Dakar, Pikine, Dakar-Liberté). Restent sans position fiable : CPR, Diamniadio, Guédiawaye, Keur Massar, Ngor-Almadies, Parcelles Assainies.
 - Pharmacies : horaires réglementaires (lun–sam 8h–23h, arrêté 26/10/2026) sur ~270 fiches ; mention sur la fiche et règle officielle sur la page Pharmacies de garde. Calendrier de garde Dakar : pas de source officielle en ligne — saisie hebdo via l'onglet admin « Gardes » à partir de la liste de l'Ordre/SPPS.
 - Gardes : 17 pharmacies 24 h/24 (Pharmanuit) + planning de Yoff (APPZY via Pharmanuit). Tâche planifiée chaque samedi 05:37 (trig_01V5ErC2k9eRwW63ao5iYKiD). Page Pharmacies de garde : texte mis à jour + accès permanent aux pharmacies 24 h/24.
+- Horaires structurés : 50 fiches (banques CBAO/Orabank, DGID, ministère, mairie) → « ouvert maintenant ». Affichage groupé par jour (plusieurs créneaux, « 24 h/24 »).
+- Partage WhatsApp : texte enrichi sur la fiche (adresse, téléphone, itinéraire, lien), liste des pharmacies de garde, chaque itinéraire de bus (src/lib/share.ts + tests).

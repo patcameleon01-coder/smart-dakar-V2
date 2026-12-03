@@ -2,7 +2,7 @@ import { ConfirmPlace } from '../components/ConfirmPlace'
 import { supabase } from '../lib/supabase'
 import { requireSupabase } from '../lib/supabase'
 import { OrgMark } from '../components/OrgMark'
-import { useEffect, useState, type FormEvent } from 'react'
+import { useEffect, useState, type FormEvent, Fragment } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { TOP_ICON_BY_SLUG } from '../lib/categories'
@@ -22,6 +22,7 @@ import { useAuth } from '../lib/auth'
 import { useFavorites } from '../lib/favorites'
 import { ageInDays, formatDate, formatXof, STALE_AFTER_DAYS, telHref, whatsappHref } from '../lib/format'
 import { directionsUrl, distanceMeters, formatDistance } from '../lib/geo'
+import { placeShareText, waShareUrl } from '../lib/share'
 import { useLoaded } from '../lib/hooks'
 import { usePosition } from '../lib/position'
 import type { ReportRow } from '../lib/types'
@@ -223,7 +224,7 @@ export function Detail() {
       <div className="row actions">
         {wa ? <a className="btn" href={wa} target="_blank" rel="noopener noreferrer"><Icon name="message" size={18} />WhatsApp</a> : null}
         {e.lat != null && e.lng != null && <a className="btn" href={directionsUrl({ lat: e.lat, lng: e.lng }, 'walking')} target="_blank" rel="noopener noreferrer">{t('detail.walking')}</a>}
-        <a className="btn" href={`https://wa.me/?text=${encodeURIComponent(`${t('now.shareText', { name: e.name, area: [e.neighborhood, e.commune].filter(Boolean).join(', ') || NA })} ${window.location.origin}/lieu/${e.slug}`)}`} target="_blank" rel="noopener noreferrer"><Icon name="message" size={18} />{t('now.share')}</a>
+        <a className="btn" href={waShareUrl(placeShareText({ name: e.name, slug: e.slug, address: e.address, area: [e.neighborhood, e.commune].filter(Boolean).join(', '), phone: e.phone, lat: e.lat, lng: e.lng }, window.location.origin))} target="_blank" rel="noopener noreferrer"><Icon name="message" size={18} />{t('now.share')}</a>
         <button className="btn" aria-pressed={fav} onClick={onFav}><Icon name="heart" size={18} style={fav ? { fill: 'currentColor', color: 'var(--red)' } : undefined} />{fav ? t('detail.unfavorite') : t('detail.favorite')}</button>
       </div>
 
@@ -272,7 +273,7 @@ export function Detail() {
         {e.hours_source === 'reglementaire' && hours.length > 0 && <p className="muted small">{t('detail.hoursRegulatory')}</p>}
         {hours.length === 0 ? <p className="muted">{t('detail.hoursUnknown')}</p> : (
           <dl className="kv">
-            {hours.map((h) => (<><dt key={`d${h.id}`}>{t(`days.${DAYS[h.weekday]}`)}</dt><dd key={`v${h.id}`}>{h.opens.slice(0, 5) === '00:00' && h.closes.slice(0, 5) === '00:00' ? t('detail.allDay') : `${h.opens.slice(0, 5)} – ${h.closes.slice(0, 5)}`}</dd></>))}
+            {[...new Set(hours.map((h) => h.weekday))].map((wd) => (<Fragment key={wd}><dt>{t(`days.${DAYS[wd]}`)}</dt><dd>{hours.filter((h) => h.weekday === wd).map((h) => (h.opens.slice(0, 5) === '00:00' && ['00:00', '23:59'].includes(h.closes.slice(0, 5)) ? t('detail.allDay') : `${h.opens.slice(0, 5)} – ${h.closes.slice(0, 5)}`)).join(' · ')}</dd></Fragment>))}
           </dl>
         )}
         {canEdit && <HoursEditor establishmentId={e.id} initial={e.opening_hours} onSaved={res.reload} />}

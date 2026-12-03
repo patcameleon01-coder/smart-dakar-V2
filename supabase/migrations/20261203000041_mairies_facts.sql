@@ -183,3 +183,6 @@ revoke execute on function public.enrich_mairies() from public, anon, authentica
 --    - Gardes de la zone de Yoff (seule zone publiant un planning daté, APPZY) : 7 lignes
 --      pharmacy_duty (source 'Pharmanuit — …'), lues dans data-garde-24h / data-dimanches.
 --    - Mise à jour automatique : tâche planifiée chaque samedi 05:37 (Dakar), id trig_01V5ErC2k9eRwW63ao5iYKiD.
+--  * Horaires structurés (hours_source 'officiel') : 50 fiches, 319 créneaux, convertis depuis les
+--    horaires officiels déjà cités dans highlights (CBAO 39, Orabank 4, DGID 5, ministère, mairie).
+--    Non convertis : La Poste (horaires du service client, pas des bureaux), PAMECAS (horaires du siège).
