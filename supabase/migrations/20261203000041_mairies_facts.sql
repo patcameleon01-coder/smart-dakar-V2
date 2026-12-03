@@ -191,3 +191,9 @@ revoke execute on function public.enrich_mairies() from public, anon, authentica
 --    (même nom à ≤300 m), 50 pharmacies créées (slug *-pharmanuit, horaires réglementaires).
 --    Hôpital de Fann : 33 869 18 18 (page officielle) ; Albert Royer : 33 859 47 47 (annuaire, à confirmer).
 --    Fiches santé avec téléphone : 61 % → 71 % (462 fiches).
+
+-- Téléphones de cliniques (source : BCEAO, « List of private clinics and pharmacies reference in Dakar »,
+-- https://www.bceao.int/sites/default/files/inline-files/Liste_medecins_A4.pdf) — 6 fiches, phone_source = BCEAO :
+-- Clinique Internationale Madame Diouf Marie-Louise 33 824 44 21 ; La Croix Bleue 33 824 51 82 ; Clinique Ya-Sin 33 851 82 33 ;
+-- Clinique Lansar 33 837 56 83 ; Clinique Ya Salam 33 823 67 63 ; Clinique de l'amitié 33 869 64 90.
+-- Correspondances ambiguës écartées : Medic'Kane, du Plateau, Nest, du Golf.

@@ -401,3 +401,5 @@ data/seed/sante-2026-11-15.csv OK. Autres thèmes fait (18-19/11, dpl_ELmDC1iC7M
 - Sauvegarde externe : workflow backup.yml corrigé ; en attente des secrets SUPABASE_DB_URL et BACKUP_PASSPHRASE.
 - Sécurité (migration 042) : fonctions de déclencheur et commune_at retirées de l'API publique, search_path figé sur tp_*, index en double supprimé. Vérifié : plan_trip_v2 et pharmacies_on_duty OK en anonyme.
 - Santé : 71 % des fiches avec téléphone (61 % avant) ; +50 pharmacies (Pharmanuit). Reste : 59 cliniques sans téléphone.
+
+- Cliniques : 6 téléphones ajoutés depuis la liste BCEAO (cf. notes migration 041).
