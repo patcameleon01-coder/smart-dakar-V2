@@ -114,3 +114,11 @@ revoke execute on function public.enrich_mairies() from public, anon, authentica
 -- Pharmacies (BCEAO, « Liste des cliniques privées et pharmacies de référence de Dakar ») : adresse publiée ajoutée en
 -- particularité pour 12 pharmacies au nom identique ; téléphone ajouté seulement s'il manquait (Pharmacie Mota) ; numéro
 -- différent signalé comme « Autre numéro publié » (Guigon, du Guet).
+-- Recherches Chrome (3 décembre 2026), appliquées en ligne :
+-- * Mairies dont nom et position divergeaient, rattachées par source : Mairie de Baobab → Mermoz-Sacré Cœur (cité Sicap Baobab) ;
+--   Dalifort-Foirail → Dalifort (mairiedalifort.sn : km 1 route de Cambérène, rue DF 72, lun.–ven. 8 h–17 h, +221 33 832 06 30) ;
+--   Grand Mbao → Mbao ; Dieuppeul → Dieuppeul-Derklé ; Medina Gounass (+221 33 871 72 41, marchespublics.sn) ; Commune de Jaxaay → Jaxaay-Parcelles.
+--   Non résolues : Mairie Hamo5, Etat Civil — Patte d'Oie.
+-- * Ministères (sites officiels) : Économie-Finances (finances.gouv.sn/contact : rue René Ndiaye x av. Carde, +221 33 889 21 00,
+--   lun.–ven. 8 h–17 h) ; Fonction publique (fonctionpublique.gouv.sn : 52 rue Vincens x Abdou Karim Bourgi, +221 33 839 66 00).
+-- * Pharmacies BCEAO complémentaires : Aimé Césaire et Demba Koïta (ouvertes 24 h/24, 7 j/7), Mandela, Touba (Cité Bellevue).
