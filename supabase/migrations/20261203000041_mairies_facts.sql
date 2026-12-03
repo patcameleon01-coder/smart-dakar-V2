@@ -197,3 +197,7 @@ revoke execute on function public.enrich_mairies() from public, anon, authentica
 -- Clinique Internationale Madame Diouf Marie-Louise 33 824 44 21 ; La Croix Bleue 33 824 51 82 ; Clinique Ya-Sin 33 851 82 33 ;
 -- Clinique Lansar 33 837 56 83 ; Clinique Ya Salam 33 823 67 63 ; Clinique de l'amitié 33 869 64 90.
 -- Correspondances ambiguës écartées : Medic'Kane, du Plateau, Nest, du Golf.
+-- Photos Wikimedia Commons (licences libres vérifiées, crédit en légende, moderation = accepted) — 7 fiches :
+-- Jardin public de Rufisque (CC0), Village des tortues de Noflaye (CC BY-SA 4.0), Réserve botanique de Noflaye (CC BY-SA 4.0),
+-- Stade Demba Diop (CC BY 3.0), Plage de la Pointe des Almadies (CC BY 2.0), Plage de Hann (CC0), Plage de Ouakam (CC BY 4.0).
+-- Écartées : carte postale coloniale (Anse Bernard) et photos ne montrant pas le lieu.

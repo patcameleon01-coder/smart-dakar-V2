@@ -403,3 +403,4 @@ data/seed/sante-2026-11-15.csv OK. Autres thèmes fait (18-19/11, dpl_ELmDC1iC7M
 - Santé : 71 % des fiches avec téléphone (61 % avant) ; +50 pharmacies (Pharmanuit). Reste : 59 cliniques sans téléphone.
 
 - Cliniques : 6 téléphones ajoutés depuis la liste BCEAO (cf. notes migration 041).
+- Photos : 7 fiches touristiques illustrées (Wikimedia Commons, licences libres).
