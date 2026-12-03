@@ -176,9 +176,9 @@ input:focus, select:focus, textarea:focus { border-color: var(--green); box-shad
 .showcase-track { display: grid; grid-auto-flow: column; grid-auto-columns: min(78%, 300px); gap: .8rem; overflow-x: auto; scroll-snap-type: x mandatory; padding: .2rem .1rem 1rem; margin: 0; list-style: none; scrollbar-width: thin; overscroll-behavior-x: contain; }
 .showcase-item { scroll-snap-align: start; display: flex; flex-direction: column; gap: .35rem; min-width: 0; }
 .showcase-card { position: relative; display: block; aspect-ratio: 4 / 5; border-radius: var(--radius); overflow: hidden; background: var(--green-deep); box-shadow: var(--shadow); color: #fff; text-decoration: none; isolation: isolate; }
-.showcase-card img, .showcase-fallback { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
+.showcase-card img, .showcase-fallback { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 60%; transition: transform .5s ease; }
 .showcase-fallback { background: var(--wax), linear-gradient(145deg, var(--green-deep), var(--green)); background-size: 22px 22px, auto; }
-.showcase-card::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgb(0 0 0 / 0) 35%, rgb(0 0 0 / .55) 65%, rgb(0 0 0 / .85)); z-index: 1; }
+.showcase-card::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgb(0 0 0 / 0) 45%, rgb(0 0 0 / .5) 70%, rgb(0 0 0 / .85)); z-index: 1; }
 .showcase-card:hover img, .showcase-card:focus-visible img { transform: scale(1.04); }
 .showcase-card:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
 .showcase-rank { position: absolute; top: .7rem; left: .7rem; z-index: 2; font-weight: 800; font-size: .8rem; letter-spacing: .04em; padding: .2rem .5rem; border-radius: 999px; background: rgb(255 255 255 / .9); color: var(--green-deep); }
