@@ -289,3 +289,4 @@ section > h2::before { display: none; }
 .trip-plan.is-best { border-left: 4px solid var(--green, #1f7a4d); padding-left: .75rem; }
 .trip-legs { margin: .25rem 0 .25rem 1.1rem; padding: 0; display: grid; gap: .35rem; }
 .trip-legs li { line-height: 1.4; }
+.intro-photo { display: block; width: min(280px, 72vw); height: auto; aspect-ratio: 399 / 501; object-fit: cover; margin: 0 auto; border-radius: 24px; box-shadow: 0 10px 30px rgb(11 77 44 / .22); }
