@@ -191,13 +191,24 @@ export function isFreeLicensePhoto(path: string): boolean {
   return /^https:\/\/((upload|thumb|commons)\.wikimedia\.org|live\.staticflickr\.com)\//.test(path)
 }
 
+/**
+ * Une même image peut servir de visuel à plusieurs fiches (ex. visuel de marque d'une banque) :
+ * le chemin enregistré porte alors un suffixe « #… » qui le rend unique ; le fichier réel est la partie avant « # ».
+ */
+export function storageKey(path: string): string {
+  return path.split('#')[0]
+}
+
 export async function signPhotoUrls(paths: string[]): Promise<Record<string, string>> {
   const out: Record<string, string> = {}
   const own = paths.filter((p) => { if (isFreeLicensePhoto(p)) { out[p] = p; return false } return true })
   if (!supabase || own.length === 0) return out
-  const { data, error } = await supabase.storage.from('establishment-photos').createSignedUrls(own, 3600)
+  const keys = [...new Set(own.map(storageKey))]
+  const { data, error } = await supabase.storage.from('establishment-photos').createSignedUrls(keys, 3600)
   if (error || !data) return out
-  for (const d of data) if (d.path && d.signedUrl) out[d.path] = d.signedUrl
+  const signed: Record<string, string> = {}
+  for (const d of data) if (d.path && d.signedUrl) signed[d.path] = d.signedUrl
+  for (const p of own) { const u = signed[storageKey(p)]; if (u) out[p] = u }
   return out
 }
 
@@ -379,7 +390,11 @@ export async function deletePhoto(p: Pick<ModPhoto, 'id' | 'storage_path'>): Pro
   const sb = requireSupabase()
   const { error } = await sb.from('photos').delete().eq('id', p.id)
   if (error) throw error
-  if (!isFreeLicensePhoto(p.storage_path)) await sb.storage.from('establishment-photos').remove([p.storage_path])
+  if (isFreeLicensePhoto(p.storage_path)) return
+  // Fichier partagé entre plusieurs fiches : on ne le supprime que si plus aucune fiche ne l'utilise.
+  const key = storageKey(p.storage_path)
+  const { count } = await sb.from('photos').select('id', { count: 'exact', head: true }).or(`storage_path.eq.${key},storage_path.like.${key}#*`)
+  if (!count) await sb.storage.from('establishment-photos').remove([key])
 }
 
 // --- Administration (toutes ces lectures/écritures sont protégées par RLS côté serveur) ---------------
