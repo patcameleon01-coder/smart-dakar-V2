@@ -166,3 +166,7 @@ revoke execute on function public.enrich_mairies() from public, anon, authentica
 --    l'ambassade d'Autriche à Dakar (état avril 2016, mention « à vérifier ») ; téléphone du poste
 --    de Gorée corrigé (33 821 48 24 ; l'ancien numéro était celui de Yeumbeul) ;
 --    « Commissariat de Wakhinane Nimzatt » archivé (doublon à 49 m du commissariat de Guédiawaye).
+--  * DGID : 4 centres ajoutés (CME 1-2, CSF Grand-Dakar, CSF Pikine aux positions précises de la
+--    carte officielle https://www.dgid.sn/contact ; CSF Dakar-Liberté à la position OpenStreetMap).
+--    Les autres CSF de la carte officielle ont des positions arrondies (~100 m à 1 km) ou fausses
+--    (Parcelles Assainies placé aux Almadies) : non ajoutés.

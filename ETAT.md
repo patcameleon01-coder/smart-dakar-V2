@@ -388,3 +388,4 @@ data/seed/sante-2026-11-15.csv OK. Autres thèmes fait (18-19/11, dpl_ELmDC1iC7M
 - Doublons réglés : 7 agences CBAO ajoutées (pas des doublons), fiche « CBAO Groupe Attijariwafa Bank » = siège, « SGBS — agence Almadies » archivée.
 - Suite : Ecobank, SUNU Bank (sources officielles indisponibles) ; gendarmeries (pas de liste officielle).
 - Commissariats : 14 fiches enrichies (liste ambassade d'Autriche, 2016), téléphone de Gorée corrigé, doublon Wakhinane Nimzatt archivé. Aucune liste officielle sénégalaise trouvée.
+- DGID : 4 centres ajoutés (CME, Grand-Dakar, Pikine, Dakar-Liberté). Restent sans position fiable : CPR, Diamniadio, Guédiawaye, Keur Massar, Ngor-Almadies, Parcelles Assainies.
