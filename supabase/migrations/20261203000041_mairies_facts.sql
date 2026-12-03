@@ -139,3 +139,8 @@ revoke execute on function public.enrich_mairies() from public, anon, authentica
 --    https://societegenerale.sn/fr/locations-details/agences-de-dakar/ — la page ne donne pas
 --    de coordonnées, donc aucune agence ajoutée (Lamine Guèye, Point E, Sicap Baobabs,
 --    Zone industrielle, Autoport, Centenaire restent à positionner).
+--  * Banque Atlantique : siège et agence Almadies mis à jour d'après
+--    https://www.banqueatlantique.net/sen/reseau-dagences/ (liste sans coordonnées ; les autres
+--    agences officielles ne correspondent pas avec certitude aux fiches existantes).
+--  * Ecobank : localisateur officiel (ecobank.com/sn/.../locator) à carte dynamique, coordonnées
+--    non lisibles ; rien modifié.

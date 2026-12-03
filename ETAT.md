@@ -382,4 +382,5 @@ data/seed/sante-2026-11-15.csv OK. Autres thèmes fait (18-19/11, dpl_ELmDC1iC7M
 - CBAO : 33 fiches enrichies depuis le localisateur officiel (14 nouvelles agences positionnées). 8 agences officielles ont une fiche à 250–500 m : vérifier si doublons.
 - Société Générale : 17 fiches mises à jour (adresse, téléphone officiels). 6 agences officielles sans fiche ni coordonnées.
 - Doublon probable : « SGBS — agence Almadies » et « SGBS Agence Almadies ».
-- Suite : Banque Atlantique, Ecobank, Crédit Mutuel, BICIS, BOA, CMS, PAMECAS ; gendarmeries.
+- Banque Atlantique : siège + Almadies mis à jour (liste officielle sans coordonnées). Ecobank : localisateur non exploitable.
+- Suite : Crédit Mutuel, BICIS, BOA, CMS, PAMECAS ; gendarmeries.
