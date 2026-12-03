@@ -367,3 +367,9 @@ data/seed/sante-2026-11-15.csv OK. Autres thèmes fait (18-19/11, dpl_ELmDC1iC7M
 - EN BASE : 038 quartiers (245 : 228 lieux OSM + 17 cités par les fiches, communes exclues ; commune rattachée pour 123), recherche par quartier élargie à loc_quarter/loc_district ; 039 classement (changement = +10 min, meilleur trajet direct toujours proposé).
 - Tracés recalculés en v6 : 84 construits, 6 rejetés (AFTU 35, 36, 50, 82 ; DDD 16A, 228). AFTU 4 passe par la VDN (665 m du SAMU Sud Foire).
 - Déployé 0e5bc57 (2 sites READY) ; vérifié en visiteur : 245 quartiers proposés, « Sud Foire » → 26 lieux. Commit local suivant (039 + état) non poussé.
+
+## (13) Quartiers et communes officiels — 2026-12-03
+- Source quartiers : ANSD, Répertoire des localités (RGPHAE 2013), région de Dakar, 1 431 quartiers/villages (supabase/data/ansd_quartiers_dakar_2013.txt, récupéré page par page sur ansd.sn). Table quartiers remplacée (plus d'OSM ni de noms libres). 131 quartiers sans commune actuelle (ex-communes Keur Massar et Pikine Sud, découpées depuis) : rattachés au département.
+- Communes : limites OSM admin_level 8 (53 communes) → commune_at(lat,lng). Fiches : 2 467/2 513 avec commune officielle (sinon retirée, gardée dans commune_raw). Quartier de fiche gardé seulement si officiel ET de la même commune (230 fiches) ; valeur d'origine dans neighborhood_raw. Quartier calculé (loc_quarter) : officiel seulement (447) ; loc_district = commune officielle.
+- Fonctions : place_key, quartier_pretty, ingest_commune_boundaries(jsonb), apply_official_places() (rejouable).
+- Doublon révélé par l'index de dédoublonnage : « Centre de santé Cheikh Ahmadou Bamba Backé », avenue Blaise Diagne (Médina) ×2 — à archiver (accord requis).

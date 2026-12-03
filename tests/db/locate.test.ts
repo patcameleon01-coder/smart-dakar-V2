@@ -49,20 +49,40 @@ describe('adresse fine depuis OpenStreetMap', () => {
     const r = await db.query<{ name: string }>(`select name from transit_stops where source = 'test' order by lng`)
     expect(r.rows.map((x) => x.name)).toEqual(['Avenue Test', 'secteur Quartier Test', 'Arrêt Test'])
   })
-  it('liste des quartiers : lieux OSM + quartiers des fiches, doublons fusionnés, communes exclues', async () => {
-    await db.query(`update establishments set neighborhood = 'Commune de Quartier Test' where slug = 'deja'`)
-    await db.query(`update establishments set neighborhood = 'Cité Fiche' where slug = 'loin-rue'`)
-    await db.query(`select rebuild_quartiers()`)
-    const r = await db.query<{ name: string; source: string }>(`select name, source from quartiers order by name`)
-    expect(r.rows.map((x) => x.name)).toEqual(['Cité Fiche', 'Quartier Test', 'Secteur Test'])
-    expect(r.rows[1].source).toContain('OpenStreetMap')
-    const anon = await as(db, { role: 'anon' }, () => db.query<{ n: number }>(`select count(*)::int n from quartiers`))
-    expect(anon.rows[0].n).toBe(3)
+  it('quartiers officiels ANSD : 1 431, rattachés aux communes officielles, lisibles par tous', async () => {
+    const r = await as(db, { role: 'anon' }, () => db.query<{ n: number; c: number }>(
+      `select count(*)::int n, count(distinct commune)::int c from quartiers`))
+    expect(r.rows[0].n).toBe(1431)
+    const bad = await db.query<{ n: number }>(`select count(*)::int n from quartiers where commune is not null and commune not in (select name from communes)`)
+    expect(bad.rows[0].n).toBe(0)
+    const t = await db.query<{ name: string; commune: string }>(`select name, commune from quartiers where name_ansd = 'LIBERTE VI EXTENSION'`)
+    expect(t.rows).toEqual([{ name: 'Liberte VI Extension', commune: 'Sicap-Liberté' }])
   })
-  it('recherche par quartier : trouve aussi le quartier calculé au point de la fiche', async () => {
+  it('fiches : commune lue sur la carte, quartier ramené à l’écriture officielle, le reste retiré mais conservé', async () => {
+    // carré fictif autour des fiches de test = commune de Médina
+    const resp = { elements: [{ type: 'relation', id: 1, tags: { admin_level: '8', name: 'Commune de Médina' }, members: [
+      { type: 'way', role: 'outer', geometry: [{ lat: 14.69, lon: -17.48 }, { lat: 14.69, lon: -17.46 }, { lat: 14.72, lon: -17.46 }] },
+      { type: 'way', role: 'outer', geometry: [{ lat: 14.72, lon: -17.46 }, { lat: 14.72, lon: -17.48 }, { lat: 14.69, lon: -17.48 }] }] }] }
+    const n = await db.query<{ n: number }>(`select ingest_commune_boundaries($1::jsonb) n`, [JSON.stringify(resp)])
+    expect(n.rows[0].n).toBe(1)
+    const at = await db.query<{ c: string | null; out: string | null }>(`select commune_at(14.70, -17.47) c, commune_at(14.75, -17.47) out`)
+    expect(at.rows[0]).toEqual({ c: 'Médina', out: null })
+    await db.query(`update establishments set commune = 'Almadies', neighborhood = 'tillene' where slug = 'pres-rue'`)
+    await db.query(`update establishments set commune = 'Médina', neighborhood = 'Commune de Médina' where slug = 'deja'`)
+    await db.query(`update establishments set commune = null, neighborhood = 'Liberté 6 extension' where slug = 'loin-rue'`)
+    await db.query(`select apply_official_places()`)
+    const r = await db.query<{ slug: string; commune: string | null; neighborhood: string | null; commune_raw: string | null; neighborhood_raw: string | null }>(
+      `select slug, commune, neighborhood, commune_raw, neighborhood_raw from establishments order by slug`)
+    const by = Object.fromEntries(r.rows.map((x) => [x.slug, x]))
+    expect(by['pres-rue']).toMatchObject({ commune: 'Médina', neighborhood: 'Tillene', commune_raw: 'Almadies' })
+    expect(by['deja']).toMatchObject({ commune: 'Médina', neighborhood: null, neighborhood_raw: 'Commune de Médina' })
+    // quartier officiel d'une autre commune (Sicap-Liberté) : refusé, valeur d'origine conservée
+    expect(by['loin-rue']).toMatchObject({ commune: 'Médina', neighborhood: null, neighborhood_raw: 'Liberté 6 extension' })
+  })
+  it('recherche par quartier officiel', async () => {
     const r = await as(db, { role: 'anon' }, () => db.query<{ slug: string }>(
-      `select slug from search_establishments(null, null, null, null, null, null, null, 20, 0, 'quartier test', false)`))
-    expect(r.rows.map((x) => x.slug)).toContain('pres-rue')
+      `select slug from search_establishments(null, null, null, null, null, null, null, 20, 0, 'Tillene', false)`))
+    expect(r.rows.map((x) => x.slug)).toEqual(['pres-rue'])
   })
   it('ne remplace pas une rue déjà trouvée', async () => {
     expect((await loc('deja')).loc_street).toBe('Rue connue')
