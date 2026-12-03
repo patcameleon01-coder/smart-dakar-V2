@@ -1,7 +1,7 @@
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import type { ShowcasePlace } from '../lib/api'
+import { signPhotoUrls, type ShowcasePlace } from '../lib/api'
 
 /** Nom court pour la vitrine : « Île de Gorée — Embarcadère (Gare Maritime) » devient « Île de Gorée ». */
 export function showcaseName(name: string): string {
@@ -22,6 +22,14 @@ export function Showcase({ places, label }: { places: ShowcasePlace[]; label: (s
   const { t, i18n } = useTranslation()
   const track = useRef<HTMLUListElement>(null)
   const en = i18n.language === 'en'
+  // Les photos approuvées de l'appli sont dans un espace privé : on obtient des liens signés ; Wikimedia s'affiche tel quel.
+  const [urls, setUrls] = useState<Record<string, string>>({})
+  useEffect(() => {
+    let alive = true
+    const paths = places.map((p) => p.image).filter((x): x is string => !!x)
+    void signPhotoUrls(paths).then((u) => { if (alive) setUrls(u) })
+    return () => { alive = false }
+  }, [places])
   const scroll = (dir: 1 | -1) => track.current?.scrollBy({ left: dir * Math.round(track.current.clientWidth * 0.8), behavior: 'smooth' })
 
   return (
@@ -33,8 +41,8 @@ export function Showcase({ places, label }: { places: ShowcasePlace[]; label: (s
           return (
             <li key={p.id} className="showcase-item">
               <Link to={`/lieu/${p.slug}`} className="showcase-card">
-                {p.image
-                  ? <ShowcaseImage src={p.image} eager={i < 2} />
+                {p.image && urls[p.image]
+                  ? <ShowcaseImage src={urls[p.image]} eager={i < 2} />
                   : <span className="showcase-fallback" aria-hidden="true" />}
                 <span className="showcase-rank" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
                 <span className="showcase-text">

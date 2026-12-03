@@ -118,7 +118,7 @@ export interface ShowcasePlace {
   tagline_fr: string | null; tagline_en: string | null; kicker_fr: string | null; kicker_en: string | null; image: string | null; credit: string | null
 }
 
-/** Vitrine de l'accueil : lieux emblématiques choisis et ordonnés par l'équipe (featured_rank), avec accroche et visuel libre de droits. */
+/** Vitrine de l'accueil : lieux emblématiques choisis et ordonnés par l'équipe (featured_rank), avec accroche et visuel (Wikimedia libre de droits ou photo approuvée de l'appli). */
 export async function listShowcase(): Promise<Loaded<ShowcasePlace[]>> {
   if (useDemo()) return { data: [], stale: false }
   const sb = requireSupabase()
@@ -132,7 +132,7 @@ export async function listShowcase(): Promise<Loaded<ShowcasePlace[]>> {
     return (data as unknown as Row[]).map((r) => ({
       id: r.id, slug: r.slug, name: r.name, commune: r.commune, category_slug: r.categories?.slug ?? '',
       tagline_fr: r.featured_tagline_fr, tagline_en: r.featured_tagline_en, kicker_fr: r.featured_kicker_fr, kicker_en: r.featured_kicker_en,
-      image: r.featured_image && isFreeLicensePhoto(r.featured_image) ? r.featured_image : null, credit: r.featured_credit,
+      image: r.featured_image, credit: r.featured_credit,
     }))
   })
 }

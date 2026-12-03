@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { render } from '@testing-library/react'
+import { render, waitFor } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
 import i18n from '../i18n'
 import { Showcase, showcaseName } from './Showcase'
@@ -17,6 +17,7 @@ describe('vitrine des lieux emblématiques', () => {
       tagline_fr: 'Statue de bronze', tagline_en: 'Bronze statue', kicker_fr: 'Monument', kicker_en: 'Landmark', image: 'https://commons.wikimedia.org/wiki/Special:FilePath/X.jpg?width=960', credit: 'Photo : A — CC BY 2.0',
     }]} /></MemoryRouter>)
     expect(getByText('01')).toBeTruthy()
+    await waitFor(() => expect(container.querySelector('img')?.getAttribute('src')).toContain('Special:FilePath/X.jpg'))
     expect(getByText('Bronze statue')).toBeTruthy()
     expect(getByText('Landmark · Ouakam')).toBeTruthy()
     expect(getByText('Photo : A — CC BY 2.0')).toBeTruthy()
