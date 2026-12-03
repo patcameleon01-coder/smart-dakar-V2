@@ -71,7 +71,8 @@ describe('itinéraire v2', () => {
     await g('Rue Lointaine', 14.85, -17.10) // à 40 km : incohérente
     await g('Terminus Trois', 14.70, -17.44)
     const r = await db.query<{ w: Array<{ name: string; road: boolean }> }>(`select transit_line_waypoints($1) w`, [l.rows[0].id])
-    expect(r.rows[0].w.map((x) => x.name)).toEqual(['Gare Un', 'Avenue Droite', 'Marché Deux', 'Terminus Trois'])
+    // la rue entre deux repères reçoit deux points (tiers et deux tiers du trajet) pour que le tracé la suive
+    expect(r.rows[0].w.map((x) => x.name)).toEqual(['Gare Un', 'Avenue Droite', 'Avenue Droite', 'Marché Deux', 'Terminus Trois'])
     expect(r.rows[0].w[1].road).toBe(true)
   })
   it('aucune ligne à proximité : liste vide', async () => {

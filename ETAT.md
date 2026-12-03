@@ -359,3 +359,6 @@ data/seed/sante-2026-11-15.csv OK. Autres thèmes fait (18-19/11, dpl_ELmDC1iC7M
 - Nominatim a bloqué nos requêtes (code 629) → géocodage inverse remplacé par le calcul local (locate_from_osm), appelé en fin de tâche de fond.
 - La tâche de fond se supprime seule à la fin (rebuild_transit_segments, locate_from_osm, refresh_landmarks). Si pg_net bloque : select net.worker_restart().
 - Front local (non déployé, accord requis) : marche ≤ 500 m puis repli 900 m signalé, bloc « Pour trouver l'endroit ».
+- 033 correspondances par grille (rebuild 22 s, 68 458 points), 034 noms d'arrêts (OSM), 035-037 points de passage v4→v6 (rue suivie sur sa portion entre deux repères ; corrige AFTU 4 : VDN au lieu de l'autoroute). v6 APPLIQUÉ mais tracés NON recalculés : il faut `delete from transit_routes where true;` puis relancer le cron `smart-dakar-background` (3 s) — la demande de confirmation Supabase est restée sans réponse.
+- Adresse fine en ligne : 1 272 fiches avec rue, 1 566 avec quartier, 1 954 avec repère ; 281 sans aucune indication.
+- Déployé : commit 78ac18c (READY sur les 2 sites).
