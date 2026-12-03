@@ -399,3 +399,5 @@ data/seed/sante-2026-11-15.csv OK. Autres thèmes fait (18-19/11, dpl_ELmDC1iC7M
 - smart-dakar-v2.vercel.app redirige (301) vers la version finale (vercel.json, redirection par hôte). Ce projet reste relié à GitHub uniquement pour servir la redirection.
 - La version finale ne se déploie pas seule : redéployer à la main (create_deployment, sha de main) après chaque push, tant qu'elle n'est pas reliée à GitHub dans Vercel.
 - Sauvegarde externe : workflow backup.yml corrigé ; en attente des secrets SUPABASE_DB_URL et BACKUP_PASSPHRASE.
+- Sécurité (migration 042) : fonctions de déclencheur et commune_at retirées de l'API publique, search_path figé sur tp_*, index en double supprimé. Vérifié : plan_trip_v2 et pharmacies_on_duty OK en anonyme.
+- Santé : 71 % des fiches avec téléphone (61 % avant) ; +50 pharmacies (Pharmanuit). Reste : 59 cliniques sans téléphone.

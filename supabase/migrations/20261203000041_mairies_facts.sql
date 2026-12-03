@@ -186,3 +186,8 @@ revoke execute on function public.enrich_mairies() from public, anon, authentica
 --  * Horaires structurés (hours_source 'officiel') : 50 fiches, 319 créneaux, convertis depuis les
 --    horaires officiels déjà cités dans highlights (CBAO 39, Orabank 4, DGID 5, ministère, mairie).
 --    Non convertis : La Poste (horaires du service client, pas des bureaux), PAMECAS (horaires du siège).
+--  * Santé (3 déc. 2026, après-midi) : 125 pharmacies lues sur Pharmanuit (fichier
+--    supabase/data/pharmanuit_pharmacies_2026-12-03.txt) : 17 téléphones ajoutés à des fiches existantes
+--    (même nom à ≤300 m), 50 pharmacies créées (slug *-pharmanuit, horaires réglementaires).
+--    Hôpital de Fann : 33 869 18 18 (page officielle) ; Albert Royer : 33 859 47 47 (annuaire, à confirmer).
+--    Fiches santé avec téléphone : 61 % → 71 % (462 fiches).
