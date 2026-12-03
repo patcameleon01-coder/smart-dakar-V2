@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { beforeAll, describe, expect, it } from 'vitest'
 import type { PGlite } from '@electric-sql/pglite'
-import { createDb } from './harness'
+import { as, createDb } from './harness'
 
 let db: PGlite
 
@@ -48,6 +48,21 @@ describe('adresse fine depuis OpenStreetMap', () => {
     await db.query(`select name_transit_stops()`)
     const r = await db.query<{ name: string }>(`select name from transit_stops where source = 'test' order by lng`)
     expect(r.rows.map((x) => x.name)).toEqual(['Avenue Test', 'secteur Quartier Test', 'Arrêt Test'])
+  })
+  it('liste des quartiers : lieux OSM + quartiers des fiches, doublons fusionnés, communes exclues', async () => {
+    await db.query(`update establishments set neighborhood = 'Commune de Quartier Test' where slug = 'deja'`)
+    await db.query(`update establishments set neighborhood = 'Cité Fiche' where slug = 'loin-rue'`)
+    await db.query(`select rebuild_quartiers()`)
+    const r = await db.query<{ name: string; source: string }>(`select name, source from quartiers order by name`)
+    expect(r.rows.map((x) => x.name)).toEqual(['Cité Fiche', 'Quartier Test', 'Secteur Test'])
+    expect(r.rows[1].source).toContain('OpenStreetMap')
+    const anon = await as(db, { role: 'anon' }, () => db.query<{ n: number }>(`select count(*)::int n from quartiers`))
+    expect(anon.rows[0].n).toBe(3)
+  })
+  it('recherche par quartier : trouve aussi le quartier calculé au point de la fiche', async () => {
+    const r = await as(db, { role: 'anon' }, () => db.query<{ slug: string }>(
+      `select slug from search_establishments(null, null, null, null, null, null, null, 20, 0, 'quartier test', false)`))
+    expect(r.rows.map((x) => x.slug)).toContain('pres-rue')
   })
   it('ne remplace pas une rue déjà trouvée', async () => {
     expect((await loc('deja')).loc_street).toBe('Rue connue')

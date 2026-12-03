@@ -4,6 +4,8 @@ import { Field, Notice } from './Ui'
 import { useCategoryLabel } from './CategoryGrid'
 import { compact, parseEstablishment, type EstablishmentInput } from '../lib/validate'
 import type { EstablishmentDetail } from '../lib/types'
+import { listQuartiers } from '../lib/api'
+import { useLoaded } from '../lib/hooks'
 
 type Initial = Partial<Pick<EstablishmentDetail, 'name' | 'category_id' | 'address' | 'neighborhood' | 'commune' | 'phone' | 'whatsapp' | 'website' | 'description_fr' | 'description_en' | 'lat' | 'lng'>>
 
@@ -43,6 +45,7 @@ export function EstablishmentForm({ initial = {}, submitLabel, onSubmit, lockCat
     try { await onSubmit(compact(r.value)); setState('idle') } catch { setState('error') }
   }
 
+  const quartiers = useLoaded(listQuartiers, [])
   const text = (k: string, label: string, extra: Record<string, unknown> = {}) => (
     <Field id={`f-${k}`} label={label} hint={err(k)}>
       <input id={`f-${k}`} value={v[k]} onChange={set(k)} aria-invalid={Boolean(errors[k])} {...extra} />
@@ -64,7 +67,10 @@ export function EstablishmentForm({ initial = {}, submitLabel, onSubmit, lockCat
         </select>
       </Field>
       {text('address', t('form.address'))}
-      {text('neighborhood', t('form.neighborhood'))}
+      {text('neighborhood', t('form.neighborhood'), { list: 'form-quartiers', autoComplete: 'off' })}
+      <datalist id="form-quartiers">
+        {(quartiers.data ?? []).map((x) => <option key={x.name} value={x.name}>{x.commune ?? ''}</option>)}
+      </datalist>
       {text('commune', t('form.commune'))}
       {text('phone', t('form.phone'), { type: 'tel', inputMode: 'tel', placeholder: '+221 …' })}
       {text('whatsapp', 'WhatsApp', { type: 'tel', inputMode: 'tel' })}

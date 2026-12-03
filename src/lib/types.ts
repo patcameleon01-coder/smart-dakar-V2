@@ -13,6 +13,8 @@ export interface Category {
   name_en: string
 }
 
+export interface Quartier { name: string; commune: string | null }
+
 export interface Commune {
   id: string
   slug: string

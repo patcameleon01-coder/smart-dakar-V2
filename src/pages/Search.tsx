@@ -6,7 +6,7 @@ import { EstablishmentCard } from '../components/EstablishmentCard'
 import { useCategoryLabel } from '../components/CategoryGrid'
 import { BackendMissing, Empty, ErrorBox, Field, Loading, StaleNotice } from '../components/Ui'
 import { Icon } from '../components/Icon'
-import { listCommunes } from '../lib/api'
+import { listCommunes, listQuartiers } from '../lib/api'
 import { searchWithOpen, type OpenResult } from '../lib/openSearch'
 import { useDebounced, useLoaded } from '../lib/hooks'
 import { usePosition } from '../lib/position'
@@ -51,6 +51,12 @@ export function SearchPage() {
   }
 
   const communes = useLoaded(listCommunes, [])
+  const quartiers = useLoaded(listQuartiers, [])
+  // quartiers proposés : ceux de la commune choisie d'abord (ou tous si la commune n'est pas établie)
+  const quartierList = useMemo(() => {
+    const all = quartiers.data ?? []
+    return commune ? all.filter((x) => !x.commune || x.commune === commune) : all
+  }, [quartiers.data, commune])
   const communeList = communes.data ?? []
   const byDepartment = useMemo(() => {
     const m = new Map<string, typeof communeList>()
@@ -114,7 +120,10 @@ export function SearchPage() {
             </select>
           </Field>
           <Field id="f-nb" label={t('search.neighborhood')}>
-            <input id="f-nb" type="search" value={neighborhood} onChange={(e) => setParam('quartier', e.target.value)} placeholder={t('search.neighborhoodHint')} />
+            <input id="f-nb" type="search" list="quartiers-list" autoComplete="off" value={neighborhood} onChange={(e) => setParam('quartier', e.target.value)} placeholder={t('search.neighborhoodHint')} />
+            <datalist id="quartiers-list">
+              {quartierList.map((x) => <option key={x.name} value={x.name}>{x.commune ?? ''}</option>)}
+            </datalist>
           </Field>
           <Field id="f-radius" label={t('search.distance')} hint={pos.pos ? undefined : t('search.distanceNeedsPosition')}>
             <select id="f-radius" value={radius ?? ''} onChange={(e) => setParam('radius', e.target.value)} disabled={!pos.pos}>

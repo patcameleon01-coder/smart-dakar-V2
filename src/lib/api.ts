@@ -7,7 +7,7 @@ import { COMMUNES } from './communes'
 import { DEMO_SEARCH, DEMO_TIPS, demoDetail } from './demo'
 import { distanceMeters } from './geo'
 import type {
-  Category, Commune, EmergencyNumber, EstablishmentDetail, Loaded, ProAccountRow, ProTierRow, ReportRow, SearchResult, Tip,
+  Category, Commune, EmergencyNumber, Quartier, EstablishmentDetail, Loaded, ProAccountRow, ProTierRow, ReportRow, SearchResult, Tip,
 } from './types'
 
 const useDemo = () => !supabase && config.demoData
@@ -123,6 +123,17 @@ export async function listCommunes(): Promise<Loaded<Commune[]>> {
     const { data, error } = await sb.from('communes').select('id,slug,name,department').order('department').order('name')
     if (error) throw error
     return data as Commune[]
+  })
+}
+
+/** Quartiers (lieux-dits OSM + quartiers cités dans les fiches), avec leur commune quand elle est établie. */
+export async function listQuartiers(): Promise<Loaded<Quartier[]>> {
+  const sb = supabase
+  if (!sb) return { data: [], stale: false }
+  return withCache('quartiers', async () => {
+    const { data, error } = await sb.from('quartiers').select('name,commune').order('name').limit(2000)
+    if (error) throw error
+    return data as Quartier[]
   })
 }
 
