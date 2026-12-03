@@ -362,3 +362,8 @@ data/seed/sante-2026-11-15.csv OK. Autres thèmes fait (18-19/11, dpl_ELmDC1iC7M
 - 033 correspondances par grille (rebuild 22 s, 68 458 points), 034 noms d'arrêts (OSM), 035-037 points de passage v4→v6 (rue suivie sur sa portion entre deux repères ; corrige AFTU 4 : VDN au lieu de l'autoroute). v6 APPLIQUÉ mais tracés NON recalculés : il faut `delete from transit_routes where true;` puis relancer le cron `smart-dakar-background` (3 s) — la demande de confirmation Supabase est restée sans réponse.
 - Adresse fine en ligne : 1 272 fiches avec rue, 1 566 avec quartier, 1 954 avec repère ; 281 sans aucune indication.
 - Déployé : commit 78ac18c (READY sur les 2 sites).
+
+## (12) Quartiers + tracés v6 — 2026-12-03 04:40
+- EN BASE : 038 quartiers (245 : 228 lieux OSM + 17 cités par les fiches, communes exclues ; commune rattachée pour 123), recherche par quartier élargie à loc_quarter/loc_district ; 039 classement (changement = +10 min, meilleur trajet direct toujours proposé).
+- Tracés recalculés en v6 : 84 construits, 6 rejetés (AFTU 35, 36, 50, 82 ; DDD 16A, 228). AFTU 4 passe par la VDN (665 m du SAMU Sud Foire).
+- Déployé 0e5bc57 (2 sites READY) ; vérifié en visiteur : 245 quartiers proposés, « Sud Foire » → 26 lieux. Commit local suivant (039 + état) non poussé.
