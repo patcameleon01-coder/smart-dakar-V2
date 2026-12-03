@@ -162,3 +162,7 @@ revoke execute on function public.enrich_mairies() from public, anon, authentica
 --    à d'autres agences) ; 7 ajoutées, et « CBAO Groupe Attijariwafa Bank » (1, place de
 --    l'Indépendance) devient le siège avec la position officielle. « SGBS — agence Almadies »
 --    (route de la Corniche) archivée : une seule agence Almadies dans la liste officielle.
+--  * Commissariats : 14 fiches enrichies (tous les numéros, repères) d'après la liste de
+--    l'ambassade d'Autriche à Dakar (état avril 2016, mention « à vérifier ») ; téléphone du poste
+--    de Gorée corrigé (33 821 48 24 ; l'ancien numéro était celui de Yeumbeul) ;
+--    « Commissariat de Wakhinane Nimzatt » archivé (doublon à 49 m du commissariat de Guédiawaye).

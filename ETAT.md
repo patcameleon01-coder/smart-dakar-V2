@@ -387,3 +387,4 @@ data/seed/sante-2026-11-15.csv OK. Autres thèmes fait (18-19/11, dpl_ELmDC1iC7M
 - BOA : 12 fiches mises à jour. Orabank : 2 mises à jour, 2 ajoutées. PAMECAS : 14 mises à jour, 18 ajoutées.
 - Doublons réglés : 7 agences CBAO ajoutées (pas des doublons), fiche « CBAO Groupe Attijariwafa Bank » = siège, « SGBS — agence Almadies » archivée.
 - Suite : Ecobank, SUNU Bank (sources officielles indisponibles) ; gendarmeries (pas de liste officielle).
+- Commissariats : 14 fiches enrichies (liste ambassade d'Autriche, 2016), téléphone de Gorée corrigé, doublon Wakhinane Nimzatt archivé. Aucune liste officielle sénégalaise trouvée.
