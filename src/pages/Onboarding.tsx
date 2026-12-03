@@ -49,7 +49,7 @@ export function OnboardingPage({ editing = false, onDone }: { editing?: boolean;
           <h1><span>{t(`ui.${k}t1`)}</span><br />{t(`ui.${k}t2`)}</h1>
           <p className="muted">{t(`ui.${k}`)}</p>
           <div className="intro-illu">{intro === 0
-            ? <img className="intro-photo" src="/onboarding-dakar.webp" width={399} height={501} alt={t('ui.intro1Alt')} />
+            ? <img className="intro-photo" src="/onboarding-dakar.webp" width={399} height={501} decoding="async" fetchPriority="high" alt={t('ui.intro1Alt')} />
             : <Illu size={280} />}</div>
         </div>
         <div className="intro-foot stack">
