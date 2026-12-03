@@ -393,3 +393,9 @@ data/seed/sante-2026-11-15.csv OK. Autres thèmes fait (18-19/11, dpl_ELmDC1iC7M
 - Gardes : 17 pharmacies 24 h/24 (Pharmanuit) + planning de Yoff (APPZY via Pharmanuit). Tâche planifiée chaque samedi 05:37 (trig_01V5ErC2k9eRwW63ao5iYKiD). Page Pharmacies de garde : texte mis à jour + accès permanent aux pharmacies 24 h/24.
 - Horaires structurés : 50 fiches (banques CBAO/Orabank, DGID, ministère, mairie) → « ouvert maintenant ». Affichage groupé par jour (plusieurs créneaux, « 24 h/24 »).
 - Partage WhatsApp : texte enrichi sur la fiche (adresse, téléphone, itinéraire, lien), liste des pharmacies de garde, chaque itinéraire de bus (src/lib/share.ts + tests).
+
+## (16) Site officiel unique — 3 déc. 2026
+- Adresse officielle : https://smart-dakar-v2-final.vercel.app (installée sur le téléphone de Mabanza). api/_seo.ts : SITE (canonique, sitemap, robots) ; aperçus = robots Disallow.
+- smart-dakar-v2.vercel.app redirige (301) vers la version finale (vercel.json, redirection par hôte). Ce projet reste relié à GitHub uniquement pour servir la redirection.
+- La version finale ne se déploie pas seule : redéployer à la main (create_deployment, sha de main) après chaque push, tant qu'elle n'est pas reliée à GitHub dans Vercel.
+- Sauvegarde externe : workflow backup.yml corrigé ; en attente des secrets SUPABASE_DB_URL et BACKUP_PASSPHRASE.
