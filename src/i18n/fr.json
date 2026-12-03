@@ -283,7 +283,7 @@
     "sortByDistance": "Trier par distance",
     "showAll": "Voir les {{n}} lieux",
     "kind": {
-      "hopital": "Hôpitaux",
+      "hopital": "Hôpitaux et secours",
       "pharmacie24": "Pharmacies 24 h/24",
       "police": "Police"
     }

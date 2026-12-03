@@ -6,6 +6,8 @@ import { BackendMissing, Empty, ErrorBox, Loading, Notice, StaleNotice } from '.
 import { listEmergencyNumbers } from '../lib/api'
 import { formatDate } from '../lib/format'
 import { useLoaded } from '../lib/hooks'
+import { readCache } from '../lib/cache'
+import type { EmergencyNumber } from '../lib/types'
 import { directionsUrl, formatDistance } from '../lib/geo'
 import { pickPlaces, readPack, refreshOfflinePack, type PackKind } from '../lib/offlinePack'
 import { usePosition } from '../lib/position'
@@ -13,6 +15,9 @@ import { usePosition } from '../lib/position'
 export function EmergencyPage() {
   const { t, i18n } = useTranslation()
   const res = useLoaded(listEmergencyNumbers, [])
+  // Copie locale affichée tout de suite : sans réseau, les numéros apparaissent sans attendre la fin des tentatives.
+  const [saved] = useState(() => readCache<EmergencyNumber[]>('emergency'))
+  const numbers = res.data ?? (res.loading ? saved?.data : null)
   const en = i18n.language === 'en'
   return (
     <div className="stack">
@@ -20,10 +25,10 @@ export function EmergencyPage() {
       <h1>{t('emergency.title')}</h1>
       <p className="muted">{t('emergency.intro')}</p>
       <Notice kind="warn">{t('emergency.caution')}</Notice>
-      {res.stale && <StaleNotice savedAt={res.savedAt} />}
-      {res.loading ? <Loading /> : res.error ? <ErrorBox error={res.error} onRetry={res.reload} /> : res.data && res.data.length > 0 ? (
+      {(res.stale || (res.loading && saved)) && <StaleNotice savedAt={res.stale ? res.savedAt : saved?.savedAt} />}
+      {res.loading && !saved ? <Loading /> : res.error && !numbers ? <ErrorBox error={res.error} onRetry={res.reload} /> : numbers && numbers.length > 0 ? (
         <ul className="list">
-          {res.data.map((n) => {
+          {numbers.map((n) => {
             const note = en ? n.note_en : n.note_fr
             return (
               <li key={n.id} className="card stack">

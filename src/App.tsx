@@ -11,6 +11,7 @@ import { OnboardingPage } from './pages/Onboarding'
 import { getPrefs } from './lib/prefs'
 import { refreshOfflinePack } from './lib/offlinePack'
 import { listEmergencyNumbers } from './lib/api'
+import { fetchOnDuty } from './lib/duty'
 import { Home } from './pages/Home'
 import { SearchPage } from './pages/Search'
 import { Detail } from './pages/Detail'
@@ -47,7 +48,7 @@ function OnboardingGate({ onDone }: { onDone: () => void }) {
 export default function App() {
   // Paquet hors ligne (hôpitaux, pharmacies 24 h/24, police, numéros d'urgence) : rafraîchi en arrière-plan.
   useEffect(() => {
-    const go = () => { void refreshOfflinePack(); void listEmergencyNumbers().catch(() => undefined) }
+    const go = () => { void refreshOfflinePack(); void listEmergencyNumbers().catch(() => undefined); void fetchOnDuty().catch(() => undefined) }
     const id = window.setTimeout(go, 3000)
     window.addEventListener('online', go)
     return () => { window.clearTimeout(id); window.removeEventListener('online', go) }
