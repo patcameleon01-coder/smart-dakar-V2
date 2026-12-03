@@ -384,4 +384,6 @@ data/seed/sante-2026-11-15.csv OK. Autres thèmes fait (18-19/11, dpl_ELmDC1iC7M
 - Doublon probable : « SGBS — agence Almadies » et « SGBS Agence Almadies ».
 - Banque Atlantique : siège + Almadies mis à jour (liste officielle sans coordonnées). Ecobank : localisateur non exploitable.
 - CMS : 7 fiches mises à jour (coordonnées officielles trop imprécises). SUNU Bank : carte officielle hors service. Gendarmerie : pas de liste officielle publiée.
-- Suite : BOA, PAMECAS, Orabank ; vérifier les 8 doublons CBAO et le doublon SGBS Almadies.
+- BOA : 12 fiches mises à jour. Orabank : 2 mises à jour, 2 ajoutées. PAMECAS : 14 mises à jour, 18 ajoutées.
+- Doublons réglés : 7 agences CBAO ajoutées (pas des doublons), fiche « CBAO Groupe Attijariwafa Bank » = siège, « SGBS — agence Almadies » archivée.
+- Suite : Ecobank, SUNU Bank (sources officielles indisponibles) ; gendarmeries (pas de liste officielle).

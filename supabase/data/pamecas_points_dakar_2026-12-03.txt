@@ -1,0 +1,37 @@
+BARGNY|14.693793|-17.229805|Bargny, centre-ville, en face du marché|
+BAYAKH|14.829604|-17.136556|Bayakh, près de la gare routière|
+BENE TALLY|14.712075|-17.449655|Usine Béné Tally, après la pharmacie, venant de Copé|77 645 73 72
+BOURGUIBA|14.706945|-17.460525|Sicap Baobab, avenue Bourguiba, direction générale PAMECAS|77 388 62 07
+CAMP THIAROYE|14.750326|-17.35208|Derrière l'hôpital de Pikine|
+CITE AVION|14.722227|-17.480689|Cité Avion|77 529 67 61
+CITE SOPRIM|14.751644|-17.436734|Parcelles Assainies, en face de la police|77 438 84 74
+DIAMNIADIO|14.639176|-17.173074|Diamniadio, route nationale, en face de la station d'essence|
+FITH MITH|14.773531|-17.405726|Arrêt PAI|77 847 16 97
+GRAND YOFF|14.736755|-17.450785|Grand Yoff, Arafat, près de la police|77 120 66 74
+GUEDIAWAYE|14.781569|-17.372394|Tournant Serigne Assane, terminus Daroukhane|77 559 41 88
+GUEDIAWAYE NDIAREME|14.785425|-17.380967|Vers le marché Ndiarème, à côté de la mairie et du terrain de basket|76 740 07 16
+HLM|14.710073|-17.444181|Marché HLM 5, à côté de la pharmacie Léopold Sédar Senghor|77 367 51 89
+KEUR MASSAR|14.765919|-17.340648|Rond-point Keur Massar, en allant vers Malika|
+KEUR MBAYE FALL|14.745044|-17.315549|Quartier Pouyène, km 15 route de Rufisque|
+LA ROCHETTE|14.756185|-17.36858|Diamaguène, Gouye Gui|
+MALIKA|14.793087|-17.338175|Terminus Malika, en face de la pharmacie|
+MBAO|14.731997|-17.319509|Grand Mbao, en face du stade municipal|
+MEDINA|14.679002|-17.455431|Médina, rue 31 angle 4, immeuble Cheikh Seck|77 650 25 35
+MEDINA BAYE|14.70528|-17.44766|Médina Baye, à côté du marché|
+NGOR|14.748789|-17.514021|Village de Ngor, près du rond-point de Ngor|77 749 86 03
+OUAKAM|14.723329|-17.489445|En face de la grande mosquée|78 184 22 98
+PA UNITE 12|14.761451|-17.438244|Parcelles Assainies, en face des sapeurs-pompiers|78 620 43 95
+PA UNITE 6|14.755713|-17.443019|Parcelles Assainies, cité Fadia, en face de la Brioche dorée|78 600 48 90
+PIKINE|14.76261|-17.387954|En face du garage Beau Maraîcher, à côté du marché central au poisson|77 632 61 17
+PIKINE RUE 10|14.761891|-17.394003|Tally rue 10, vers l'école 5|33 859 44 80
+PIKINE TALLY BOU MACK|14.76093|-17.393242|Tally Boumack, vers le commissariat central de Pikine|
+RUFISQUE OUEST|14.743754|-17.297933|Arrêt Gouye Gui|
+SAHM|14.779719|-17.382299|Marché Ndiarème|
+SEBIKOTANE|14.740748|-17.139078|Sébikotane, en face de la pharmacie Baldé|
+THIAROYE SUR MER|14.745269|-17.378121|Cinéma Thiaroye, route nationale 1|
+THIAROYE TALLY DIALLO|14.762192|-17.377123|Thiaroye Tally Diallo, en face du marché|78 146 65 32
+TIVAOUANE PEULH|14.809863|-17.251612|Marché Tivaouane Peulh|
+VDN|14.727844|-17.471614|En face du cimetière Saint-Lazare|77 332 49 46
+YARAKH|14.735598|-17.416201|Yarakh, Capa|
+YEUMBEUL|14.776185|-17.35778|Yeumbeul, route de la Marine, après la station Total|77 480 20 57
+YOFF|14.745433|-17.457799|Route de l'Aéroport|77 819 57 79

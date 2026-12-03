@@ -150,3 +150,15 @@ revoke execute on function public.enrich_mairies() from public, anon, authentica
 --    fausses, donc non utilisées.
 --  * SUNU Bank (ex-BICIS) : carte officielle hors service (widget Elfsight « APP_VIEWS_LIMIT_REACHED »).
 --  * Gendarmerie : gendarmerie.sn ne publie pas de liste des brigades avec adresses/téléphones.
+--  * BOA-Sénégal : 12 fiches mises à jour d'après le PDF officiel « Réseau d'agences »
+--    (https://www.boasenegal.com/wp-content/uploads/2025/10/Reseau-BOA-SN.pdf, sans coordonnées).
+--  * Orabank : siège et Almadies mis à jour ; agences HLM et Soprim ajoutées (positions du site
+--    officiel). Positions ZI, Sacré-Cœur 3 et Pikine non reprises (erronées sur le site).
+--  * PAMECAS : 37 points de la région de Dakar (fichier supabase/data/pamecas_points_dakar_2026-12-03.txt,
+--    tiré de window.PM_AGENCES sur https://pamecas.sn/listes_agences.php) ; 14 fiches mises à jour,
+--    18 ajoutées. Points écartés car coordonnées en double sur le site : Fass, Route de Boune,
+--    Sangalkam, Yène.
+--  * Doublons : les 8 agences CBAO mises de côté sont distinctes des fiches voisines (déjà rattachées
+--    à d'autres agences) ; 7 ajoutées, et « CBAO Groupe Attijariwafa Bank » (1, place de
+--    l'Indépendance) devient le siège avec la position officielle. « SGBS — agence Almadies »
+--    (route de la Corniche) archivée : une seule agence Almadies dans la liste officielle.
