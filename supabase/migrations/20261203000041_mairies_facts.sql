@@ -203,3 +203,7 @@ revoke execute on function public.enrich_mairies() from public, anon, authentica
 -- Écartées : carte postale coloniale (Anse Bernard) et photos ne montrant pas le lieu.
 -- Horaires des services de l'État (décret n° 96-677 du 7 août 1996 modifiant le décret n° 91-982 : lun.–ven. 8 h–13 h 30 et 14 h 30–17 h)
 -- appliqués à 33 ministères/directions/inspections sans horaires, hours_source = 'reglementaire-admin' (agences, douanes, Assemblée, Palais exclus).
+-- Descriptions anglaises : les 473 descriptions rédigées (hors notes d'import OpenStreetMap, déjà remplacées à l'affichage
+-- par une phrase générée dans la langue choisie) ont désormais leur version description_en.
+-- Modèles traduits par règle SQL (ambassades, mairies, agences bancaires, PAMECAS, Poste, Pharmanuit, Auchan, DGID) ;
+-- 165 textes libres traduits un par un : supabase/data/description_en_2026-12-03.py.
