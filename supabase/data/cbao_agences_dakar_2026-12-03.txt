@@ -1,0 +1,41 @@
+CBAO Centre d'affaires Siège|14.66938|-17.43187|1, place de l'Indépendance|33 849 96 97|07h45 - 15h45|07h45 - 15h45|fermée
+CBAO Centre d'affaires Z.I.|14.70285|-17.43624|Km 4,5, boulevard du Centenaire de la Commune de Dakar|33 849 95 26|07h45 - 15h45|07h45 - 13h15 / 14h30 - 15h45|fermée
+CBAO Blaise Diagne|14.67642|-17.44355|177, avenue Blaise Diagne|33 849 95 50|08h15 - 16h15|08h15 - 13h30 / 14h45 - 16h15|09h00 - 12h00
+CBAO Colobane|14.69910|-17.44692|Avenue Cheikh Ahmadou Bamba, immeuble GIC|33 849 95 03|08h15 - 16h15|08h15 - 13h30 / 14h45 - 16h15|fermée
+CBAO Gorée|14.66790|-17.39905|Île de Gorée, ancienne capitainerie|33 849 93 50|Lundi : fermée / mardi au jeudi 10h15 - 18h00|10h15 - 18h00|Samedi : 10h15 - 18h00 / dimanche : 10h15 - 16h30
+CBAO Agence Indépendance (transfert et change)|14.66901|-17.43192|Immeuble SDIH, 2, place de l'Indépendance|33 849 93 00|09h00 - 19h00|09h00 - 19h00|10h00 - 18h00
+CBAO Jaurès|14.66730|-17.43900|27, avenue Jean Jaurès|33 849 60 35|08h15 - 16h15|08h15 - 13h30 / 14h45 - 16h15|09h00 - 12h00
+CBAO Kermel|14.67066|-17.42827|Rue Descemet x rue Parent, face au marché Kermel|33 849 95 90|08h15 - 16h15|08h15 - 16h15|09h00 - 12h30
+CBAO Lamine Guèye|14.67263|-17.43734|53, avenue Lamine Guèye, à côté du showroom Samsung|33 849 93 06|Lundi : 14h00 - 17h00 / mardi au jeudi : 08h45 - 17h00|08h45 - 13h30 / 14h45 - 16h30|09h15 - 13h30
+CBAO Léopold Sédar Senghor|14.66603|-17.43281|31, avenue Léopold Sédar Senghor|33 849 93 40|07h45 - 15h45|07h45 - 15h45|fermée
+CBAO Malick Sy|14.67564|-17.44765|40, avenue El Hadj Malick Sy|33 849 93 26|08h00 - 16h15|08h00 - 13h15 / 14h45 - 16h15|09h00 - 12h00
+CBAO Peytavin|14.66877|-17.44054|97, avenue André Peytavin|33 849 93 30|08h00 - 15h30|08h00 - 13h00 / 14h45 - 15h45|fermée
+CBAO Pompiers|14.68122|-17.43865|Entrée de l'autoroute x rue Marchand|33 849 93 04|08h00 - 16h00|08h00 - 16h00|09h00 - 12h00
+CBAO Soumbédioune|14.67594|-17.45363|Rue 15 x Corniche Ouest|33 849 95 05|07h45 - 15h45|07h45 - 13h30 / 14h45 - 15h45|fermée
+CBAO SAHM|14.68285|-17.45109|Avenue Cheikh Anta Diop, en face de la police du 4e arrondissement|33 849 96 96|08h15 - 16h15|08h00 - 13h30 / 14h45 - 16h15|09h00 - 12h00
+CBAO Castors 1|14.72501|-17.44542|7, avenue Bourguiba, face SODIDA|33 849 95 16|08h15 - 16h15|08h15 - 13h30 / 15h00 - 16h45|09h15 - 12h15
+CBAO Castors 2|14.72276|-17.45301|Rue 13 x P n° 6, Castors|33 849 93 22|08h15 - 16h15|08h15 - 13h30 / 14h30 - 16h15|09h15 - 12h00
+CBAO Cheikh Anta Diop|14.69625|-17.46510|Avenue Cheikh Anta Diop, en face de la Banque de sang|33 849 93 12|08h15 - 16h15|08h15 - 13h30 / 15h00 - 16h45|09h00 - 12h00
+CBAO Clair de Lune|14.69886|-17.46900|Avenue Cheikh Anta Diop x rue Léo Frobenius, Mermoz|33 849 95 59|08h15 - 16h15|08h15 - 13h30 / 14h45 - 16h15|09h15 - 12h15
+CBAO HLM|14.70728|-17.44709|Ouagou Niayes, à côté de la pharmacie|33 849 93 02|08h15 - 16h15|08h15 - 13h30 / 14h30 - 16h15|09h00 - 12h00
+CBAO Les Maristes|14.73889|-17.43124|Maristes II, sur la route principale, lot S/110|33 849 95 38|09h15 - 17h00|09h15 - 13h30 / 14h30 - 17h00|09h00 - 12h15
+CBAO Liberté 3|14.71177|-17.45570|Bloc A, rond-point Jet d'eau, Sicap Liberté 3|33 849 95 42|08h15 - 16h15|08h00 - 13h30 / 14h30 - 16h15|fermée
+CBAO Ngor|14.74758|-17.50819|Route des Almadies, en face de la station Shell|33 849 95 13|08h15 - 16h15|08h15 - 13h30 / 14h30 - 16h15|09h15 - 12h15
+CBAO Point E|14.69499|-17.45806|10, boulevard de l'Est x rue 2, face Oumou Informatique|33 849 93 18|08h15 - 16h00|08h15 - 12h45 / 15h15 - 16h00|08h45 - 11h30
+CBAO Porte Foire|14.73908|-17.47253|Ouest Foire, immeuble CCBM VDN, face au CICES|33 849 95 55|08h30 - 17h00|08h30 - 13h30 / 14h30 - 17h00|fermée
+CBAO Sipres|14.73066|-17.45927|2 Voies Liberté 6, lot 18, immeuble Serigne Fallou Mbacké|33 849 60 80|08h15 - 16h15|08h15 - 13h30 / 14h30 - 16h15|09h15 - 12h15
+CBAO VDN|14.72629|-17.47126|Liberté 6 Extension, lot n° 24, VDN|33 849 95 67|Lundi : 14h00 - 17h00 / mardi au jeudi : 08h15 - 17h00|08h15 - 13h30 / 14h45 - 17h00|09h00 - 11h45
+CBAO Yoff 2|14.75507|-17.46963|Route de l'aéroport, résidence Galle Yangue|33 849 93 16|08h15 - 17h00|08h15 - 13h30 / 15h00 - 17h00|09h00 - 13h30
+CBAO Yoff Apecsy|14.75762|-17.46899|Yoff, près du C.A. BCEAO|33 849 60 54|13h15 - 16h30|08h15 - 13h30 / 14h30 - 16h30|09h00 - 12h00
+CBAO Bène Baraque|14.78817|-17.34996|Yeumbeul, Bène Baraque|33 849 95 72|09h00 - 16h15|09h00 - 13h30 / 14h30 - 16h15|09h00 - 13h00
+CBAO Grand Médine|14.75864|-17.44814|En face de l'école Keur Dior|33 855 87 60|08h15 - 16h00|08h15 - 13h30 / 15h00 - 16h15|09h15 - 12h15
+CBAO Guédiawaye 1|14.78282|-17.37601|Immeuble El Hadji Mamadou Mbaye, en face de la SDE de Guédiawaye|33 849 95 74|08h15 - 16h15|08h15 - 13h00 / 15h00 - 16h15|09h00 - 12h00
+CBAO Keur Massar|14.77315|-17.31662|Rond-point Keur Massar, 1452 cité Ainoumady|33 849 60 55|08h15 - 16h15|08h00 - 13h30 / 14h30 - 16h15|09h00 - 12h15
+CBAO Parcelles Assainies|14.75061|-17.44014|Unité 14, immeuble route des Niayes x croisement Serigne Fallou|33 849 95 65|08h15 - 16h15|08h15 - 13h30 / 15h00 - 16h15|09h15 - 12h15
+CBAO Pikine 1|14.76122|-17.39394|Tally Boumak|33 849 95 10|07h45 - 15h45|07h45 - 13h30 / 14h30 - 15h45|fermée
+CBAO Pikine 2|14.76388|-17.39135|Tally Boumack x route des Niayes, en face du marché Zinc|33 849 96 96|08h00 - 16h30|08h30 - 13h30 / 15h00 - 16h30|09h00 - 12h00
+CBAO Pikine Icotaf|14.75900|-17.38786|Pikine Icotaf, parcelle 5295|33 849 95 71|09h00 - 16h15|09h00 - 13h30 / 15h00 - 16h15|09h00 - 13h00
+CBAO Rufisque|14.71987|-17.28336|Quartier Médina, zone Urbanisme, Rufisque|33 849 60 56|08h00 - 16h15|08h00 - 13h30 / 14h30 - 16h15|09h00 - 12h15
+CBAO Thiaroye|14.74530|-17.37870|Route de Rufisque, en face de la poste de Thiaroye|33 849 93 28|08h00 - 16h15|08h00 - 13h30 / 14h30 - 16h15|09h00 - 12h15
+CBAO Keur Gorgui|14.71180|-17.46944|Rond-point cité Keur Gorgui, derrière le siège de la Sonatel||08h15 - 16h15|08h15 - 13h00 / 15h00 - 16h15|09h00 - 11h30
+CBAO Rufisque Ouest|14.73589|-17.28760|Lot 70, route des Émetteurs, Rufisque Ouest||08h30 - 17h00|08h30 - 13h00 / 15h00 - 17h00|09h00 - 12h00

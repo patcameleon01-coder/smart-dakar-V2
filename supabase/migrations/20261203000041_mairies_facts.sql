@@ -128,3 +128,14 @@ revoke execute on function public.enrich_mairies() from public, anon, authentica
 -- * La Poste (carte officielle « Bureaux de Poste de Dakar », Google My Maps mid=1D0BsJWnpkEWSQuDxiG0EJq7eyUk, liée depuis
 --   https://www.laposte.sn/trouver-un-bureau/) : 13 fiches rapprochées à moins de 250 m (nom officiel + repère + service client
 --   33 839 34 34) ; 7 bureaux ajoutés (Ponty, Liberté, Grand Yoff, VDN-Nafa, Building administratif, Rufisque, Gorée), slugs *-laposte.
+
+-- 3 déc. 2026 — banques (données appliquées en direct, sources officielles) :
+--  * CBAO : 42 agences du localisateur officiel https://cbaobank.com/fr/trouver-une-agence
+--    (fichier supabase/data/cbao_agences_dakar_2026-12-03.txt) ; 19 fiches existantes rapprochées
+--    à ≤250 m enrichies (horaires, adresse, téléphone), 14 agences ajoutées (slug *-agence,
+--    position du site officiel), 8 agences laissées de côté (fiche CBAO existante à 250–500 m :
+--    Siège, Indépendance, Jaurès, Malick Sy, Peytavin, Clair de Lune, Yoff Apecsy, Pikine 1).
+--  * Société Générale Sénégal : 17 fiches mises à jour (adresse, téléphone) d'après
+--    https://societegenerale.sn/fr/locations-details/agences-de-dakar/ — la page ne donne pas
+--    de coordonnées, donc aucune agence ajoutée (Lamine Guèye, Point E, Sicap Baobabs,
+--    Zone industrielle, Autoport, Centenaire restent à positionner).

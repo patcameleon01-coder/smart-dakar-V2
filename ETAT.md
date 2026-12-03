@@ -377,3 +377,9 @@ data/seed/sante-2026-11-15.csv OK. Autres thèmes fait (18-19/11, dpl_ELmDC1iC7M
 ## (14) Particularités sourcées — 2026-12-03
 - Communes : maire et population 2023 (Vie-Publique.sn) dans communes.mayor/population_2023. Mairies : 50 fiches enrichies (enrich_mairies) ; 8 sans ajout car nom et position contradictoires (Baobab, Dalifort-Foirail, Grand Mbao, Dieuppeul, Hamo5, Medina Gounass, Commune de Jaxaay, Etat Civil Patte d'Oie).
 - Pharmacies : 12 fiches avec adresse BCEAO (+1 téléphone). Autres catégories (ministères, poste, impôts, pharmacies restantes) : pas de source officielle exploitable sans la clé Google Places.
+
+## (15) Banques — 3 déc. 2026
+- CBAO : 33 fiches enrichies depuis le localisateur officiel (14 nouvelles agences positionnées). 8 agences officielles ont une fiche à 250–500 m : vérifier si doublons.
+- Société Générale : 17 fiches mises à jour (adresse, téléphone officiels). 6 agences officielles sans fiche ni coordonnées.
+- Doublon probable : « SGBS — agence Almadies » et « SGBS Agence Almadies ».
+- Suite : Banque Atlantique, Ecobank, Crédit Mutuel, BICIS, BOA, CMS, PAMECAS ; gendarmeries.
