@@ -1,4 +1,4 @@
-import { useRef } from 'react'
+import { useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import type { ShowcasePlace } from '../lib/api'
@@ -6,6 +6,15 @@ import type { ShowcasePlace } from '../lib/api'
 /** Nom court pour la vitrine : « Île de Gorée — Embarcadère (Gare Maritime) » devient « Île de Gorée ». */
 export function showcaseName(name: string): string {
   return name.split(' — ')[0].replace(/\s*\((?!Lac)[^)]*\)\s*$/, '').trim()
+}
+
+/** Wikimedia refuse parfois une rafale d'images : on réessaie deux fois avec un délai, puis on affiche le fond de repli. */
+function ShowcaseImage({ src, eager }: { src: string; eager: boolean }) {
+  const [attempt, setAttempt] = useState(0)
+  if (attempt > 2) return <span className="showcase-fallback" aria-hidden="true" />
+  const url = attempt === 0 ? src : `${src}${src.includes('?') ? '&' : '?'}retry=${attempt}`
+  return <img key={url} src={url} alt="" loading={eager ? 'eager' : 'lazy'} decoding="async"
+    onError={() => { setTimeout(() => setAttempt((a) => a + 1), 1200 * (attempt + 1)) }} />
 }
 
 /** Vitrine des lieux emblématiques : cartes photo en défilement horizontal, avec accroche et crédit de l'image. */
@@ -25,7 +34,7 @@ export function Showcase({ places, label }: { places: ShowcasePlace[]; label: (s
             <li key={p.id} className="showcase-item">
               <Link to={`/lieu/${p.slug}`} className="showcase-card">
                 {p.image
-                  ? <img src={p.image} alt="" loading={i < 2 ? 'eager' : 'lazy'} decoding="async" />
+                  ? <ShowcaseImage src={p.image} eager={i < 2} />
                   : <span className="showcase-fallback" aria-hidden="true" />}
                 <span className="showcase-rank" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
                 <span className="showcase-text">
