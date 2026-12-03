@@ -68,7 +68,8 @@
     "moreLines": "Autres lignes qui passent dans le quartier",
     "legRideNet": "Prenez le {{net}}",
     "wideWalk": "Aucune ligne ne passe à moins de 500 m du départ et de l'arrivée. Voici les trajets avec un peu plus de marche (jusqu'à {{m}} m) :",
-    "share": "Partager sur WhatsApp"
+    "share": "Partager sur WhatsApp",
+    "shareNote": "Durées estimées, hors embouteillages. Vérifiez auprès de l'opérateur."
   },
   "lines": {
     "title": "Lignes de transport",

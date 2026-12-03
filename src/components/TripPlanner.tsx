@@ -102,7 +102,7 @@ export function TripPlanner({ dest }: { dest: Dest }) {
           {plans.loading ? <Loading /> : plans.error ? <ErrorBox error={plans.error} onRetry={plans.reload} /> : hasPlans ? (
             <ol className="list trip-plans">
               {plans.data?.wide && <li className="notice small">{t('trip.wideWalk', { m: WIDE_WALK_M })}</li>}
-              {(plans.data?.list ?? []).map((p, i) => <PlanCard key={i} plan={p} best={i === 0} />)}
+              {(plans.data?.list ?? []).map((p, i) => <PlanCard key={i} plan={p} best={i === 0} route={`${origin.name ?? t('trip.myPosition')} → ${dest.name}`} />)}
             </ol>
           ) : <p className="muted">{t('trip.noneFound')}</p>}
         </div>
@@ -164,7 +164,7 @@ export function TripPlanner({ dest }: { dest: Dest }) {
   )
 }
 
-export function PlanCard({ plan, best }: { plan: TripPlan; best: boolean }) {
+export function PlanCard({ plan, best, route }: { plan: TripPlan; best: boolean; route?: string }) {
   const { t } = useTranslation()
   const net = (n?: string) => (n ? t(`trip.network.${n}`) : '')
   const first = plan.legs[0]
@@ -182,7 +182,7 @@ export function PlanCard({ plan, best }: { plan: TripPlan; best: boolean }) {
         {plan.legs.map((l, i) => <li key={i}><Leg leg={l} index={i} last={i === plan.legs.length - 1} /></li>)}
       </ol>
       {plan.approx && <span className="muted small">{t('trip.approx')}</span>}
-      <a className="btn small" target="_blank" rel="noopener noreferrer" href={waShareUrl(planShareText(plan, t))}><Icon name="message" size={16} />{t('trip.share')}</a>
+      <a className="btn small" target="_blank" rel="noopener noreferrer" href={waShareUrl(planShareText(plan, t, route))}><Icon name="message" size={16} />{t('trip.share')}</a>
       {first?.lat != null && first.lng != null && first.m > 50 && (
         <a className="btn small" target="_blank" rel="noopener noreferrer" href={directionsUrl({ lat: first.lat, lng: first.lng }, 'walking')}>
           <Icon name="navigation" size={16} />{t('trip.walkToBoard')}
@@ -214,7 +214,7 @@ const sameAsNet = (net: string, code?: string) => !code || code.trim().toLowerCa
 const lineLabel = (net: string, code?: string) => (sameAsNet(net, code) ? net : `${net} ${code}`)
 
 /** Texte brut d'un itinéraire, pour le partage WhatsApp (mêmes libellés que l'affichage). */
-export function planShareText(plan: TripPlan, t: (k: string, o?: Record<string, unknown>) => string): string {
+export function planShareText(plan: TripPlan, t: (k: string, o?: Record<string, unknown>) => string, route?: string): string {
   const net = (n?: string) => (n ? t(`trip.network.${n}`) : '')
   const steps = plan.legs.map((l, i) => {
     let s: string
@@ -228,5 +228,5 @@ export function planShareText(plan: TripPlan, t: (k: string, o?: Record<string, 
     else s = t('trip.legWalkStart', { m: l.m })
     return `${i + 1}. ${s}`
   })
-  return [`🚌 *${t('trip.minutes', { n: plan.minutes })}* · ${plan.legs.filter((l) => l.type === 'ride').map((l) => lineLabel(net(l.network), l.code)).join(' → ')}`, ...steps, t('transport.disclaimer'), `${typeof window !== 'undefined' ? window.location.origin : ''}/transports`].join('\n')
+  return [...(route ? [`🗺️ ${route}`] : []), `🚌 *${t('trip.minutes', { n: plan.minutes })}* · ${plan.legs.filter((l) => l.type === 'ride').map((l) => lineLabel(net(l.network), l.code)).join(' → ')}`, ...steps, t('trip.shareNote'), `${typeof window !== 'undefined' ? window.location.origin : ''}/transports`].join('\n')
 }
