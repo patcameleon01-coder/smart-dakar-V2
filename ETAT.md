@@ -373,3 +373,7 @@ data/seed/sante-2026-11-15.csv OK. Autres thèmes fait (18-19/11, dpl_ELmDC1iC7M
 - Communes : limites OSM admin_level 8 (53 communes) → commune_at(lat,lng). Fiches : 2 467/2 513 avec commune officielle (sinon retirée, gardée dans commune_raw). Quartier de fiche gardé seulement si officiel ET de la même commune (230 fiches) ; valeur d'origine dans neighborhood_raw. Quartier calculé (loc_quarter) : officiel seulement (447) ; loc_district = commune officielle.
 - Fonctions : place_key, quartier_pretty, ingest_commune_boundaries(jsonb), apply_official_places() (rejouable).
 - Doublon révélé par l'index de dédoublonnage : « Centre de santé Cheikh Ahmadou Bamba Backé », avenue Blaise Diagne (Médina) ×2 — à archiver (accord requis).
+
+## (14) Particularités sourcées — 2026-12-03
+- Communes : maire et population 2023 (Vie-Publique.sn) dans communes.mayor/population_2023. Mairies : 50 fiches enrichies (enrich_mairies) ; 8 sans ajout car nom et position contradictoires (Baobab, Dalifort-Foirail, Grand Mbao, Dieuppeul, Hamo5, Medina Gounass, Commune de Jaxaay, Etat Civil Patte d'Oie).
+- Pharmacies : 12 fiches avec adresse BCEAO (+1 téléphone). Autres catégories (ministères, poste, impôts, pharmacies restantes) : pas de source officielle exploitable sans la clé Google Places.

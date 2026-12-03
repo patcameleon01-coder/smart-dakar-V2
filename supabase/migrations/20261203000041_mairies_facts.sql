@@ -1,0 +1,116 @@
+-- Mairies : particularités sourcées (Vie-Publique.sn, tableau « Communes de la région de Dakar », consulté le 3 décembre 2026) :
+-- maire en fonction et population (RGPH 2023) de chaque commune. Une mairie n'est rattachée à une commune que si son nom la
+-- désigne ET que sa position est dans cette commune (ou dans la ville qui la contient) ; annexes et centres d'état civil :
+-- rattachement seulement, sans maire.
+alter table public.communes add column if not exists mayor text, add column if not exists population_2023 int,
+  add column if not exists facts_url text, add column if not exists facts_checked_on date;
+
+update public.communes c set mayor = v.m, population_2023 = v.p, facts_url = v.u, facts_checked_on = date '2026-12-03'
+from (values
+  ('Bambilor', 'Ndiagne DIOP', 61100, 'https://www.vie-publique.sn/collectivites-territoriales/communes/bambilor'),
+  ('Bargny', 'Djibril FAYE', 69242, 'https://www.vie-publique.sn/collectivites-territoriales/communes/bargny'),
+  ('Biscuiterie', 'Djibril WADE', 74025, 'https://www.vie-publique.sn/collectivites-territoriales/communes/biscuiterie'),
+  ('Cambérène', 'DOUNE Pathé MBENGUE', 71432, 'https://www.vie-publique.sn/collectivites-territoriales/communes/camberene'),
+  ('Dakar', null, null, 'https://www.vie-publique.sn/collectivites-territoriales/communes/dakar'),
+  ('Dakar-Plateau', 'Alioune NDOYE', 34951, 'https://www.vie-publique.sn/collectivites-territoriales/communes/dakar-plateau'),
+  ('Dalifort', 'Mamadou MBENGUE', 39096, 'https://www.vie-publique.sn/collectivites-territoriales/communes/dalifort'),
+  ('Diamagueune-Sicap Mbao', 'Cheikh Aliou BEYE', 139376, 'https://www.vie-publique.sn/collectivites-territoriales/communes/diamagueune-sicap-mbao'),
+  ('Diamniadio', 'Mamadou Moulaï GUEYE', 47759, 'https://www.vie-publique.sn/collectivites-territoriales/communes/diamniadio'),
+  ('Dieuppeul-Derklé', 'Cheikh GUEYE', 38725, 'https://www.vie-publique.sn/collectivites-territoriales/communes/dieuppeul-derkle'),
+  ('Djidah Thiaroye Kao', 'Mamadou GUEYE', 100128, 'https://www.vie-publique.sn/collectivites-territoriales/communes/djidah-thiaroye-kao'),
+  ('Fann-Point E-Amitié', 'Palla SAMB', 20115, 'https://www.vie-publique.sn/collectivites-territoriales/communes/fann-point-e-amitie'),
+  ('Golf Sud', 'Khadija Maecor DIOUF', 114069, 'https://www.vie-publique.sn/collectivites-territoriales/communes/golf-sud'),
+  ('Gorée', 'Augustin SENGHOR', 1691, 'https://www.vie-publique.sn/collectivites-territoriales/communes/goree'),
+  ('Grand Dakar', 'Jean Baptiste DIOUF', 47334, 'https://www.vie-publique.sn/collectivites-territoriales/communes/grand-dakar'),
+  ('Grand Yoff', 'Madiop DIOP', 186775, 'https://www.vie-publique.sn/collectivites-territoriales/communes/grand-yoff'),
+  ('Guédiawaye', 'AHMED AIDARA', null, 'https://www.vie-publique.sn/collectivites-territoriales/communes/guediawaye'),
+  ('Gueule Tapée-Fass-Colobane', 'Abdoul Aziz PAYE', 59227, 'https://www.vie-publique.sn/collectivites-territoriales/communes/gueule-tapee-fass-colobane'),
+  ('Guinaw Rail Nord', 'Waldiodio Ndiaye', 30303, 'https://www.vie-publique.sn/collectivites-territoriales/communes/guinaw-rail-nord'),
+  ('Guinaw Rail Sud', 'Abdoulaye DIOP', 40185, 'https://www.vie-publique.sn/collectivites-territoriales/communes/guinaw-rail-sud'),
+  ('H.L.M', 'Moustapha DIOP', 42975, 'https://www.vie-publique.sn/collectivites-territoriales/communes/h-l-m'),
+  ('Hann-Bel Air', 'Babacar MBENGUE', 86908, 'https://www.vie-publique.sn/collectivites-territoriales/communes/hann-bel-air'),
+  ('Jaxaay-Parcelles', 'Abdoul Aziz DIANE', 71036, 'https://www.vie-publique.sn/collectivites-territoriales/communes/jaxaay-parcelles'),
+  ('Keur Massar Nord', 'Amadou SARR', 224765, 'https://www.vie-publique.sn/collectivites-territoriales/communes/keur-massar-nord'),
+  ('Keur Massar Sud', 'Mamadou DIATTA', 105362, 'https://www.vie-publique.sn/collectivites-territoriales/communes/keur-massar-sud'),
+  ('Malika', 'Momar Talla GADIAGA', 56707, 'https://www.vie-publique.sn/collectivites-territoriales/communes/malika'),
+  ('Mbao', 'Abdou Karim SALL', 149456, 'https://www.vie-publique.sn/collectivites-territoriales/communes/mbao'),
+  ('Médina', 'Ahmadou Bamba FALL', 82544, 'https://www.vie-publique.sn/collectivites-territoriales/communes/medina'),
+  ('Médina Gounass', 'Baïdi BA', 36588, 'https://www.vie-publique.sn/collectivites-territoriales/communes/medina-gounass-guediawaye'),
+  ('Mermoz-Sacré Cœur', 'Alioune TALL', 38598, 'https://www.vie-publique.sn/collectivites-territoriales/communes/mermoz-sacre-coeur'),
+  ('Ndiarème Limamoulaye', 'Dr Mor Woré GUEYE', 36024, 'https://www.vie-publique.sn/collectivites-territoriales/communes/ndiareme-limamoulaye'),
+  ('Ngor', 'Magueye NDIAYE', 17706, 'https://www.vie-publique.sn/collectivites-territoriales/communes/ngor'),
+  ('Ouakam', 'Abdou Aziz GUEYE', 100541, 'https://www.vie-publique.sn/collectivites-territoriales/communes/ouakam'),
+  ('Parcelles Assainies', 'Aboubacar Djiamil SANE', 167671, 'https://www.vie-publique.sn/collectivites-territoriales/communes/parcelles-assainies'),
+  ('Patte D''Oie', 'Maimouna DIEYE', 46821, 'https://www.vie-publique.sn/collectivites-territoriales/communes/patte-d-oie'),
+  ('Pikine', 'Abdoulaye TIMBO', null, 'https://www.vie-publique.sn/collectivites-territoriales/communes/pikine'),
+  ('Pikine Est', 'Issakha K.A DIOP', 32717, 'https://www.vie-publique.sn/collectivites-territoriales/communes/pikine-est'),
+  ('Pikine Nord', 'Amadou DIARRA', 49088, 'https://www.vie-publique.sn/collectivites-territoriales/communes/pikine-nord'),
+  ('Pikine Ouest', 'Cheikh DIOP', 57240, 'https://www.vie-publique.sn/collectivites-territoriales/communes/pikine-ouest'),
+  ('Rufisque', 'Dr Omar CISSE', null, 'https://www.vie-publique.sn/collectivites-territoriales/communes/rufisque'),
+  ('Rufisque Est', 'Elimane SAKHO SEMBENE', 84754, 'https://www.vie-publique.sn/collectivites-territoriales/communes/rufisque-est'),
+  ('Rufisque Nord', 'Assane KASSE', 126253, 'https://www.vie-publique.sn/collectivites-territoriales/communes/rufisque-nord'),
+  ('Rufisque Ouest', 'Alioune MAR', 84452, 'https://www.vie-publique.sn/collectivites-territoriales/communes/rufisque-ouest'),
+  ('Sam Notaire', 'Aminata KANTE', 80566, 'https://www.vie-publique.sn/collectivites-territoriales/communes/sam-notaire'),
+  ('Sangalkam', 'Alpha Bocar khouma', 110958, 'https://www.vie-publique.sn/collectivites-territoriales/communes/sangalkam'),
+  ('Sébikotane', 'Alioune POUYE', 42839, 'https://www.vie-publique.sn/collectivites-territoriales/communes/sebikotane'),
+  ('Sendou', 'Arona NDOYE', 4045, 'https://www.vie-publique.sn/collectivites-territoriales/communes/sendou'),
+  ('Sicap-Liberté', 'Souleymane CAMARA', 41079, 'https://www.vie-publique.sn/collectivites-territoriales/communes/sicap-liberte'),
+  ('Thiaroye Gare', 'Mbaye SENE', 25037, 'https://www.vie-publique.sn/collectivites-territoriales/communes/thiaroye-gare'),
+  ('Thiaroye sur Mer', 'El Mamadou NDIAYE', 61079, 'https://www.vie-publique.sn/collectivites-territoriales/communes/thiaroye-sur-mer'),
+  ('Tivaouane Peulh-Niagha', 'Momar Sokhna DIOP', 152043, 'https://www.vie-publique.sn/collectivites-territoriales/communes/tivaouane-peulh-niagha'),
+  ('Tivaouane-Diacksao', 'Moussa FALL', 40892, 'https://www.vie-publique.sn/collectivites-territoriales/communes/tivaouane-diacksao'),
+  ('Wakhinane Nimzatt', 'Racine TALLA', 105461, 'https://www.vie-publique.sn/collectivites-territoriales/communes/wakhinane-nimzatt'),
+  ('Yenne', 'Massamba MBENGUE', 34892, 'https://www.vie-publique.sn/collectivites-territoriales/communes/yenne'),
+  ('Yeumbeul Nord', 'Babacar NDAO', 204375, 'https://www.vie-publique.sn/collectivites-territoriales/communes/yeumbeul-nord'),
+  ('Yeumbeul Sud', 'Modou Bara GAYE', 108069, 'https://www.vie-publique.sn/collectivites-territoriales/communes/yeumbeul-sud'),
+  ('Yoff', 'Seydina Issa SAMB', 119351, 'https://www.vie-publique.sn/collectivites-territoriales/communes/yoff')
+) v(n, m, p, u)
+where place_key(c.name) = place_key(v.n);
+
+create or replace function public.enrich_mairies() returns int
+language plpgsql security definer set search_path = public, extensions as $$
+declare n int;
+begin
+  with m as (
+    select e.id, e.name, e.commune ecom,
+           (e.name ~* '(annexe|etat[- ]?civil|état[- ]?civil|centre secondaire)') annexe,
+           trim(regexp_replace(e.name, '^\s*(annexe\s+)?(mairie|h[oô]tel\s+de\s+ville|commune)\s*(\(.*?\))?\s*(—|-|de la|de l''|des|du|de|d'')?\s*', '', 'i')) rest
+    from establishments e join categories k on k.id = e.category_id
+    where k.slug = 'mairies' and e.status = 'published'
+  ), best as (
+    select m.*, c.name cname, c.department, c.mayor, c.population_2023, c.facts_url,
+           0 s_unused
+    from m cross join lateral (
+      select c.* from communes c
+      where (not m.annexe) or c.name = m.ecom      -- annexe / état civil : commune lue sur la carte
+      order by greatest(similarity(place_key(c.name), place_key(m.rest)), case when replace(place_key(c.name), ' ', '') = replace(place_key(m.rest), ' ', '') then 1 else 0 end) desc limit 1) c
+  ), best2 as (
+    select b0.*, case when b0.annexe then 1 else b0.s0 end s from (
+      select b.*, greatest(similarity(place_key(b.cname), place_key(b.rest)), case when replace(place_key(b.cname), ' ', '') = replace(place_key(b.rest), ' ', '') then 1 else 0 end) s0
+      from best b) b0
+  )
+  update establishments e set
+    highlights = case when b.annexe then array['Service de la commune de ' || b.cname || ' (département de ' || b.department || ')']
+                 else array_remove(array[
+                   'Mairie de la commune de ' || b.cname || ' (département de ' || b.department || ')',
+                   case when b.mayor is not null then 'Maire : ' || b.mayor end,
+                   case when b.population_2023 is not null then 'Commune de ' || replace(to_char(b.population_2023, 'FM999,999,999'), ',', ' ') || ' habitants (recensement 2023)' end], null) end,
+    highlights_source = 'Vie-Publique.sn, fiche de la commune ' || b.cname || ' (consulté le 3 décembre 2026) : ' || coalesce(b.facts_url, 'https://www.vie-publique.sn/collectivites-territoriales/regions/dakar'),
+    description_fr = case when e.description_fr is null or e.description_fr ilike 'Donnée OpenStreetMap%'
+                          then case when b.annexe then 'Service de la commune de ' || b.cname || ', département de ' || b.department || ', région de Dakar.'
+                                    else 'Mairie de la commune de ' || b.cname || ', département de ' || b.department || ', région de Dakar.' end
+                          else e.description_fr end
+  from best2 b
+  where b.id = e.id and b.s >= 0.5
+    and (b.ecom = b.cname or b.cname in ('Dakar', 'Pikine', 'Guédiawaye', 'Rufisque') or b.ecom is null);
+  get diagnostics n = row_count;
+  return n;
+end $$;
+revoke execute on function public.enrich_mairies() from public, anon, authenticated;
+
+-- Appliqué en ligne le 3 décembre 2026 : select enrich_mairies(); (50 mairies et services d'état civil), puis corrections à la main :
+-- « Ville de Dakar - Centre d'État-Civil Principal » → service de la Ville de Dakar ; « Etat Civil — Patte d'Oie » (position en
+-- Grand Yoff, nom contradictoire) → rien ajouté ; « Mairie Tivaoune Peul » → Tivaouane Peulh-Niagha.
+-- Pharmacies (BCEAO, « Liste des cliniques privées et pharmacies de référence de Dakar ») : adresse publiée ajoutée en
+-- particularité pour 12 pharmacies au nom identique ; téléphone ajouté seulement s'il manquait (Pharmacie Mota) ; numéro
+-- différent signalé comme « Autre numéro publié » (Guigon, du Guet).
