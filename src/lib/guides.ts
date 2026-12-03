@@ -2,6 +2,14 @@ import type { ProfileKind } from './prefs'
 
 /** Guides par profil : sections qui renvoient vers les catégories réelles de l'annuaire (aucune donnée inventée). */
 export const GUIDES: Record<ProfileKind, { sections: { key: string; cats: string[] }[] }> = {
+  native: { sections: [
+    { key: 'admin', cats: ['administration', 'mairies', 'services-fiscaux', 'commissariats'] },
+    { key: 'health', cats: ['pharmacies', 'pharmacies-de-nuit', 'hopitaux', 'centres-de-sante'] },
+    { key: 'money', cats: ['banques', 'mobile-money', 'paiement-factures', 'microfinance'] },
+    { key: 'move', cats: ['transport', 'aftu', 'dakar-dem-dikk', 'ter', 'brt'] },
+    { key: 'home', cats: ['plomberie-electricite', 'nettoyage-domicile', 'reparation-appareils'] },
+    { key: 'leisure', cats: ['restaurants', 'sport', 'parcs', 'plages'] },
+  ] },
   student: { sections: [
     { key: 'study', cats: ['universites', 'ecoles', 'bibliotheques', 'formation-pro'] },
     { key: 'housing', cats: ['foyers-etudiants', 'residences', 'locations'] },

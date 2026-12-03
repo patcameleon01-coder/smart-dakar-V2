@@ -1,8 +1,9 @@
 import { useSyncExternalStore } from 'react'
 
 /** Préférences de personnalisation : stockées uniquement sur l'appareil, modifiables et supprimables à tout moment. */
-export type ProfileKind = 'student' | 'resident' | 'tourist' | 'entrepreneur'
-export const PROFILES: ProfileKind[] = ['student', 'resident', 'tourist', 'entrepreneur']
+export type ProfileKind = 'native' | 'student' | 'tourist' | 'resident' | 'entrepreneur'
+/** Ordre d'affichage : Sénégalais, étudiant, touriste, résident, entrepreneur. */
+export const PROFILES: ProfileKind[] = ['native', 'student', 'tourist', 'resident', 'entrepreneur']
 export const GOALS = ['health', 'housing', 'discover', 'restaurant', 'move', 'study', 'work', 'entrepreneur', 'services', 'leisure', 'admin'] as const
 export type Goal = (typeof GOALS)[number]
 export const ZONES = ['plateau', 'almadies', 'yoff', 'ouakam', 'ngor', 'parcelles', 'grand-yoff', 'pikine', 'guediawaye', 'rufisque', 'medina', 'fann-point-e', 'mermoz-sacre-coeur', 'liberte-hlm', 'keur-massar', 'other'] as const
@@ -82,6 +83,12 @@ export { countryName } from './countries'
 
 /** Raccourcis de l'accueil selon le profil (liens vers des pages et catégories existantes). */
 export const PROFILE_SHORTCUTS: Record<ProfileKind, { to: string; key: string; icon: string }[]> = {
+  native: [
+    { to: '/categorie/administration', key: 'admin', icon: 'landmark' },
+    { to: '/categorie/pharmacies', key: 'pharmacies', icon: 'shield' },
+    { to: '/transports', key: 'transport', icon: 'bus' },
+    { to: '/categorie/banques', key: 'banks', icon: 'banknote' },
+  ],
   student: [
     { to: '/categorie/universites', key: 'universities', icon: 'landmark' },
     { to: '/transports', key: 'transport', icon: 'bus' },

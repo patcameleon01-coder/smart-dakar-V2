@@ -4,8 +4,8 @@ import { useTranslation } from 'react-i18next'
 import { COUNTRY_CODES, GOALS, PROFILES, ZONES, countryName, getPrefs, savePrefs, type Goal, type ProfileKind, type Zone } from '../lib/prefs'
 import { Flag } from '../components/Flag'
 import { CountryFlag } from '../components/CountryFlag'
+import { ProfileArt } from '../components/ProfileArt'
 
-const ICON: Record<ProfileKind, string> = { student: '🎓', resident: '🏠', tourist: '🌴', entrepreneur: '💼' }
 
 /** Onboarding en 4 étapes, entièrement facultatif : chaque étape peut être passée. */
 export function OnboardingPage({ editing = false, onDone }: { editing?: boolean; onDone?: () => void }) {
@@ -66,10 +66,11 @@ export function OnboardingPage({ editing = false, onDone }: { editing?: boolean;
       <p className="muted">{t(`onb.sub${step}`)}</p>
 
       {step === 0 && (
-        <div className="grid-cats" role="radiogroup" aria-label={t('onb.title0')}>
+        <div className="profile-grid" role="radiogroup" aria-label={t('onb.title0')}>
           {PROFILES.map((p) => (
-            <button key={p} role="radio" aria-checked={profile === p} className={`cat${profile === p ? ' active' : ''}`} style={profile === p ? { outline: '3px solid var(--green)' } : undefined} onClick={() => setProfile(p)}>
-              <span style={{ fontSize: '1.6rem' }} aria-hidden="true">{ICON[p]}</span><span>{t(`onb.profile.${p}`)}</span>
+            <button key={p} role="radio" aria-checked={profile === p} className={`profile-card${profile === p ? ' active' : ''}`} onClick={() => setProfile(p)}>
+              <ProfileArt kind={p} />
+              <span className="profile-label">{t(`onb.profile.${p}`)}</span>
             </button>
           ))}
         </div>

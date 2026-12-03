@@ -294,3 +294,16 @@ section > h2::before { display: none; }
 /* Photo en paysage (BRT) : la largeur guide la taille, sans dépasser la hauteur disponible. */
 .intro-photo.wide { width: min(92vw, 520px); height: auto; max-width: none; max-height: 46svh; aspect-ratio: 1200 / 667; }
 @media (orientation: landscape) and (max-height: 520px) { .intro-photo.wide { width: auto; height: clamp(140px, 52svh, 240px); } }
+
+/* Onboarding — « Qui êtes-vous ? » : cartes illustrées */
+.profile-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .7rem; }
+.profile-grid .profile-card:first-child { grid-column: 1 / -1; }
+.profile-card { display: flex; flex-direction: column; gap: .45rem; padding: .45rem .45rem .7rem; border: 1px solid var(--line); border-radius: 18px; background: var(--surface); color: var(--ink); box-shadow: var(--shadow); cursor: pointer; text-align: center; transition: transform .2s ease, box-shadow .2s ease, outline-color .2s; outline: 3px solid transparent; outline-offset: 2px; }
+.profile-card:hover { transform: translateY(-2px); }
+.profile-card.active { outline-color: var(--green); }
+.profile-card:focus-visible { outline-color: var(--focus); }
+.profile-art { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; border-radius: 13px; }
+.profile-grid .profile-card:first-child .profile-art { aspect-ratio: 16 / 7; }
+.profile-label { font-weight: 700; letter-spacing: -.01em; }
+@media (min-width: 640px) { .profile-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } .profile-grid .profile-card:first-child { grid-column: auto; } .profile-grid .profile-card:first-child .profile-art { aspect-ratio: 4 / 3; } }
+@media (prefers-reduced-motion: reduce) { .profile-card { transition: none; } }
