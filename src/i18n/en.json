@@ -539,5 +539,38 @@
     "approx": "Approximate location: the street of the known address, not the exact building.",
     "howTitle": "How a place is verified",
     "how": "“Verified” is given automatically: official source, place managed by the business, or at least 3 visitors confirming the information. A reported place becomes “To check”."
+  },
+  "rating": {
+    "title": "Visitor reviews",
+    "none": "No ratings yet. Be the first to share your opinion.",
+    "few": "{{count}} rating(s): the average appears from {{min}} ratings.",
+    "count_one": "{{count}} rating",
+    "count_other": "{{count}} ratings",
+    "avgLabel": "Average rating: {{avg}} out of 5",
+    "yourRating": "Your rating",
+    "starN_one": "{{count}} star",
+    "starN_other": "{{count}} stars",
+    "commentLabel": "Comment (optional, 280 characters)",
+    "commentPh": "Welcome, waiting time, cleanliness, prices…",
+    "send": "Send my review",
+    "cancel": "Cancel",
+    "change": "Change",
+    "yours_one": "Your rating: {{count}} star.",
+    "yours_other": "Your rating: {{count}} stars.",
+    "thanks": "Thank you, your rating has been recorded.",
+    "thanksComment": "Thank you! Your rating counts right away; your comment will be published after review.",
+    "rule": "One rating per phone, which you can change. Comments are reviewed before publication: no insults, phone numbers or personal information.",
+    "adminTab": "Reviews",
+    "adminNone": "No comments here.",
+    "accept": "Publish",
+    "reject": "Reject",
+    "status": {
+      "open": "To review",
+      "accepted": "Published",
+      "rejected": "Rejected"
+    },
+    "count": "{{count}} ratings",
+    "starN": "{{count}} stars",
+    "yours": "Your rating: {{count}} stars."
   }
 }

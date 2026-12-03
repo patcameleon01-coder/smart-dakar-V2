@@ -539,5 +539,38 @@
     "approx": "Position approximative : la rue de l’adresse connue, pas le bâtiment exact.",
     "howTitle": "Comment une fiche est vérifiée",
     "how": "« Vérifié » est attribué automatiquement : source officielle, fiche gérée par l’établissement, ou au moins 3 visiteurs qui confirment les informations. Une fiche signalée devient « À vérifier »."
+  },
+  "rating": {
+    "title": "Avis des visiteurs",
+    "none": "Aucune note pour l'instant. Soyez le premier à donner votre avis.",
+    "few": "{{count}} note(s) : la moyenne s'affiche à partir de {{min}} notes.",
+    "count_one": "{{count}} note",
+    "count_other": "{{count}} notes",
+    "avgLabel": "Note moyenne : {{avg}} sur 5",
+    "yourRating": "Votre note",
+    "starN_one": "{{count}} étoile",
+    "starN_other": "{{count}} étoiles",
+    "commentLabel": "Commentaire (facultatif, 280 caractères)",
+    "commentPh": "Accueil, attente, propreté, prix…",
+    "send": "Envoyer mon avis",
+    "cancel": "Annuler",
+    "change": "Modifier",
+    "yours_one": "Votre note : {{count}} étoile.",
+    "yours_other": "Votre note : {{count}} étoiles.",
+    "thanks": "Merci, votre note est prise en compte.",
+    "thanksComment": "Merci ! Votre note compte tout de suite ; votre commentaire sera publié après relecture.",
+    "rule": "Une note par téléphone, modifiable. Les commentaires sont relus avant publication : pas d'insultes, de numéros de téléphone ni d'informations personnelles.",
+    "adminTab": "Avis",
+    "adminNone": "Aucun commentaire ici.",
+    "accept": "Publier",
+    "reject": "Refuser",
+    "status": {
+      "open": "À relire",
+      "accepted": "Publiés",
+      "rejected": "Refusés"
+    },
+    "count": "{{count}} notes",
+    "starN": "{{count}} étoiles",
+    "yours": "Votre note : {{count}} étoiles."
   }
 }

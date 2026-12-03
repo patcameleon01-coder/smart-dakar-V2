@@ -406,3 +406,4 @@ data/seed/sante-2026-11-15.csv OK. Autres thèmes fait (18-19/11, dpl_ELmDC1iC7M
 - Photos : 7 fiches touristiques illustrées (Wikimedia Commons, licences libres).
 - Services de l'État : 33 fiches avec horaires réglementaires (décret 96-677), note dédiée sur la fiche.
 - Anglais : 473/473 descriptions rédigées traduites (les notes OSM restent générées automatiquement).
+- Avis des visiteurs : note 1–5 par appareil + commentaire modéré (table place_ratings, RPC rate_place / rating_summary, onglet Admin « Avis ») ; moyenne affichée à partir de 3 notes.

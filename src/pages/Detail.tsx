@@ -1,4 +1,5 @@
 import { ConfirmPlace } from '../components/ConfirmPlace'
+import { RatePlace } from '../components/RatePlace'
 import { supabase } from '../lib/supabase'
 import { requireSupabase } from '../lib/supabase'
 import { OrgMark } from '../components/OrgMark'
@@ -314,6 +315,7 @@ export function Detail() {
         {updatedAge != null && updatedAge > STALE_AFTER_DAYS && <Notice kind="warn">{t('detail.oldNote')}</Notice>}
       </section>
 
+      <RatePlace establishmentId={e.id} />
       <ConfirmPlace establishmentId={e.id} onNo={() => { setShowReport(true); setTimeout(() => document.getElementById('r-msg')?.focus(), 80) }} />
 
       <section className="stack" aria-labelledby="h-fix">

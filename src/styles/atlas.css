@@ -165,3 +165,8 @@ input:focus, select:focus, textarea:focus { border-color: var(--green); box-shad
 .btn, .cat, .item { transition: transform .18s, box-shadow .18s, border-color .18s, background-color .18s; }
 .btn:active, .cat:active, .item:active { transform: scale(.985); }
 @media (prefers-reduced-motion: reduce) { .list, .grid-cats, .card, .mission, .main > .stack > *, .you-dot .pulse { animation: none !important; } .btn, .cat, .item { transition: none; } }
+
+/* Avis des visiteurs */
+.stars { color: #d4a017; letter-spacing: 1px; }
+.stars .muted { color: var(--line); }
+.star-btn { min-width: 44px; min-height: 44px; font-size: 1.1rem; }
