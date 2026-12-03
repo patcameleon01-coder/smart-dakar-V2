@@ -66,7 +66,7 @@ describe('itinéraire v2', () => {
     const g = (name: string, lat: number, lng: number) => db.query(`insert into transit_geocode (name, query, results) values ($1, $1, $2::jsonb)`,
       [name, JSON.stringify([{ lat, lng, k: 'place', name, dist: '' }])])
     await g('Gare Un', 14.70, -17.48)
-    await g('Avenue Droite', 14.70, -17.47)
+    await db.query(`insert into osm_roads (osm_id, name, norm, highway, pts) values (1, 'Avenue Droite', 'avenue droite', 'primary', '[[14.701,-17.475],[14.701,-17.468]]')`)
     await g('Marché Deux', 14.70, -17.46)
     await g('Rue Lointaine', 14.85, -17.10) // à 40 km : incohérente
     await g('Terminus Trois', 14.70, -17.44)

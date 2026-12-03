@@ -34,6 +34,8 @@ begin
     continue when v ~* '^(rond$|rond[- ]point$|ba$|case$|g\.dakar|retour|passage|peage|piste|ancienne piste)';
     isroad := v ~* '^(av\M|av\.|avenue|bd\M|bld|boulevard|route|rte|rue|autoroute|auto route|vdn|voie|all[ée]es|corniche|rocade|branche|prolongement|deux voies|2 voies)';
     continue when isroad and not p_with_roads;
+    -- rues sans valeur de repère : numérotées (« Rue 9 », il y en a partout) ou très longues (autoroute, VDN, nationale, corniche)
+    continue when isroad and (v ~* '^(rue|rte|route)\s+([0-9]+\w*|[a-z])(\s|$|\()' or v ~* '^(autoroute|auto route|vdn|voie de d[ée]gagement|route nationale|rn\M|corniche|branche|prolongement|deux voies|2 voies)');
     nm := nm || v; rd := rd || isroad; base := n * 4; n := n + 1;
     qt := tp_tokens(regexp_replace(v, '\(.*?\)', ' ', 'g'));
     for k in 0..3 loop la := la || 0::float8; lo := lo || 0::float8; pe := pe || 0::float8; ok := ok || false; end loop;
@@ -86,7 +88,21 @@ begin
     if d < endc then endc := d; endi := i; end if;
   end loop;
   while endi >= 0 loop path := endi || path; endi := prv[endi + 1]; end loop;
-  foreach i in array path loop
+  -- une rue n'est gardée comme point de passage que si son point est dans le couloir (≤ 700 m) entre les repères voisins
+  for j in 1..cardinality(path) loop
+    i := path[j];
+    if rd[i / 4 + 1] then
+      k := null; kk := null;
+      for bp in reverse j - 1..1 loop if not rd[path[bp] / 4 + 1] then k := path[bp]; exit; end if; end loop;
+      for bp in j + 1..cardinality(path) loop if not rd[path[bp] / 4 + 1] then kk := path[bp]; exit; end if; end loop;
+      if k is not null and kk is not null then
+        continue when (tp_proj(la[i + 1], lo[i + 1], la[k + 1], lo[k + 1], la[kk + 1], lo[kk + 1])).dist > 700;
+      else
+        -- en bout d'itinéraire (pas de repère des deux côtés) : gardée si un point voisin est à moins de 3 km
+        continue when not ((j > 1 and tp_dist(la[i + 1], lo[i + 1], la[path[j - 1] + 1], lo[path[j - 1] + 1]) <= 3000)
+                        or (j < cardinality(path) and tp_dist(la[i + 1], lo[i + 1], la[path[j + 1] + 1], lo[path[j + 1] + 1]) <= 3000));
+      end if;
+    end if;
     res := res || jsonb_build_object('name', nm[i / 4 + 1], 'road', rd[i / 4 + 1], 'lat', la[i + 1], 'lng', lo[i + 1]);
   end loop;
   return res;
