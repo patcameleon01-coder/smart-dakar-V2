@@ -14,10 +14,11 @@ describe('vitrine des lieux emblématiques', () => {
     await i18n.changeLanguage('en')
     const { container, getByText } = render(<MemoryRouter><Showcase label={() => 'Monuments'} places={[{
       id: '1', slug: 'monument', name: 'Monument de la Renaissance Africaine', commune: 'Ouakam', category_slug: 'monuments',
-      tagline_fr: 'Statue de bronze', tagline_en: 'Bronze statue', image: 'https://commons.wikimedia.org/wiki/Special:FilePath/X.jpg?width=960', credit: 'Photo : A — CC BY 2.0',
+      tagline_fr: 'Statue de bronze', tagline_en: 'Bronze statue', kicker_fr: 'Monument', kicker_en: 'Landmark', image: 'https://commons.wikimedia.org/wiki/Special:FilePath/X.jpg?width=960', credit: 'Photo : A — CC BY 2.0',
     }]} /></MemoryRouter>)
     expect(getByText('01')).toBeTruthy()
     expect(getByText('Bronze statue')).toBeTruthy()
+    expect(getByText('Landmark · Ouakam')).toBeTruthy()
     expect(getByText('Photo : A — CC BY 2.0')).toBeTruthy()
     expect(container.querySelector('a')?.getAttribute('href')).toBe('/lieu/monument')
     await i18n.changeLanguage('fr')

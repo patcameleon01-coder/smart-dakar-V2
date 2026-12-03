@@ -190,6 +190,6 @@ input:focus, select:focus, textarea:focus { border-color: var(--green); box-shad
 .showcase-nav { display: none; }
 @media (min-width: 760px) {
   .showcase-track { grid-auto-columns: calc((100% - 1.6rem) / 3); }
-  .showcase-nav { display: flex; gap: .4rem; position: absolute; top: -2.9rem; right: 5.5rem; }
+  .showcase-nav { display: flex; justify-content: flex-end; gap: .4rem; margin-top: -.4rem; }
 }
 @media (prefers-reduced-motion: reduce) { .showcase-card img { transition: none; } }

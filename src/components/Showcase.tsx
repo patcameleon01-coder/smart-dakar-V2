@@ -20,6 +20,7 @@ export function Showcase({ places, label }: { places: ShowcasePlace[]; label: (s
       <ul ref={track} className="showcase-track" aria-label={t('home.landmarks')}>
         {places.map((p, i) => {
           const tagline = (en ? p.tagline_en : p.tagline_fr) ?? (en ? p.tagline_fr : p.tagline_en)
+          const kicker = (en ? p.kicker_en : p.kicker_fr) ?? label(p.category_slug) ?? ''
           return (
             <li key={p.id} className="showcase-item">
               <Link to={`/lieu/${p.slug}`} className="showcase-card">
@@ -28,7 +29,7 @@ export function Showcase({ places, label }: { places: ShowcasePlace[]; label: (s
                   : <span className="showcase-fallback" aria-hidden="true" />}
                 <span className="showcase-rank" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
                 <span className="showcase-text">
-                  <span className="showcase-kicker">{label(p.category_slug) ?? ''}{p.commune ? ` · ${p.commune}` : ''}</span>
+                  <span className="showcase-kicker">{kicker}{p.commune ? ` · ${p.commune}` : ''}</span>
                   <span className="showcase-name">{showcaseName(p.name)}</span>
                   {tagline && <span className="showcase-tagline">{tagline}</span>}
                 </span>
