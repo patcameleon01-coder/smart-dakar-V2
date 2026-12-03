@@ -414,3 +414,12 @@ data/seed/sante-2026-11-15.csv OK. Autres thèmes fait (18-19/11, dpl_ELmDC1iC7M
 - Banques : logos de marque partagés sur 88 fiches (SGBS 24, BIS 16, CMS 28, ACEP 11, Coris 4, Orabank 3, FBNBank 2) via chemins suffixés « # » (supabase/data/brand_logos_2026-12-03.sql).
 - Orabank : logo fourni par l’utilisateur servi par l’appli (public/brand/orabank.webp), 4 fiches ; isBrandAsset() accepte /brand/*.
 - Doublons : 24 fiches en double fusionnées puis archivées (détail dans les notes de la migration 041).
+
+## Vérification complète — 2026-12-03 (soir)
+- Code : tsc OK, 141 tests OK, build OK ; dépendances prod 0 vulnérabilité ; 5 restantes = outils de build uniquement (commit local 94c6802, non poussé).
+- Base : 2 597 fiches publiées ; 0 slug en double, 0 fiche sans catégorie, 0 hors zone, vitrine OK, 7 gardes actives jusqu'au 11/12.
+- Horaires « 00:00–00:00 » / passage minuit (159 lignes) : gérés correctement par isOpenAt et l'affichage « 24h/24 ».
+- Corrigé : téléphone Radisson Diamniadio (+221 33 879 27 27, sourcé). Le site Radisson indique l'hôtel fermé jusqu'à nouvel ordre — à décider.
+- Restent sans coordonnées : 29 ambassades + 15 fiches (Auchan ×4, commissariats ×4, BRT ×2, BNSP, COUS, 2 centres de santé, Gare TER AIBD) — absentes de la carte.
+- Supabase : aucun avertissement critique ; fonctions admin protégées par _require_admin ; option « mots de passe compromis » désactivée (réglage du tableau de bord).
+- Site en ligne : 22 pages testées sans erreur JS, images de la vitrine OK, sitemap 2 606 URL, robots OK.
