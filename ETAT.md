@@ -413,3 +413,4 @@ data/seed/sante-2026-11-15.csv OK. Autres thèmes fait (18-19/11, dpl_ELmDC1iC7M
 - Onboarding : écran « Déplacez-vous » avec photo Sunu BRT (fournie par l’utilisateur) ; « Qui êtes-vous ? » avec 5 profils (Sénégalais ajouté en 1er) illustrés par des SVG originaux (ProfileArt.tsx).
 - Banques : logos de marque partagés sur 88 fiches (SGBS 24, BIS 16, CMS 28, ACEP 11, Coris 4, Orabank 3, FBNBank 2) via chemins suffixés « # » (supabase/data/brand_logos_2026-12-03.sql).
 - Orabank : logo fourni par l’utilisateur servi par l’appli (public/brand/orabank.webp), 4 fiches ; isBrandAsset() accepte /brand/*.
+- Doublons : 24 fiches en double fusionnées puis archivées (détail dans les notes de la migration 041).

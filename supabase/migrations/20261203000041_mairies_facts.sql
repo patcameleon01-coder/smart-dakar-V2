@@ -207,3 +207,11 @@ revoke execute on function public.enrich_mairies() from public, anon, authentica
 -- par une phrase générée dans la langue choisie) ont désormais leur version description_en.
 -- Modèles traduits par règle SQL (ambassades, mairies, agences bancaires, PAMECAS, Poste, Pharmanuit, Auchan, DGID) ;
 -- 165 textes libres traduits un par un : supabase/data/description_en_2026-12-03.py.
+-- Doublons fusionnés (03/12/2026, 24 fiches archivées) : la fiche la plus complète est gardée et récupère
+-- téléphone/site/adresse/description/horaires (et photos si elle n'en avait pas) ; coordonnées OSM (bâtiment) reprises
+-- pour Cathédrale du Souvenir africain, Mosquée de la Divinité, Massalikoul Djinane. Groupes : Cathédrale (3), Divinité,
+-- Massalikoul Djinane, Mosquée de Gibraltar 1, BIS Grand Yoff/Médina/Plateau, CBAO Point E, Crédit du Sénégal Parcelles,
+-- Ecobank HLM, PAMECAS Ouakam, UBA Plateau, SGBS Cambérène, Mairies Yoff/Grand Dakar/Pikine, CS Abdoul Aziz Sy Dabakh,
+-- Pharmacie Lydior (Laty Dior), Village des tortues, Marché de Malika, École élémentaire Sangalkam, Oilibya Point E,
+-- Station Total Gueule Tapée. Laissés en l'état (à vérifier) : CBAO Parcelles (3), Pharmacie Point E / du Point E,
+-- AXA Assurance, Marché de Thiaroye, Police de Thiaroye, Mosquée Gueule Tapée.
