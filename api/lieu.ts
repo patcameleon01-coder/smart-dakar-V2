@@ -13,7 +13,7 @@ interface Row {
 export default async function handler(req: Request): Promise<Response> {
   const base = origin(req)
   const slug = new URL(req.url).searchParams.get('slug') ?? ''
-  const shell = await fetch(`${base}/index.html`)
+  const shell = await fetch(`${new URL(req.url).origin}/index.html`) // coquille servie par ce même déploiement (aperçu compris)
   let html = await shell.text()
   if (!/^[a-z0-9-]{1,160}$/.test(slug)) return new Response(html, { headers: { 'content-type': 'text/html; charset=utf-8' } })
 

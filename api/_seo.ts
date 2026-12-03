@@ -13,7 +13,15 @@ export async function sb<T>(path: string): Promise<T> {
   return r.json() as Promise<T>
 }
 
-export function origin(req: Request): string {
-  const u = new URL(req.url)
-  return `${u.protocol}//${u.host}`
+/** Adresse officielle unique du site (choisie le 3 déc. 2026) : toutes les URL publiées pour les moteurs de recherche pointent ici. */
+export const SITE = (process.env.SITE_URL ?? 'https://smart-dakar-v2-final.vercel.app').replace(/\/$/, '')
+
+/** Adresse publiée dans les balises canoniques, le plan du site et robots.txt : toujours l'adresse officielle. */
+export function origin(_req: Request): string {
+  return SITE
+}
+
+/** Vrai si la requête arrive sur l'adresse officielle (et non sur un aperçu ou une ancienne adresse). */
+export function isOfficialHost(req: Request): boolean {
+  return new URL(req.url).host === new URL(SITE).host
 }
