@@ -144,3 +144,9 @@ revoke execute on function public.enrich_mairies() from public, anon, authentica
 --    agences officielles ne correspondent pas avec certitude aux fiches existantes).
 --  * Ecobank : localisateur officiel (ecobank.com/sn/.../locator) à carte dynamique, coordonnées
 --    non lisibles ; rien modifié.
+--  * Crédit Mutuel du Sénégal : 7 fiches (Cité Millionnaire, Guédiawaye, Hann Maristes 1, Ouakam,
+--    Keur Massar, Diamniadio, Bargny) mises à jour d'après le fichier officiel du localisateur
+--    (cms.sn, plugin Super Store Finder) ; ses coordonnées sont arrondies à 0,01° (~1 km) et parfois
+--    fausses, donc non utilisées.
+--  * SUNU Bank (ex-BICIS) : carte officielle hors service (widget Elfsight « APP_VIEWS_LIMIT_REACHED »).
+--  * Gendarmerie : gendarmerie.sn ne publie pas de liste des brigades avec adresses/téléphones.

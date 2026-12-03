@@ -383,4 +383,5 @@ data/seed/sante-2026-11-15.csv OK. Autres thèmes fait (18-19/11, dpl_ELmDC1iC7M
 - Société Générale : 17 fiches mises à jour (adresse, téléphone officiels). 6 agences officielles sans fiche ni coordonnées.
 - Doublon probable : « SGBS — agence Almadies » et « SGBS Agence Almadies ».
 - Banque Atlantique : siège + Almadies mis à jour (liste officielle sans coordonnées). Ecobank : localisateur non exploitable.
-- Suite : Crédit Mutuel, BICIS, BOA, CMS, PAMECAS ; gendarmeries.
+- CMS : 7 fiches mises à jour (coordonnées officielles trop imprécises). SUNU Bank : carte officielle hors service. Gendarmerie : pas de liste officielle publiée.
+- Suite : BOA, PAMECAS, Orabank ; vérifier les 8 doublons CBAO et le doublon SGBS Almadies.
