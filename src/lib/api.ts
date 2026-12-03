@@ -188,7 +188,12 @@ export async function listTips(): Promise<Loaded<Tip[]>> {
 /** Le bucket est privé : on obtient des liens signés à durée limitée (valables selon les règles d'accès côté serveur). */
 /** Photos libres de droits hébergées par Wikimedia Commons : affichées directement (aucune autre origine externe n'est acceptée). */
 export function isFreeLicensePhoto(path: string): boolean {
-  return /^https:\/\/((upload|thumb|commons)\.wikimedia\.org|live\.staticflickr\.com)\//.test(path)
+  return /^https:\/\/((upload|thumb|commons)\.wikimedia\.org|live\.staticflickr\.com)\//.test(path) || isBrandAsset(path)
+}
+
+/** Logos de marque servis par l'appli elle-même (dossier public/brand), affichés directement. */
+export function isBrandAsset(path: string): boolean {
+  return /^\/brand\/[a-z0-9-]+\.(webp|png|jpe?g|svg)(#.*)?$/.test(path)
 }
 
 /**
