@@ -28,6 +28,9 @@ export default defineConfig({
         ],
       },
       workbox: {
+        skipWaiting: true,
+        clientsClaim: true,
+        cleanupOutdatedCaches: true,
         navigateFallback: '/index.html',
         globPatterns: ['**/*.{js,css,html,svg,png,woff2}'],
         globIgnores: ['flags/**'], // 245 drapeaux : chargés à la demande puis gardés en cache, pas pré-chargés

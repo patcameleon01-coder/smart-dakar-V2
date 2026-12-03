@@ -10,8 +10,10 @@ import './styles/atlas.css'
 import './styles/basket.css'
 import { applyTheme, getTheme } from './lib/theme'
 import App from './App'
+import { setupAutoUpdate } from './lib/swUpdate'
 
 applyTheme(getTheme())
+setupAutoUpdate()
 window.matchMedia?.('(prefers-color-scheme: dark)').addEventListener?.('change', () => applyTheme(getTheme()))
 
 createRoot(document.getElementById('root')!).render(
