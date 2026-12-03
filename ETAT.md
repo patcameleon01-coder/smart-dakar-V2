@@ -404,3 +404,4 @@ data/seed/sante-2026-11-15.csv OK. Autres thèmes fait (18-19/11, dpl_ELmDC1iC7M
 
 - Cliniques : 6 téléphones ajoutés depuis la liste BCEAO (cf. notes migration 041).
 - Photos : 7 fiches touristiques illustrées (Wikimedia Commons, licences libres).
+- Services de l'État : 33 fiches avec horaires réglementaires (décret 96-677), note dédiée sur la fiche.

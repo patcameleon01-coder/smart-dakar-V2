@@ -138,6 +138,7 @@
     "fix": "Spotted a mistake?",
     "suggestEdit": "Suggest a correction",
     "toConfirm": "Hours taken from OpenStreetMap, to be confirmed with the place.",
+    "hoursAdmin": "Official hours of State services (decree no. 96-677 of 7 August 1996): check with the office before you go.",
     "hoursRegulatory": "Regulatory pharmacy hours (ministerial order of 26 October 2026): at night, on Sundays and public holidays, only on-duty pharmacies are open.",
     "toConfirmShort": "to be confirmed",
     "osmSource": "OpenStreetMap (© contributors, ODbL licence)",

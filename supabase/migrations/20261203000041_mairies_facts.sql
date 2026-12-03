@@ -201,3 +201,5 @@ revoke execute on function public.enrich_mairies() from public, anon, authentica
 -- Jardin public de Rufisque (CC0), Village des tortues de Noflaye (CC BY-SA 4.0), Réserve botanique de Noflaye (CC BY-SA 4.0),
 -- Stade Demba Diop (CC BY 3.0), Plage de la Pointe des Almadies (CC BY 2.0), Plage de Hann (CC0), Plage de Ouakam (CC BY 4.0).
 -- Écartées : carte postale coloniale (Anse Bernard) et photos ne montrant pas le lieu.
+-- Horaires des services de l'État (décret n° 96-677 du 7 août 1996 modifiant le décret n° 91-982 : lun.–ven. 8 h–13 h 30 et 14 h 30–17 h)
+-- appliqués à 33 ministères/directions/inspections sans horaires, hours_source = 'reglementaire-admin' (agences, douanes, Assemblée, Palais exclus).

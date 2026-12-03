@@ -138,6 +138,7 @@
     "fix": "Une erreur ?",
     "suggestEdit": "Proposer une correction",
     "toConfirm": "Horaires repris d'OpenStreetMap, à confirmer auprès de l'établissement.",
+    "hoursAdmin": "Horaires officiels des services de l'État (décret n° 96-677 du 7 août 1996) : à confirmer auprès du service avant de vous déplacer.",
     "hoursRegulatory": "Horaires réglementaires des pharmacies (arrêté ministériel du 26 octobre 2026) : la nuit, le dimanche et les jours fériés, seules les pharmacies de garde sont ouvertes.",
     "toConfirmShort": "à confirmer",
     "osmSource": "OpenStreetMap (© contributeurs, licence ODbL)",
