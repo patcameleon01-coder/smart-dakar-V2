@@ -269,6 +269,7 @@ export function Detail() {
           {openNow != null && <span className={`badge ${openNow ? 'ok' : 'bad'}`}>{openNow ? t('now.open') : t('now.closed')}</span>}
         </div>
         {e.hours_source === 'osm' && hours.length > 0 && <p className="muted small">{t('detail.toConfirm')}</p>}
+        {e.hours_source === 'reglementaire' && hours.length > 0 && <p className="muted small">{t('detail.hoursRegulatory')}</p>}
         {hours.length === 0 ? <p className="muted">{t('detail.hoursUnknown')}</p> : (
           <dl className="kv">
             {hours.map((h) => (<><dt key={`d${h.id}`}>{t(`days.${DAYS[h.weekday]}`)}</dt><dd key={`v${h.id}`}>{h.opens.slice(0, 5) === '00:00' && h.closes.slice(0, 5) === '00:00' ? t('detail.allDay') : `${h.opens.slice(0, 5)} – ${h.closes.slice(0, 5)}`}</dd></>))}

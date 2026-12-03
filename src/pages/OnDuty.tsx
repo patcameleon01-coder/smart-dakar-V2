@@ -16,6 +16,7 @@ export function OnDutyPage() {
       <header className="stack">
         <h1>{t('duty.title')}</h1>
         <p className="muted">{t('duty.intro')}</p>
+        <p className="small">{t('duty.rule')}</p>
       </header>
       {loading ? <Loading /> : error ? <ErrorBox error={error as Error} /> : list.length === 0 ? (
         <div className="stack">

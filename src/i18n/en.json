@@ -138,6 +138,7 @@
     "fix": "Spotted a mistake?",
     "suggestEdit": "Suggest a correction",
     "toConfirm": "Hours taken from OpenStreetMap, to be confirmed with the place.",
+    "hoursRegulatory": "Regulatory pharmacy hours (ministerial order of 26 October 2026): at night, on Sundays and public holidays, only on-duty pharmacies are open.",
     "toConfirmShort": "to be confirmed",
     "osmSource": "OpenStreetMap (© contributors, ODbL licence)",
     "allDay": "Open 24 hours",

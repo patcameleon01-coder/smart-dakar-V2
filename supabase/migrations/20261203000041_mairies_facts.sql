@@ -170,3 +170,9 @@ revoke execute on function public.enrich_mairies() from public, anon, authentica
 --    carte officielle https://www.dgid.sn/contact ; CSF Dakar-Liberté à la position OpenStreetMap).
 --    Les autres CSF de la carte officielle ont des positions arrondies (~100 m à 1 km) ou fausses
 --    (Parcelles Assainies placé aux Almadies) : non ajoutés.
+--  * Pharmacies : horaires réglementaires lundi–samedi 08:00–23:00 (weekday 1..6) ajoutés aux
+--    ~270 pharmacies publiées sans horaires (hors 24 h/24), hours_source = 'reglementaire',
+--    d'après l'arrêté n° 034185 du 26 octobre 2026 (ARP / ministère de la Santé, art. 3) :
+--    https://arp.sn/publications/arrete-n-034185-du-26-octobre-2026-fixant-les-conditions-d-organisation-des-services-de-garde-des-officines-de-pharmacie
+--    Gardes : l'arrêté confie le calendrier à l'Ordre des pharmaciens (art. 2) ; aucun calendrier
+--    Dakar publié en ligne par l'Ordre ou le SPPS trouvé (seulement des agrégateurs privés).

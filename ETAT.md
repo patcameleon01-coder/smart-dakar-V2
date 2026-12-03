@@ -389,3 +389,4 @@ data/seed/sante-2026-11-15.csv OK. Autres thèmes fait (18-19/11, dpl_ELmDC1iC7M
 - Suite : Ecobank, SUNU Bank (sources officielles indisponibles) ; gendarmeries (pas de liste officielle).
 - Commissariats : 14 fiches enrichies (liste ambassade d'Autriche, 2016), téléphone de Gorée corrigé, doublon Wakhinane Nimzatt archivé. Aucune liste officielle sénégalaise trouvée.
 - DGID : 4 centres ajoutés (CME, Grand-Dakar, Pikine, Dakar-Liberté). Restent sans position fiable : CPR, Diamniadio, Guédiawaye, Keur Massar, Ngor-Almadies, Parcelles Assainies.
+- Pharmacies : horaires réglementaires (lun–sam 8h–23h, arrêté 26/10/2026) sur ~270 fiches ; mention sur la fiche et règle officielle sur la page Pharmacies de garde. Calendrier de garde Dakar : pas de source officielle en ligne — saisie hebdo via l'onglet admin « Gardes » à partir de la liste de l'Ordre/SPPS.

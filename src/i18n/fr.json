@@ -138,6 +138,7 @@
     "fix": "Une erreur ?",
     "suggestEdit": "Proposer une correction",
     "toConfirm": "Horaires repris d'OpenStreetMap, à confirmer auprès de l'établissement.",
+    "hoursRegulatory": "Horaires réglementaires des pharmacies (arrêté ministériel du 26 octobre 2026) : la nuit, le dimanche et les jours fériés, seules les pharmacies de garde sont ouvertes.",
     "toConfirmShort": "à confirmer",
     "osmSource": "OpenStreetMap (© contributeurs, licence ODbL)",
     "allDay": "24h/24",
