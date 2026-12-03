@@ -122,3 +122,9 @@ revoke execute on function public.enrich_mairies() from public, anon, authentica
 -- * Ministères (sites officiels) : Économie-Finances (finances.gouv.sn/contact : rue René Ndiaye x av. Carde, +221 33 889 21 00,
 --   lun.–ven. 8 h–17 h) ; Fonction publique (fonctionpublique.gouv.sn : 52 rue Vincens x Abdou Karim Bourgi, +221 33 839 66 00).
 -- * Pharmacies BCEAO complémentaires : Aimé Césaire et Demba Koïta (ouvertes 24 h/24, 7 j/7), Mandela, Touba (Cité Bellevue).
+-- Recherches Chrome, 2e passe (3 décembre 2026), appliquées en ligne :
+-- * Impôts (DGID, https://www.dgid.sn/contact) : siège 31 rue de Thiong x Vincens, +221 33 889 20 02, lun.–ven. 8 h–17 h ;
+--   CSF Rufisque route des HLM ; Allo DGID 78 831 11 11 / 78 851 11 11 sur les 5 fiches DGID.
+-- * La Poste (carte officielle « Bureaux de Poste de Dakar », Google My Maps mid=1D0BsJWnpkEWSQuDxiG0EJq7eyUk, liée depuis
+--   https://www.laposte.sn/trouver-un-bureau/) : 13 fiches rapprochées à moins de 250 m (nom officiel + repère + service client
+--   33 839 34 34) ; 7 bureaux ajoutés (Ponty, Liberté, Grand Yoff, VDN-Nafa, Building administratif, Rufisque, Gorée), slugs *-laposte.
