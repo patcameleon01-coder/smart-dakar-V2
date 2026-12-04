@@ -215,3 +215,16 @@ revoke execute on function public.enrich_mairies() from public, anon, authentica
 -- Pharmacie Lydior (Laty Dior), Village des tortues, Marché de Malika, École élémentaire Sangalkam, Oilibya Point E,
 -- Station Total Gueule Tapée. Laissés en l'état (à vérifier) : CBAO Parcelles (3), Pharmacie Point E / du Point E,
 -- AXA Assurance, Marché de Thiaroye, Police de Thiaroye, Mosquée Gueule Tapée.
+-- 04/12/2026 :
+--  * Redirections : 29 liens « duplicate_archived » ajoutés dans audit_log (fusions du 03/12, Auchan Virage,
+--    Marché de Thiaroye, Centre de santé Dakar-Plateau) → resolve_slug ouvre la fiche conservée (48 au total).
+--  * Doublons : « Marché de Thiaroye » (position approximative) archivé au profit de la fiche OSM a784584566 (renommée) ;
+--    « CBAO — agence Parcelles Assainies » n4712003402 = agence Grand Médine (liste officielle CBAO : même
+--    téléphone 33 855 87 60) → renommée, position officielle. Gardés distincts : Pharmacie Point E / du Point E
+--    (adresses et téléphones différents, ~1 km), AXA (agences distinctes), Police de Thiaroye / Police Thiaroye
+--    (~900 m, téléphones différents), CBAO n2449887381 (absente de la liste officielle, à vérifier).
+--  * Communes : 146 fiches sans commune ou « Dakar » générique rattachées à leur commune par position
+--    (limites OSM commune_boundaries ; contrôle : 92 % d'accord sur les fiches déjà renseignées).
+--  * Positions : 8 des 31 positions trouvées via Google Maps remplacées par l'objet OpenStreetMap correspondant
+--    (Palestine, BRT Petersen et Préfecture de Guédiawaye, Annette Mbaye, Commissariat du COUD, Commissariat du
+--    Plateau, caserne BNSP, gare TER AIBD). Les 23 autres n'existent pas dans OSM (à décider).
