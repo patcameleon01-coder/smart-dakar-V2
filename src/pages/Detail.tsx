@@ -1,6 +1,8 @@
 import { ConfirmPlace } from '../components/ConfirmPlace'
 import { Reflexes } from '../components/Reflexes'
 import { RatePlace } from '../components/RatePlace'
+import { PlaceStats } from '../components/PlaceStats'
+import { trackPlace } from '../lib/analytics'
 import { supabase } from '../lib/supabase'
 import { requireSupabase } from '../lib/supabase'
 import { OrgMark } from '../components/OrgMark'
@@ -157,6 +159,15 @@ export function Detail() {
     document.title = `${d0.name} | Smart Dakar`
     return () => { document.title = prev }
   }, [d0?.id]) // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { if (d0?.id && d0.status === 'published') trackPlace(d0.id, 'view') }, [d0?.id]) // eslint-disable-line react-hooks/exhaustive-deps
+  const [sponsored, setSponsored] = useState(false)
+  useEffect(() => {
+    setSponsored(false)
+    if (!d0?.id || !supabase) return
+    let live = true
+    supabase.rpc('is_sponsored', { p_est: d0.id }).then(({ data }) => { if (live) setSponsored(data === true) }, () => undefined)
+    return () => { live = false }
+  }, [d0?.id])
   const canEdit = !!d0 && !!auth.user && (auth.isStaff || d0.owner_id === auth.user.id)
   const hasOwnPhoto = !!d0 && (hasAcceptedPhoto(d0.photos ?? []) || !!emblemFor(d0.categories?.slug, d0.name))
   const ext = useExternalPhoto(d0 ? { id: d0.id, name: d0.name, lat: d0.lat, lng: d0.lng, neighborhood: d0.neighborhood, commune: d0.commune } : null, !!d0 && !hasOwnPhoto)
@@ -214,6 +225,7 @@ export function Detail() {
           <VerificationBadge status={e.verification} trust={e.trust} reason={e.trust_reason} />
           {e.status !== 'published' && <span className="badge warn">{t(`status.${e.status}`)}</span>}
           {onDuty && <Link to="/pharmacies-de-garde" className="badge ok">{t('duty.badge')}</Link>}
+          {sponsored && <span className="badge">{t('ads.sponsored')}</span>}
         </div>
       </header>
 
@@ -223,14 +235,14 @@ export function Detail() {
 
       {(e.phone || (e.lat != null && e.lng != null)) && (
         <div className="detail-cta">
-          {e.phone ? <a className="btn" href={telHref(e.phone)}><Icon name="phone" size={18} />{t('detail.call')}</a> : null}
-          {e.lat != null && e.lng != null && <a className="btn primary" href={directionsUrl({ lat: e.lat, lng: e.lng }, 'driving')} target="_blank" rel="noopener noreferrer"><Icon name="navigation" size={18} />{t('detail.directions')}</a>}
+          {e.phone ? <a className="btn" href={telHref(e.phone)} onClick={() => trackPlace(e.id, 'call')}><Icon name="phone" size={18} />{t('detail.call')}</a> : null}
+          {e.lat != null && e.lng != null && <a className="btn primary" href={directionsUrl({ lat: e.lat, lng: e.lng }, 'driving')} target="_blank" rel="noopener noreferrer" onClick={() => trackPlace(e.id, 'directions')}><Icon name="navigation" size={18} />{t('detail.directions')}</a>}
         </div>
       )}
       <div className="row actions">
-        {wa ? <a className="btn" href={wa} target="_blank" rel="noopener noreferrer"><Icon name="message" size={18} />WhatsApp</a> : null}
-        {e.lat != null && e.lng != null && <a className="btn" href={directionsUrl({ lat: e.lat, lng: e.lng }, 'walking')} target="_blank" rel="noopener noreferrer">{t('detail.walking')}</a>}
-        <a className="btn" href={waShareUrl(placeShareText({ name: e.name, slug: e.slug, address: e.address, area: [e.neighborhood, e.commune].filter(Boolean).join(', '), phone: e.phone, lat: e.lat, lng: e.lng }, window.location.origin))} target="_blank" rel="noopener noreferrer"><Icon name="message" size={18} />{t('now.share')}</a>
+        {wa ? <a className="btn" href={wa} target="_blank" rel="noopener noreferrer" onClick={() => trackPlace(e.id, 'whatsapp')}><Icon name="message" size={18} />WhatsApp</a> : null}
+        {e.lat != null && e.lng != null && <a className="btn" href={directionsUrl({ lat: e.lat, lng: e.lng }, 'walking')} target="_blank" rel="noopener noreferrer" onClick={() => trackPlace(e.id, 'directions')}>{t('detail.walking')}</a>}
+        <a className="btn" href={waShareUrl(placeShareText({ name: e.name, slug: e.slug, address: e.address, area: [e.neighborhood, e.commune].filter(Boolean).join(', '), phone: e.phone, lat: e.lat, lng: e.lng }, window.location.origin))} target="_blank" rel="noopener noreferrer" onClick={() => trackPlace(e.id, 'share')}><Icon name="message" size={18} />{t('now.share')}</a>
         <button className="btn" aria-pressed={fav} onClick={onFav}><Icon name="heart" size={18} style={fav ? { fill: 'currentColor', color: 'var(--red)' } : undefined} />{fav ? t('detail.unfavorite') : t('detail.favorite')}</button>
       </div>
 
@@ -265,7 +277,7 @@ export function Detail() {
           <dt>{t('detail.phone')}</dt><dd>{e.phone ?? NA}{e.phone && e.phone_source === 'osm' && <span className="muted small"> · {t('detail.toConfirmShort')}</span>}</dd>
           {e.whatsapp && <><dt>WhatsApp</dt><dd>{e.whatsapp}</dd></>}
           {e.email && <><dt>{t('detail.email')}</dt><dd><a href={`mailto:${e.email}`}>{e.email}</a></dd></>}
-          {e.website && <><dt>{t('detail.website')}</dt><dd><a href={e.website} target="_blank" rel="noopener noreferrer nofollow">{e.website.replace(/^https?:\/\//, '').replace(/\/$/, '')}</a></dd></>}
+          {e.website && <><dt>{t('detail.website')}</dt><dd><a href={e.website} target="_blank" rel="noopener noreferrer nofollow" onClick={() => trackPlace(e.id, 'website')}>{e.website.replace(/^https?:\/\//, '').replace(/\/$/, '')}</a></dd></>}
           {e.payment_methods.length > 0 && <><dt>{t('detail.payments')}</dt><dd>{e.payment_methods.join(', ')}</dd></>}
           {e.services.length > 0 && <><dt>{t('detail.services')}</dt><dd>{e.services.join(', ')}</dd></>}
         </dl>
@@ -337,6 +349,7 @@ export function Detail() {
         <HoldButton id={e.id} name={e.name} />
         {showPhoto && <div id="photo-upload"><p className="muted">{t('ui.addFirstSub')}</p><PhotoUpload establishmentId={e.id} /></div>}
       </section>
+      {auth.isAdmin && <section className="card stack" aria-label={lang === 'en' ? 'Listing statistics' : 'Statistiques de la fiche'}><strong>{lang === 'en' ? 'Statistics (admin)' : 'Statistiques (administrateur)'}</strong><PlaceStats id={e.id} compact /></section>}
     </article>
   )
 }

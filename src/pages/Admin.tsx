@@ -10,13 +10,14 @@ import { useAuth } from '../lib/auth'
 import { formatDate, formatXof } from '../lib/format'
 import { useAsync } from '../lib/hooks'
 import { UsageStats } from '../components/UsageStats'
+import { TopPlacesAdmin } from '../components/TopPlacesAdmin'
 import { AdsAdmin } from '../components/AdsAdmin'
 import { TransitAdmin } from '../components/TransitAdmin'
 import { PhotosAdmin } from '../components/PhotosAdmin'
 import { ValidationAdmin } from '../components/ValidationAdmin'
 import { RatingsAdmin } from '../components/RatingsAdmin'
 
-type Tab = 'tocheck' | 'stats' | 'reports' | 'proposals' | 'listings' | 'validation' | 'quality' | 'export' | 'usage' | 'ads' | 'transit' | 'payments' | 'proaccounts' | 'roles' | 'audit' | 'photos' | 'ratings' | 'deleted' | 'holds' | 'duty'
+type Tab = 'tocheck' | 'stats' | 'reports' | 'proposals' | 'listings' | 'validation' | 'quality' | 'export' | 'usage' | 'ads' | 'transit' | 'payments' | 'proaccounts' | 'roles' | 'audit' | 'photos' | 'ratings' | 'deleted' | 'holds' | 'duty' | 'top'
 
 /**
  * Les boutons visibles ici ne sont qu'un confort d'interface.
@@ -30,12 +31,12 @@ export function AdminPage() {
   if (!user) return <Navigate to="/connexion" state={{ from: '/admin' }} replace />
   if (!isStaff) return <Notice kind="bad">{t('admin.forbidden')}</Notice>
 
-  const tabs: Tab[] = ['tocheck', 'reports', 'stats', 'proposals', 'listings', 'validation', 'photos', 'ratings', 'quality', 'export', ...(isAdmin ? (['holds', 'duty', 'usage', 'ads', 'transit', 'payments', 'proaccounts', 'roles', 'audit', 'deleted'] as Tab[]) : [])]
+  const tabs: Tab[] = ['tocheck', 'reports', 'stats', 'proposals', 'listings', 'validation', 'photos', 'ratings', 'quality', 'export', ...(isAdmin ? (['top', 'holds', 'duty', 'usage', 'ads', 'transit', 'payments', 'proaccounts', 'roles', 'audit', 'deleted'] as Tab[]) : [])]
   return (
     <div className="stack">
       <h1>{t('admin.title')}</h1>
       <div className="tabs" role="tablist" aria-label={t('admin.title')}>
-        {tabs.map((k) => <button key={k} role="tab" aria-selected={tab === k} className={`btn small ${tab === k ? 'primary' : ''}`} onClick={() => setTab(k)}>{k === 'tocheck' ? (i18n.language === 'en' ? 'To check' : 'À vérifier') : k === 'photos' ? t('photos.tab') : k === 'ratings' ? t('rating.adminTab') : k === 'usage' ? (i18n.language === 'en' ? 'Usage' : 'Fréquentation') : k === 'ads' ? (i18n.language === 'en' ? 'Ads' : 'Publicités') : k === 'transit' ? (i18n.language === 'en' ? 'Transport' : 'Transports') : k === 'validation' ? (i18n.language === 'en' ? 'Validation' : 'Validation') : k === 'deleted' ? (i18n.language === 'en' ? 'Deleted' : 'Supprimées') : k === 'duty' ? (i18n.language === 'en' ? 'On-duty pharmacies' : 'Gardes') : k === 'holds' ? (i18n.language === 'en' ? 'Awaiting payment' : 'En attente de paiement') : t(`admin.tabs.${k}`)}</button>)}
+        {tabs.map((k) => <button key={k} role="tab" aria-selected={tab === k} className={`btn small ${tab === k ? 'primary' : ''}`} onClick={() => setTab(k)}>{k === 'tocheck' ? (i18n.language === 'en' ? 'To check' : 'À vérifier') : k === 'photos' ? t('photos.tab') : k === 'ratings' ? t('rating.adminTab') : k === 'top' ? (i18n.language === 'en' ? 'Most visited' : 'Fiches les plus visitées') : k === 'usage' ? (i18n.language === 'en' ? 'Usage' : 'Fréquentation') : k === 'ads' ? (i18n.language === 'en' ? 'Ads' : 'Publicités') : k === 'transit' ? (i18n.language === 'en' ? 'Transport' : 'Transports') : k === 'validation' ? (i18n.language === 'en' ? 'Validation' : 'Validation') : k === 'deleted' ? (i18n.language === 'en' ? 'Deleted' : 'Supprimées') : k === 'duty' ? (i18n.language === 'en' ? 'On-duty pharmacies' : 'Gardes') : k === 'holds' ? (i18n.language === 'en' ? 'Awaiting payment' : 'En attente de paiement') : t(`admin.tabs.${k}`)}</button>)}
       </div>
       <div role="tabpanel">
         {tab === 'tocheck' && <TrustAdmin />}
@@ -49,6 +50,7 @@ export function AdminPage() {
         {tab === 'quality' && <Quality />}
         {tab === 'export' && <Export />}
         {tab === 'usage' && isAdmin && <UsageStats />}
+        {tab === 'top' && isAdmin && <TopPlacesAdmin />}
         {tab === 'ads' && isAdmin && <AdsAdmin />}
         {tab === 'transit' && isAdmin && <TransitAdmin />}
         {tab === 'payments' && isAdmin && <Payments />}

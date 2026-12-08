@@ -5,13 +5,13 @@ import { requireSupabase } from '../lib/supabase'
 import { useAsync } from '../lib/hooks'
 import { formatDate, formatXof } from '../lib/format'
 
-interface Ad { id: string; advertiser: string; title: string; link_url: string; starts_on: string; ends_on: string; days: number; price_xof: number; paid_at: string | null; payment_ref: string | null; status: 'draft' | 'published' | 'archived' }
+interface Ad { id: string; advertiser: string; title: string; link_url: string; starts_on: string; ends_on: string; days: number; price_xof: number; paid_at: string | null; payment_ref: string | null; status: 'draft' | 'published' | 'archived'; establishment_id: string | null; establishments: { name: string; slug: string } | null }
 
 const db = () => requireSupabase()
 async function load(): Promise<Ad[]> {
-  const { data, error } = await db().from('ads').select('id,advertiser,title,link_url,starts_on,ends_on,days,price_xof,paid_at,payment_ref,status').order('created_at', { ascending: false })
+  const { data, error } = await db().from('ads').select('id,advertiser,title,link_url,starts_on,ends_on,days,price_xof,paid_at,payment_ref,status,establishment_id,establishments(name,slug)').order('created_at', { ascending: false })
   if (error) throw error
-  return (data ?? []) as Ad[]
+  return (data ?? []) as unknown as Ad[]
 }
 /** Publicités payantes : création, paiement, validation et publication réservées à l'administrateur (contrôle serveur). */
 export function AdsAdmin() {
@@ -20,6 +20,7 @@ export function AdsAdmin() {
   const ads = useAsync(load, [])
   const [f, setF] = useState({ advertiser: '', title: '', body: '', link: 'https://', start: new Date().toISOString().slice(0, 10), days: 7 })
   const [refs, setRefs] = useState<Record<string, string>>({})
+  const [links, setLinks] = useState<Record<string, string>>({})
   const [err, setErr] = useState<string | null>(null)
   const q = useAsync(async () => { const { data } = await db().rpc('ad_quote', { p_days: f.days }); return typeof data === 'number' ? data : null }, [f.days])
   const quote = q.data ?? null
@@ -58,6 +59,17 @@ export function AdsAdmin() {
               <div className="row">
                 <input aria-label={fr ? 'Référence de paiement' : 'Payment reference'} placeholder={fr ? 'Réf. Wave / Orange Money' : 'Payment ref'} value={refs[a.id] ?? ''} maxLength={80} onChange={(e) => setRefs({ ...refs, [a.id]: e.target.value })} />
                 <button className="btn small" disabled={!(refs[a.id] ?? '').trim()} onClick={() => void run(db().rpc('admin_mark_ad_paid', { p_id: a.id, p_ref: refs[a.id] }))}>{fr ? 'Enregistrer le paiement' : 'Record payment'}</button>
+              </div>
+            )}
+            {a.status !== 'archived' && (
+              <div className="stack">
+                <span className="small">{fr ? 'Fiche sponsorisée' : 'Sponsored listing'} : {a.establishments ? <a href={`/lieu/${a.establishments.slug}`}>{a.establishments.name}</a> : (fr ? 'aucune' : 'none')}</span>
+                <div className="row">
+                  <input aria-label={fr ? 'Lien de la fiche à sponsoriser' : 'Link of the listing to sponsor'} placeholder={fr ? 'Lien de la fiche (…/lieu/…)' : 'Listing link (…/lieu/…)'} value={links[a.id] ?? ''} maxLength={300} onChange={(e) => setLinks({ ...links, [a.id]: e.target.value })} />
+                  <button className="btn small" disabled={!(links[a.id] ?? '').trim()} onClick={() => void run(db().rpc('admin_set_ad_establishment', { p_id: a.id, p_ref: links[a.id] }))}>{fr ? 'Rattacher' : 'Link'}</button>
+                  {a.establishment_id && <button className="btn small" onClick={() => void run(db().rpc('admin_set_ad_establishment', { p_id: a.id, p_ref: '' }))}>{fr ? 'Détacher' : 'Unlink'}</button>}
+                </div>
+                <span className="muted small">{fr ? 'Pendant la période payée et publiée, la fiche passe en tête des recherches de son domaine, avec la mention « Sponsorisé ».' : 'While paid and published, the listing comes first in searches of its field, labelled "Sponsored".'}</span>
               </div>
             )}
             <div className="row">

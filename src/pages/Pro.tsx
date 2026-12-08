@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Link, Navigate, useNavigate, useParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { EstablishmentForm } from '../components/EstablishmentForm'
+import { PlaceStats } from '../components/PlaceStats'
 import { Empty, ErrorBox, Field, Loading, Notice } from '../components/Ui'
 import {
   configuredProviders, createMyEstablishment, createProAccount, getMyEstablishment, listMyEstablishments,
@@ -51,6 +52,12 @@ export function ProPage() {
                   <Link className="btn small" to={`/pro/fiche/${e.id}`}>{t('pro.manage')}</Link>
                   {e.status === 'published' && <Link className="btn small" to={`/lieu/${e.slug}`}>{t('pro.viewPublic')}</Link>}
                 </div>
+                {e.status === 'published' && (
+                  <details>
+                    <summary>{i18n.language === 'en' ? 'Visits and contacts' : 'Visites et prises de contact'}</summary>
+                    <PlaceStats id={e.id} />
+                  </details>
+                )}
               </li>
             )
           })}</ul>

@@ -40,3 +40,21 @@ export function listenInstall(): () => void {
   window.addEventListener('appinstalled', h)
   return () => window.removeEventListener('appinstalled', h)
 }
+
+export type PlaceEvent = 'view' | 'call' | 'whatsapp' | 'directions' | 'website' | 'share'
+const sentPlace = new Set<string>()
+
+/**
+ * Statistiques de fiche (visite, appel, WhatsApp, itinéraire, site, partage) : anonymes, au plus un envoi
+ * par fiche, type et jour et par appareil. Respecte « Ne pas suivre ». Jamais bloquant.
+ */
+export function trackPlace(establishmentId: string, kind: PlaceEvent): void {
+  if (!supabase || !establishmentId) return
+  try { if (navigator.doNotTrack === '1') return } catch { /* ignoré */ }
+  const key = `${establishmentId}:${kind}:${new Date().toISOString().slice(0, 10)}`
+  if (sentPlace.has(key)) return
+  sentPlace.add(key)
+  const id = anonId()
+  if (!id) return
+  void supabase.rpc('track_establishment_event', { p_est: establishmentId, p_anon: id, p_kind: kind }).then(() => undefined, () => undefined)
+}

@@ -347,7 +347,7 @@
     "freeRule": "L'annuaire et les informations essentielles restent gratuits pour tous. Le statut professionnel est un service optionnel pour gérer votre fiche.",
     "pricing": "Tarifs (paiement unique)",
     "oneTime": "paiement unique, sans renouvellement ni expiration",
-    "noBoost": "Le statut professionnel n'améliore ni le classement dans les résultats, ni le badge « Vérifié ».",
+    "noBoost": "Le statut professionnel n'améliore ni le classement dans les résultats, ni le badge « Vérifié ». Seule une publicité payée rattachée à la fiche la fait passer en tête dans son domaine, avec la mention « Sponsorisé ».",
     "myListings": "Mes fiches",
     "newListing": "Nouvelle fiche",
     "noListings": "Vous n'avez pas encore de fiche.",
@@ -573,5 +573,8 @@
     "count": "{{count}} notes",
     "starN": "{{count}} étoiles",
     "yours": "Votre note : {{count}} étoiles."
+  },
+  "ads": {
+    "sponsored": "Sponsorisé"
   }
 }

@@ -347,7 +347,7 @@
     "freeRule": "The directory and essential information remain free for everyone. Professional status is an optional service to manage your listing.",
     "pricing": "Pricing (one-time payment)",
     "oneTime": "one-time payment, no renewal or expiry",
-    "noBoost": "Professional status does not improve ranking in results, nor the \"Verified\" badge.",
+    "noBoost": "Professional status does not improve ranking in results, nor the \"Verified\" badge. Only a paid ad linked to the listing puts it first in its field, labelled \"Sponsored\".",
     "myListings": "My listings",
     "newListing": "New listing",
     "noListings": "You have no listing yet.",
@@ -573,5 +573,8 @@
     "count": "{{count}} ratings",
     "starN": "{{count}} stars",
     "yours": "Your rating: {{count}} stars."
+  },
+  "ads": {
+    "sponsored": "Sponsored"
   }
 }

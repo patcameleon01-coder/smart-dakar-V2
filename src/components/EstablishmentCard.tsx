@@ -1,4 +1,5 @@
 import { Link, useNavigate } from 'react-router-dom'
+import { useSponsored } from '../lib/sponsored'
 import { useTranslation } from 'react-i18next'
 import { Icon } from './Icon'
 import { OrgMark, wantsOrgMark } from './OrgMark'
@@ -12,6 +13,7 @@ import { emblemFor } from '../lib/emblems'
 import { placeLine } from '../lib/format'
 
 export function EstablishmentCard({ e, categoryLabel, variant = 'row' }: { e: OpenResult; categoryLabel?: string; variant?: 'row' | 'tile' }) {
+  const sponsored = useSponsored(e.id)
   const { t } = useTranslation()
   const { ids, toggle } = useFavorites()
   const nav = useNavigate()
@@ -42,6 +44,7 @@ export function EstablishmentCard({ e, categoryLabel, variant = 'row' }: { e: Op
         </Link>
         {favBtn}
         {e.is_open != null && <span className={`badge tile-badge ${e.is_open ? 'ok' : 'bad'}`}>{e.is_open ? t('now.open') : t('now.closed')}</span>}
+        {sponsored && <span className="badge">{t('ads.sponsored')}</span>}
         <Link to={`/lieu/${e.slug}`} className="tile-name">{e.name}</Link>
         <span className="tile-meta">{placeLine(e) ?? categoryLabel ?? t('common.unknown')}</span>
         <div className="tile-foot">
@@ -70,6 +73,7 @@ export function EstablishmentCard({ e, categoryLabel, variant = 'row' }: { e: Op
       <div className="row">
         <VerificationBadge status={e.verification} trust={e.trust} />
         {e.is_open != null && <span className={`badge ${e.is_open ? 'ok' : 'bad'}`}>{e.is_open ? t('now.open') : t('now.closed')}</span>}
+        {sponsored && <span className="badge">{t('ads.sponsored')}</span>}
       </div>
     </li>
   )
