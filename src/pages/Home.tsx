@@ -16,6 +16,7 @@ import { AdBanner } from '../components/AdBanner'
 import { DailyDiscovery } from '../components/DailyDiscovery'
 import { InstallButton } from '../components/InstallButton'
 import { PROFILE_SHORTCUTS, countVisit, usePrefs } from '../lib/prefs'
+import { MyProfileCard } from '../components/MyProfileCard'
 
 function Personal() {
   const { t } = useTranslation()
@@ -36,6 +37,7 @@ function Personal() {
           </div>
         </aside>
       )}
+      <MyProfileCard />
       <section className="stack" aria-labelledby="h-you">
         <h2 id="h-you">{shortcuts ? t('personal.forYou') : t('personal.hello')}</h2>
         {!shortcuts && <p className="muted">{t('personal.helloAsk')}</p>}

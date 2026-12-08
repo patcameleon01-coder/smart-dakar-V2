@@ -307,3 +307,8 @@ section > h2::before { display: none; }
 .profile-label { font-weight: 700; letter-spacing: -.01em; }
 @media (min-width: 640px) { .profile-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } .profile-grid .profile-card:first-child { grid-column: auto; } .profile-grid .profile-card:first-child .profile-art { aspect-ratio: 4 / 3; } }
 @media (prefers-reduced-motion: reduce) { .profile-card { transition: none; } }
+
+/* Mon espace (statut, nationalité, quartier, heure et devise du pays d'origine) */
+.me-grid { display: grid; grid-template-columns: auto 1fr; gap: .35rem 1rem; margin: 0; }
+.me-grid dt { color: var(--muted, #5b6470); font-size: .9rem; }
+.me-grid dd { margin: 0; font-weight: 600; display: flex; align-items: center; gap: .4rem; flex-wrap: wrap; }

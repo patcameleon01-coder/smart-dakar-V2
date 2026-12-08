@@ -15,11 +15,12 @@ export interface Prefs {
   country: string | null // code ISO 3166-1 alpha-2
   goals: Goal[]
   zones: Zone[]
+  quarter: string | null // quartier de résidence (texte libre, proposé depuis la liste des quartiers)
   visits: number
 }
 
 const KEY = 'sd:prefs'
-const EMPTY: Prefs = { onboarded: false, profile: null, country: null, goals: [], zones: [], visits: 0 }
+const EMPTY: Prefs = { onboarded: false, profile: null, country: null, goals: [], zones: [], quarter: null, visits: 0 }
 const listeners = new Set<() => void>()
 let cache: Prefs | null = null
 
@@ -35,6 +36,7 @@ function read(): Prefs {
         country: typeof p.country === 'string' && /^[A-Z]{2}$/.test(p.country) ? p.country : null,
         goals: (p.goals ?? []).filter((g): g is Goal => (GOALS as readonly string[]).includes(g)),
         zones: (p.zones ?? []).filter((z): z is Zone => (ZONES as readonly string[]).includes(z)),
+        quarter: typeof p.quarter === 'string' && p.quarter.trim() ? p.quarter.trim().slice(0, 80) : null,
         visits: Number.isFinite(p.visits) ? Number(p.visits) : 0,
       }
       return cache

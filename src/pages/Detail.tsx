@@ -21,6 +21,8 @@ import { FlagHero, Gallery, PhotoHero, hasAcceptedPhoto } from '../components/Ga
 import { PhotoUpload } from '../components/PhotoUpload'
 import { useAuth } from '../lib/auth'
 import { useFavorites } from '../lib/favorites'
+import { formatConverted, useFx } from '../lib/fx'
+import { usePrefs } from '../lib/prefs'
 import { ageInDays, formatDate, formatXof, STALE_AFTER_DAYS, telHref, whatsappHref } from '../lib/format'
 import { directionsUrl, distanceMeters, formatDistance } from '../lib/geo'
 import { placeShareText, waShareUrl } from '../lib/share'
@@ -145,6 +147,8 @@ export function Detail() {
   const lang = i18n.language === 'en' ? 'en' : 'fr'
   const d0 = res.loading ? null : res.data ?? null
   const onDuty = useIsOnDuty(d0?.id)
+  const prefs = usePrefs()
+  const fx = useFx(prefs.country)
   const auth = useAuth()
   useEffect(() => {
     if (!d0) return
@@ -289,7 +293,7 @@ export function Detail() {
         <h2 id="h-price">{t('detail.prices')}</h2>
         {e.price_min == null ? <p className="muted">{NA}</p> : (
           <>
-            <p><strong>{formatXof(e.price_min, i18n.language)}{e.price_max != null && e.price_max !== e.price_min ? ` – ${formatXof(e.price_max, i18n.language)}` : ''}</strong></p>
+            <p><strong>{formatXof(e.price_min, i18n.language)}{e.price_max != null && e.price_max !== e.price_min ? ` – ${formatXof(e.price_max, i18n.language)}` : ''}</strong>{fx && <span className="muted"> ({formatConverted(e.price_min, fx, i18n.language)}{e.price_max != null && e.price_max !== e.price_min ? ` – ${formatConverted(e.price_max, fx, i18n.language).replace('≈ ', '')}` : ''})</span>}</p>
             <p className="muted">{t('detail.priceAsOf', { date: formatDate(e.price_as_of, i18n.language) ?? NA })} {t('detail.priceDisclaimer')}</p>
             {priceAge != null && priceAge > STALE_AFTER_DAYS && <Notice kind="warn">{t('detail.priceOld')}</Notice>}
           </>

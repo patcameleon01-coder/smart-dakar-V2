@@ -1,3 +1,4 @@
+import { splitQuartier } from '../lib/format'
 import { hasPlaces, useCategoryCounts } from '../lib/categoryCounts'
 import { useEffect, useMemo, useState } from 'react'
 import { Link, Navigate, useParams, useSearchParams } from 'react-router-dom'
@@ -35,9 +36,12 @@ export function SearchPage() {
   const key = JSON.stringify([dq, category, commune, dnb, radius, maxPrice, onlyOpen, pos.pos?.lat, pos.pos?.lng])
   useEffect(() => { setPage(0); setAcc([]) }, [key])
 
+  const quartiers = useLoaded(listQuartiers, [])
+  // « pharmacie Ouest Foire » : le quartier tapé dans la recherche sert de filtre géographique.
+  const split = useMemo(() => (dnb ? { q: dq, quartier: null } : splitQuartier(dq, (quartiers.data ?? []).map((x) => x.name))), [dq, dnb, quartiers.data])
   const res = useLoaded(
-    () => searchWithOpen({ q: dq, category, commune, neighborhood: dnb, radiusM: radius, maxPrice, onlyOpen, lat: pos.pos?.lat, lng: pos.pos?.lng, page, pageSize: PAGE }),
-    [key, page],
+    () => searchWithOpen({ q: split.q, category, commune, neighborhood: dnb || split.quartier || '', radiusM: radius, maxPrice, onlyOpen, lat: pos.pos?.lat, lng: pos.pos?.lng, page, pageSize: PAGE }),
+    [key, page, split.quartier],
   )
   const rows = useMemo(() => {
     const seen = new Set(acc.map((r) => r.id))
@@ -51,7 +55,6 @@ export function SearchPage() {
   }
 
   const communes = useLoaded(listCommunes, [])
-  const quartiers = useLoaded(listQuartiers, [])
   // quartiers proposés : ceux de la commune choisie d'abord (ou tous si la commune n'est pas établie)
   const quartierList = useMemo(() => {
     const all = quartiers.data ?? []

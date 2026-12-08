@@ -6,7 +6,7 @@ export function getTheme(): ThemeChoice {
     const v = localStorage.getItem(KEY)
     if (v === 'light' || v === 'dark' || v === 'system') return v
   } catch { /* ignore */ }
-  return 'system'
+  return 'light' // thème clair par défaut
 }
 
 export function applyTheme(choice: ThemeChoice): void {
