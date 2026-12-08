@@ -5,7 +5,8 @@ import { embassyFlag } from './countries'
  *  - ambassade → drapeau du pays ;
  *  - pharmacie → symbole commun (croix verte + bâton d'Esculape, dessin original) ;
  *  - administration d'État → armoiries du Sénégal (Wikimedia Commons, domaine public) ;
- *  - enseigne connue → logo officiel publié sur Wikimedia Commons (lien Wikidata, propriété P154).
+ *  - enseigne connue → logo officiel publié sur Wikimedia Commons (lien Wikidata, propriété P154),
+ *    ou logo fourni par l'administrateur (public/logos), p. ex. La Brioche Dorée.
  * Aucun logo n'est redessiné ; les marques restent la propriété de leurs titulaires (usage d'identification).
  */
 export type EmblemKind = 'flag' | 'pharmacy' | 'arms' | 'logo'
@@ -27,7 +28,7 @@ const BRANDS: Array<[RegExp, string, string, string[]?]> = [
   [/^orange\b/i, 'Orange logo.svg', 'Orange'],
   [/^auchan\b/i, 'Auchan Retail logo.svg', 'Auchan'],
   [/^casino\b/i, 'Logo of Casino Supermarchés.svg', 'Casino'],
-  [/^brioche dor[ée]e\b/i, 'Brioche Doree.jpg', 'Brioche Dorée'],
+  [/^(la )?brioche dor[ée]e\b/i, '/logos/brioche-doree.png', 'La Brioche Dorée'],
   [/^kfc\b/i, 'KFC 2026 (wordmark).svg', 'KFC'],
   [/^axa\b/i, 'AXA Logo.svg', 'AXA'],
   [/\bnovotel\b/i, 'Novotel logo 2019.png', 'Novotel'],
@@ -53,7 +54,9 @@ export function emblemFor(categorySlug: string | null | undefined, name: string)
   if (flag) return { src: flag, kind: 'flag' }
   if (categorySlug && PHARMACY.has(categorySlug)) return { src: '/logos/pharmacie.svg', kind: 'pharmacy' }
   const brand = BRANDS.find(([rx, , , cats]) => rx.test(name.trim()) && (!cats || (!!categorySlug && cats.includes(categorySlug))))
-  if (brand) return { src: commons(brand[1]), kind: 'logo', credit: `Logo ${brand[2]} · Wikimedia Commons` }
+  if (brand) return brand[1].startsWith('/')
+    ? { src: brand[1], kind: 'logo', credit: `Logo ${brand[2]}` }
+    : { src: commons(brand[1]), kind: 'logo', credit: `Logo ${brand[2]} · Wikimedia Commons` }
   if (categorySlug && STATE.has(categorySlug)) return { src: commons('Coat of arms of Senegal.svg', 400), kind: 'arms', credit: 'Armoiries du Sénégal · Wikimedia Commons' }
   return null
 }
