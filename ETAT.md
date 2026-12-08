@@ -441,3 +441,12 @@ data/seed/sante-2026-11-15.csv OK. Autres thèmes fait (18-19/11, dpl_ELmDC1iC7M
   Liste des pharmacies agréées ASCOMA : non publiée en ligne (remise aux assurés).
 - Marchés : particularités de Syndicat, Zinc, Tilène, HLM, Soumbédioune ; « Sandicat » fusionné avec Syndicat.
 - Ambassades : Thaïlande déménagée (Aurore Building, Almadies), Ghana (route de l'Aéroport), téléphones/e-mails officiels ajoutés.
+
+## 08/12/2026 (suite) — branche test-espace-perso (non publiée)
+- Doublons : 0 nom numéroté, 0 homonyme par rubrique ; 15 doublons physiques archivés (journal backup.renames_20261208, audit_log duplicate_archived) ; index unique (rubrique, nom normalisé) sur les fiches publiées + contrainte anti « #n ».
+- Recherche : ouverts d'abord puis distance (migration 048). Accueil « Près de chez vous » : GPS, sinon quartier des préférences, sinon centre de sa commune (vue commune_points, migration 051). listQuartiers paginé (le serveur coupait à 1 000 lignes).
+- Salutation selon l'heure de Dakar + pseudo (métadonnée auth `pseudo`, modifiable dans Profil et à l'inscription).
+- Idées du week-end (samedi/dimanche) selon météo Open-Meteo + objectifs ; bouton « Autres idées ».
+- Découverte du jour : uniquement `emblematic = true` (41 lieux, migration 049).
+- Rubrique Cimetières (26 fiches, OSM + Google Maps ; statut municipal d'après Le Soleil, juin 2025) — migration 050.
+- À faire : géolocaliser les ~1 340 quartiers sans coordonnées ; tester le pseudo avec un compte réel.
