@@ -5,6 +5,8 @@ import { COUNTRY_CODES, GOALS, PROFILES, ZONES, countryName, getPrefs, savePrefs
 import { Flag } from '../components/Flag'
 import { CountryFlag } from '../components/CountryFlag'
 import { ProfileArt } from '../components/ProfileArt'
+import { useLoaded } from '../lib/hooks'
+import { listQuartiers } from '../lib/api'
 
 
 /** Onboarding en 4 étapes, entièrement facultatif : chaque étape peut être passée. */
@@ -19,6 +21,8 @@ export function OnboardingPage({ editing = false, onDone }: { editing?: boolean;
   const [goals, setGoals] = useState<Goal[]>(init.goals)
   const [zones, setZones] = useState<Zone[]>(init.zones)
   const [q, setQ] = useState('')
+  const [quarter, setQuarter] = useState(init.quarter ?? '')
+  const quartiers = useLoaded(listQuartiers, [])
 
   const countries = useMemo(() => {
     // Recherche sans accents (« senegal » trouve « Sénégal ») ; le Sénégal est proposé en premier.
@@ -31,11 +35,15 @@ export function OnboardingPage({ editing = false, onDone }: { editing?: boolean;
 
   const toggle = <T,>(list: T[], v: T): T[] => (list.includes(v) ? list.filter((x) => x !== v) : [...list, v])
   function finish(skip = false) {
-    savePrefs(skip ? { onboarded: true } : { onboarded: true, profile, country, goals, zones })
+    savePrefs(skip ? { onboarded: true } : { onboarded: true, profile, country: profile === 'native' ? 'SN' : country, goals, zones, quarter: quarter.trim() || null })
     if (onDone) onDone()
     else nav('/', { replace: true })
   }
   const last = step === 3
+  // Un « Sénégalais » a déjà donné son pays : on saute l'étape « pays d'origine ».
+  const isNative = profile === 'native'
+  const nextStep = () => { if (step === 0 && isNative) { setCountry('SN'); setStep(2) } else setStep(step + 1) }
+  const prevStep = () => setStep(step === 2 && isNative ? 0 : step - 1)
 
   // Deux écrans d'introduction (première ouverture uniquement), puis les préférences facultatives.
   if (intro < 2) {
@@ -100,6 +108,13 @@ export function OnboardingPage({ editing = false, onDone }: { editing?: boolean;
       )}
 
       {step === 3 && (
+        <div className="stack">
+          <label htmlFor="onb-quarter"><strong>{t('me.yourQuarter')}</strong></label>
+          <input id="onb-quarter" type="search" list="onb-quartiers" autoComplete="off" value={quarter} onChange={(e) => setQuarter(e.target.value)} placeholder={t('me.quarterHint')} />
+          <datalist id="onb-quartiers">{(quartiers.data ?? []).map((x) => <option key={x.name + (x.commune ?? '')} value={x.name}>{x.commune ?? ''}</option>)}</datalist>
+        </div>
+      )}
+      {step === 3 && (
         <div className="row" style={{ flexWrap: 'wrap' }}>
           {ZONES.map((z) => (
             <button key={z} className={`btn${zones.includes(z) ? ' primary' : ''}`} aria-pressed={zones.includes(z)} onClick={() => setZones(toggle(zones, z))}>{t(`onb.zone.${z}`)}</button>
@@ -109,8 +124,8 @@ export function OnboardingPage({ editing = false, onDone }: { editing?: boolean;
 
       <p className="muted" style={{ fontSize: '.85rem' }}>{t('onb.privacy')}</p>
       <div className="row spread">
-        {step > 0 ? <button className="btn" onClick={() => setStep(step - 1)}>{t('onb.back')}</button> : <button className="btn" onClick={() => finish(true)}>{editing ? t('common.cancel') : t('onb.skipAll')}</button>}
-        <button className="btn primary" onClick={() => (last ? finish() : setStep(step + 1))}>{last ? t('onb.finish') : t('onb.next')}</button>
+        {step > 0 ? <button className="btn" onClick={prevStep}>{t('onb.back')}</button> : <button className="btn" onClick={() => finish(true)}>{editing ? t('common.cancel') : t('onb.skipAll')}</button>}
+        <button className="btn primary" onClick={() => (last ? finish() : nextStep())}>{last ? t('onb.finish') : t('onb.next')}</button>
       </div>
     </div>
   )

@@ -113,6 +113,22 @@ export async function listFeatured(): Promise<Loaded<SearchResult[]>> {
   })
 }
 
+/** Lieux emblématiques (très fréquentés, touristiques) : seule source de « La découverte du jour » et des idées du week-end. */
+export async function listEmblematic(): Promise<Loaded<SearchResult[]>> {
+  if (useDemo()) return { data: DEMO_SEARCH.filter((r) => demoDetail(r.slug)?.featured), stale: false }
+  const sb = requireSupabase()
+  return withCache('emblematic', async () => {
+    const { data, error } = await sb
+      .from('establishments')
+      .select('id,slug,name,commune,neighborhood,address,lat,lng,phone,verification,trust,price_min,price_max,price_as_of,updated_at,categories(slug)')
+      .eq('emblematic', true).eq('status', 'published').order('id').limit(100)
+    if (error) throw error
+    return (data as unknown as (Omit<SearchResult, 'category_slug' | 'distance_m'> & { categories: { slug: string } | null })[]).map((r) => ({
+      ...r, category_slug: r.categories?.slug ?? '', distance_m: null,
+    }))
+  })
+}
+
 export interface ShowcasePlace {
   id: string; slug: string; name: string; commune: string | null; category_slug: string
   tagline_fr: string | null; tagline_en: string | null; kicker_fr: string | null; kicker_en: string | null; image: string | null; image_pos: string | null; credit: string | null
@@ -154,10 +170,27 @@ export async function listCommunes(): Promise<Loaded<Commune[]>> {
 export async function listQuartiers(): Promise<Loaded<Quartier[]>> {
   const sb = supabase
   if (!sb) return { data: [], stale: false }
-  return withCache('quartiers', async () => {
-    const { data, error } = await sb.from('quartiers').select('name,commune').order('name').limit(2000)
+  return withCache('quartiers-all', async () => {
+    // Le serveur renvoie au plus 1 000 lignes par requête : on lit le référentiel (≈1 500 quartiers) par pages.
+    const all: Quartier[] = []
+    for (let from = 0; from < 5000; from += 1000) {
+      const { data, error } = await sb.from('quartiers').select('name,commune,lat,lng').order('name').range(from, from + 999)
+      if (error) throw error
+      all.push(...(data as Quartier[]))
+      if (!data || data.length < 1000) break
+    }
+    return all
+  })
+}
+
+/** Centre d'activité de chaque commune : repli quand le quartier choisi n'a pas encore de coordonnées. */
+export async function listCommunePoints(): Promise<Loaded<{ commune: string; lat: number; lng: number }[]>> {
+  const sb = supabase
+  if (!sb) return { data: [], stale: false }
+  return withCache('commune-points', async () => {
+    const { data, error } = await sb.from('commune_points').select('commune,lat,lng')
     if (error) throw error
-    return data as Quartier[]
+    return data as { commune: string; lat: number; lng: number }[]
   })
 }
 

@@ -13,7 +13,7 @@ export interface Category {
   name_en: string
 }
 
-export interface Quartier { name: string; commune: string | null }
+export interface Quartier { name: string; commune: string | null; lat?: number | null; lng?: number | null }
 
 export interface Commune {
   id: string
@@ -112,6 +112,7 @@ export interface EstablishmentDetail {
   hours_source?: string | null
   whatsapp: string | null
   website: string | null
+  email?: string | null
   payment_methods: string[]
   services: string[]
   /** Particularités sourcées (« à savoir avant d'y aller »). */

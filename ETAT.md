@@ -428,3 +428,25 @@ data/seed/sante-2026-11-15.csv OK. Autres thèmes fait (18-19/11, dpl_ELmDC1iC7M
 - 31 fiches placées après recherche Google Maps dans Chrome, chaque résultat comparé à l'adresse de la fiche (geo_precision 'exact'; 'street' pour Norvège et Suède placées à l'adresse partagée Rue du Portugal, et pour la BNSP à la caserne Malick Sy).
 - Doublon fusionné : « Auchan Virage » archivée, gardée « Auchan — Virage (Ngor) » (+ site web).
 - 12 restent sans position : Libye et Namibie (adresse Google ≠ fiche), Danemark (Google ne connaît qu'un consulat au Plateau), Qatar, Haïti, Maurice, Consulat Norvège, Philippines, Sri Lanka, Ordre de Malte, Centre de santé Brigham & Younger, Sûreté urbaine (même bâtiment que le Commissariat central ?).
+
+## 8 décembre 2026 — espace personnel, quartiers, nouvelles rubriques (branche test-espace-perso, non publiée)
+- Onboarding : un « Sénégalais » ne voit plus la question du pays (pays = SN automatiquement) ; champ « Votre quartier ».
+- Thème clair par défaut (le choix « système » reste possible dans le profil).
+- « Mon espace » (accueil + profil) : statut, nationalité, quartier ; pour un étranger : heure de son pays, taux 1 000 FCFA → sa monnaie
+  (euro : parité fixe 655,957 ; autres : open.er-api.com, cache 12 h, CSP mise à jour) ; prix des fiches convertis entre parenthèses.
+- Quartiers : 40 noms usuels ajoutés avec position (Nominatim/OSM) ; la recherche par quartier trouve aussi les fiches à ≤ 700 m
+  (migration 20261208000045) ; « pharmacie Ouest Foire » utilise le quartier comme filtre géographique.
+- Données (déjà en ligne) : 133 lieux Google Maps (19 centres d'appels, 30 recrutement/intérim, 36 opticiens, 12 centres commerciaux,
+  8 centres d'affaires, 16 jeux pour enfants, 4 Yum-Yum, 10 Mammamia) + ASCOMA Sénégal ; colonne email (migration 20261208000046).
+  Liste des pharmacies agréées ASCOMA : non publiée en ligne (remise aux assurés).
+- Marchés : particularités de Syndicat, Zinc, Tilène, HLM, Soumbédioune ; « Sandicat » fusionné avec Syndicat.
+- Ambassades : Thaïlande déménagée (Aurore Building, Almadies), Ghana (route de l'Aéroport), téléphones/e-mails officiels ajoutés.
+
+## 08/12/2026 (suite) — branche test-espace-perso (non publiée)
+- Doublons : 0 nom numéroté, 0 homonyme par rubrique ; 15 doublons physiques archivés (journal backup.renames_20261208, audit_log duplicate_archived) ; index unique (rubrique, nom normalisé) sur les fiches publiées + contrainte anti « #n ».
+- Recherche : ouverts d'abord puis distance (migration 048). Accueil « Près de chez vous » : GPS, sinon quartier des préférences, sinon centre de sa commune (vue commune_points, migration 051). listQuartiers paginé (le serveur coupait à 1 000 lignes).
+- Salutation selon l'heure de Dakar + pseudo (métadonnée auth `pseudo`, modifiable dans Profil et à l'inscription).
+- Idées du week-end (samedi/dimanche) selon météo Open-Meteo + objectifs ; bouton « Autres idées ».
+- Découverte du jour : uniquement `emblematic = true` (41 lieux, migration 049).
+- Rubrique Cimetières (26 fiches, OSM + Google Maps ; statut municipal d'après Le Soleil, juin 2025) — migration 050.
+- À faire : géolocaliser les ~1 340 quartiers sans coordonnées ; tester le pseudo avec un compte réel.

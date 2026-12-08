@@ -147,7 +147,8 @@
     "status": "Statut",
     "locate": "Pour trouver l'endroit",
     "landmark": "À {{m}} m de « {{name}} »",
-    "locateSource": "Rue et quartier au point de la fiche : OpenStreetMap ; repère : fiches Smart Dakar."
+    "locateSource": "Rue et quartier au point de la fiche : OpenStreetMap ; repère : fiches Smart Dakar.",
+    "email": "E-mail"
   },
   "days": {
     "sun": "Dimanche",
@@ -294,7 +295,7 @@
     "signup": "Créer un compte",
     "forgot": "Mot de passe oublié",
     "optional": "Un compte est facultatif : l'annuaire reste accessible à tous.",
-    "name": "Nom affiché (facultatif)",
+    "name": "Pseudo (facultatif)",
     "email": "Adresse e-mail",
     "password": "Mot de passe",
     "passwordHint": "10 caractères minimum, évitez les mots de passe courants.",

@@ -74,7 +74,9 @@ export const CATEGORY_SEED: CategorySeed[] = [
     children: [
       { slug: 'stations-service', fr: 'Stations-service', en: 'Petrol stations' },
       { slug: 'paiement-factures', fr: 'Paiement Senelec et Sen’Eau', en: 'Senelec & Sen’Eau payment points' },
-      { slug: 'coworking', fr: 'Coworking et services aux entreprises', en: 'Coworking & business services' },
+      { slug: 'coworking', fr: 'Centres d’affaires et coworking', en: 'Business centres & coworking' },
+      { slug: 'centres-appel', fr: 'Centres d’appels', en: 'Call centres', icon: 'briefcase' },
+      { slug: 'recrutement', fr: 'Cabinets de recrutement et intérim', en: 'Recruitment & temp agencies', icon: 'briefcase' },
       { slug: 'pressing', fr: 'Pressing et blanchisserie', en: 'Dry cleaning & laundry' },
       { slug: 'plomberie-electricite', fr: 'Plomberie, électricité et serrurerie', en: 'Plumbing, electrical & locksmith' },
       { slug: 'reparation-appareils', fr: "Réparation d'appareils et climatisation", en: 'Appliance & air-conditioning repair' },
@@ -107,6 +109,7 @@ export const CATEGORY_SEED: CategorySeed[] = [
       { slug: 'hebergements', fr: 'Hôtels, auberges et hébergements', en: 'Hotels, hostels & lodging' },
       { slug: 'sorties', fr: 'Lieux de sortie', en: 'Going-out venues' },
       { slug: 'loisirs', fr: 'Activités et divertissements', en: 'Activities & entertainment' },
+      { slug: 'jeux-enfants', fr: 'Parcs et jeux pour enfants', en: 'Kids’ play areas & parks' },
       { slug: 'centres-culturels', fr: 'Centres culturels et salles de spectacle', en: 'Cultural centres & performance venues' },
       { slug: 'galeries-artisanat', fr: 'Galeries d’art et artisanat', en: 'Art galleries & crafts' },
       { slug: 'sport', fr: 'Sport et salles de remise en forme', en: 'Sports & fitness' },
@@ -119,6 +122,7 @@ export const CATEGORY_SEED: CategorySeed[] = [
     children: [
       { slug: 'mosquees', fr: 'Mosquées', en: 'Mosques' },
       { slug: 'eglises', fr: 'Églises, cathédrales et paroisses', en: 'Churches, cathedrals & parishes' },
+      { slug: 'cimetieres', fr: 'Cimetières (musulmans, chrétiens, municipaux)', en: 'Cemeteries (Muslim, Christian, municipal)' },
       { slug: 'autres-lieux-de-culte', fr: 'Autres lieux de culte', en: 'Other places of worship' },
     ],
   },

@@ -71,3 +71,27 @@ export function placeLine(e: { neighborhood?: string | null; commune?: string | 
   if (!a) return null
   return a.length > 48 ? `${a.slice(0, 46).trimEnd()}…` : a
 }
+
+/**
+ * Repère un quartier connu à la fin ou au début d'une recherche libre (« pharmacie Ouest Foire ») :
+ * renvoie la recherche sans le quartier et le nom du quartier, pour filtrer par position plutôt que par texte.
+ * Seuls les noms d'au moins 5 lettres sont reconnus, le plus long d'abord.
+ */
+/** Minuscules, sans accents ni ponctuation : pour comparer des noms de lieux. */
+export function foldText(v: string): string {
+  return v.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, ' ').trim()
+}
+
+export function splitQuartier(q: string, names: string[]): { q: string; quartier: string | null } {
+  const fold = foldText
+  const fq = fold(q)
+  if (!fq) return { q, quartier: null }
+  const cands = [...new Set(names)].filter((n) => fold(n).length >= 5).sort((a, b) => fold(b).length - fold(a).length)
+  for (const n of cands) {
+    const fn = fold(n)
+    if (fq === fn) return { q: '', quartier: n }
+    if (fq.endsWith(' ' + fn)) return { q: fq.slice(0, -fn.length).trim(), quartier: n }
+    if (fq.startsWith(fn + ' ')) return { q: fq.slice(fn.length).trim(), quartier: n }
+  }
+  return { q, quartier: null }
+}

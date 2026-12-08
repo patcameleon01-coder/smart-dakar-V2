@@ -1,0 +1,60 @@
+{
+  "me": {
+    "title": "Mon espace",
+    "status": "Statut",
+    "nationality": "Nationalité",
+    "quarter": "Quartier",
+    "addQuarter": "Ajouter mon quartier",
+    "homeTime": "Heure – {{country}}",
+    "rate": "Taux du jour",
+    "fixedParity": "parité fixe officielle",
+    "rateSource": "Taux indicatif, mis à jour chaque jour (ExchangeRate-API). Les prix affichés restent en FCFA.",
+    "yourQuarter": "Votre quartier (facultatif)",
+    "quarterHint": "Ex. Ouest Foire, Liberté 6, Grand Médine…",
+    "statusLabel": {
+      "native": "Sénégalais(e), natif du pays",
+      "student": "Étudiant(e)",
+      "resident": "Résident(e) étranger",
+      "tourist": "Touriste / visiteur",
+      "entrepreneur": "Entrepreneur / investisseur"
+    }
+  },
+  "greet": {
+    "morning": "Bonjour",
+    "afternoon": "Bon après-midi",
+    "evening": "Bonsoir",
+    "ask": {
+      "morning": [
+        "Où veux-tu aller ce matin ?",
+        "Que comptes-tu explorer ce matin pour commencer la journée ?"
+      ],
+      "afternoon": [
+        "Un restaurant ou un lieu de détente à visiter ?",
+        "Une pause déjeuner ou une balade cet après-midi ?"
+      ],
+      "evening": [
+        "Une bonne table ou une sortie pour ce soir ?",
+        "Envie d'une balade au coucher du soleil ou d'un dîner ?"
+      ]
+    },
+    "pseudo": "Pseudo (facultatif)",
+    "pseudoHint": "Le nom utilisé pour vous saluer. 30 caractères au plus.",
+    "pseudoSave": "Enregistrer le pseudo",
+    "pseudoSaved": "Pseudo enregistré.",
+    "pseudoError": "Le pseudo n'a pas pu être enregistré. Réessayez."
+  },
+  "near": {
+    "fromQuarter": "Autour de votre quartier : {{q}}. Les lieux ouverts maintenant passent en premier."
+  },
+  "weekend": {
+    "title": "Idées pour ce week-end",
+    "rain": "Temps pluvieux : des sorties à l'abri.",
+    "hot": "Il fait chaud ({{t}} °C) : plages, parcs et fraîcheur.",
+    "mild": "Belle météo pour explorer la ville.",
+    "noWeather": "Des sorties pour profiter du week-end.",
+    "more": "Autres idées",
+    "like": "Ça me plaît",
+    "thanks": "Merci ! Bonnes découvertes ce week-end.",
+    "verify": "Vérifiez horaires et accès avant de partir."
+  }
+}

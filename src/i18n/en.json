@@ -147,7 +147,8 @@
     "status": "Status",
     "locate": "How to find it",
     "landmark": "{{m}} m from “{{name}}”",
-    "locateSource": "Street and area at the listing's point: OpenStreetMap; landmark: Smart Dakar listings."
+    "locateSource": "Street and area at the listing's point: OpenStreetMap; landmark: Smart Dakar listings.",
+    "email": "Email"
   },
   "days": {
     "sun": "Sunday",
@@ -294,7 +295,7 @@
     "signup": "Create an account",
     "forgot": "Forgot password",
     "optional": "An account is optional: the directory stays open to everyone.",
-    "name": "Display name (optional)",
+    "name": "Nickname (optional)",
     "email": "Email address",
     "password": "Password",
     "passwordHint": "10 characters minimum, avoid common passwords.",

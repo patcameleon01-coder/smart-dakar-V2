@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { PseudoEditor } from '../components/PseudoEditor'
 import { Link, Navigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { LangSwitch } from '../components/LangSwitch'
@@ -11,6 +12,7 @@ import { usePosition } from '../lib/position'
 import { supabase } from '../lib/supabase'
 import { clearPrefs } from '../lib/prefs'
 import { InstallButton } from '../components/InstallButton'
+import { MyProfileCard } from '../components/MyProfileCard'
 
 export function ProfilePage() {
   const { t } = useTranslation()
@@ -38,8 +40,10 @@ export function ProfilePage() {
       <div className="card stack">
         <div><strong>{user.email}</strong></div>
         <div className="muted">{roles.filter((r) => r !== 'user').join(', ') || t('profile.standardAccount')}</div>
+        <PseudoEditor />
       </div>
 
+      <MyProfileCard />
       <section className="card stack" aria-labelledby="h-set">
         <h2 id="h-set"><Icon name="settings" size={18} /> {t('settings.title')}</h2>
         <div className="row spread"><span>{t('settings.language')}</span><LangSwitch /></div>
