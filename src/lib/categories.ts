@@ -26,6 +26,7 @@ export const CATEGORY_SEED: CategorySeed[] = [
       { slug: 'poste', fr: 'La Poste et courrier', en: 'Post office & mail', icon: 'message' },
       { slug: 'emploi-insertion', fr: 'Emploi et insertion des jeunes', en: 'Employment & youth integration', icon: 'briefcase' },
       { slug: 'immigration', fr: 'Immigration et titres de séjour', en: 'Immigration & residence permits', icon: 'globe' },
+      { slug: 'organisations-internationales', fr: 'Organisations internationales et ONU', en: 'International organisations & UN', icon: 'globe' },
     ],
   },
   {
