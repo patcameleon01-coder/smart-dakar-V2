@@ -56,5 +56,9 @@
     "like": "I like these",
     "thanks": "Thank you! Enjoy your weekend discoveries.",
     "verify": "Check opening hours and access before you go."
+  },
+  "reflexes": {
+    "title": "Good habits before you go",
+    "note": "Tips based only on the information in this listing. Hours and conditions can change: check before you go."
   }
 }

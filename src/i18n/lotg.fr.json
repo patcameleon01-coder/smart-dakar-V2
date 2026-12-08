@@ -56,5 +56,9 @@
     "like": "Ça me plaît",
     "thanks": "Merci ! Bonnes découvertes ce week-end.",
     "verify": "Vérifiez horaires et accès avant de partir."
+  },
+  "reflexes": {
+    "title": "Bons réflexes avant de partir",
+    "note": "Conseils établis uniquement à partir des informations de cette fiche. Horaires et conditions peuvent changer : vérifiez avant de vous déplacer."
   }
 }

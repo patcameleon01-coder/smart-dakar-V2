@@ -316,3 +316,5 @@ section > h2::before { display: none; }
 .home-greet { margin: 0; font-size: 1.05rem; line-height: 1.4; color: var(--ink); }
 .home-greet strong { font-weight: 700; }
 .home-greet span { color: var(--ink-2); }
+
+.reflexes { margin: 0; padding-left: 1.1rem; display: grid; gap: .5rem; line-height: 1.45; }

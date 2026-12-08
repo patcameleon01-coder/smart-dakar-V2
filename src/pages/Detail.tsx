@@ -1,4 +1,5 @@
 import { ConfirmPlace } from '../components/ConfirmPlace'
+import { Reflexes } from '../components/Reflexes'
 import { RatePlace } from '../components/RatePlace'
 import { supabase } from '../lib/supabase'
 import { requireSupabase } from '../lib/supabase'
@@ -285,6 +286,8 @@ export function Detail() {
         )}
         {canEdit && <HoursEditor establishmentId={e.id} initial={e.opening_hours} onSaved={res.reload} />}
       </section>
+
+      <Reflexes id={e.id} />
 
       {e.lat != null && e.geo_precision === 'street' && <p className="muted small">{t('trust.approx')}</p>}
       {e.lat != null && e.lng != null && <TripPlanner dest={{ lat: e.lat, lng: e.lng, name: e.name, neighborhood: e.neighborhood, commune: e.commune }} />}

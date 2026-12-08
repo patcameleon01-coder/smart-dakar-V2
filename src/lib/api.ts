@@ -183,6 +183,16 @@ export async function listQuartiers(): Promise<Loaded<Quartier[]>> {
   })
 }
 
+export interface Reflexes { fr: [string, string][]; en: [string, string][] }
+
+/** « Bons réflexes avant de partir » : 2 conseils calculés côté base à partir des seules données de la fiche. */
+export async function getReflexes(id: string): Promise<Reflexes | null> {
+  if (useDemo() || !supabase) return null
+  const { data, error } = await supabase.rpc('establishment_reflexes', { p_id: id })
+  if (error) return null
+  return (data as Reflexes | null) ?? null
+}
+
 /** Centre d'activité de chaque commune : repli quand le quartier choisi n'a pas encore de coordonnées. */
 export async function listCommunePoints(): Promise<Loaded<{ commune: string; lat: number; lng: number }[]>> {
   const sb = supabase
