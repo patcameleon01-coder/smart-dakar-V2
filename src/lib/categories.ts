@@ -92,6 +92,8 @@ export const CATEGORY_SEED: CategorySeed[] = [
     slug: 'education', fr: 'Éducation et formation', en: 'Education & training', icon: 'graduation-cap',
     children: [
       { slug: 'ecoles', fr: 'Écoles maternelles, primaires et secondaires', en: 'Nursery, primary & secondary schools' },
+      { slug: 'ecoles-catholiques', fr: 'Écoles catholiques', en: 'Catholic schools' },
+      { slug: 'ecoles-coraniques', fr: 'Daaras, écoles franco-arabes et instituts islamiques', en: 'Quranic schools (daaras), Franco-Arabic schools & Islamic institutes' },
       { slug: 'universites', fr: 'Universités et instituts', en: 'Universities & institutes' },
       { slug: 'formation-pro', fr: 'Formation professionnelle', en: 'Vocational training' },
       { slug: 'langues', fr: 'Écoles de langues et soutien scolaire', en: 'Language schools & tutoring' },
