@@ -96,7 +96,7 @@ export function SearchPage() {
         </button>
       </div>
       {onlyOpen && <p className="muted">{t('now.note')}</p>}
-      {home?.source === 'quarter' && <p className="muted">{t('near.fromQuarter', { q: home.label })}</p>}
+      {(home?.source === 'quarter' || home?.source === 'commune') && <p className="muted">{t('near.fromQuarter', { q: home.label })}</p>}
 
       {children.length > 0 && (
         <div className="row chips" role="group" aria-label={t('search.subcategories')}>

@@ -170,10 +170,27 @@ export async function listCommunes(): Promise<Loaded<Commune[]>> {
 export async function listQuartiers(): Promise<Loaded<Quartier[]>> {
   const sb = supabase
   if (!sb) return { data: [], stale: false }
-  return withCache('quartiers-geo', async () => {
-    const { data, error } = await sb.from('quartiers').select('name,commune,lat,lng').order('name').limit(2000)
+  return withCache('quartiers-all', async () => {
+    // Le serveur renvoie au plus 1 000 lignes par requête : on lit le référentiel (≈1 500 quartiers) par pages.
+    const all: Quartier[] = []
+    for (let from = 0; from < 5000; from += 1000) {
+      const { data, error } = await sb.from('quartiers').select('name,commune,lat,lng').order('name').range(from, from + 999)
+      if (error) throw error
+      all.push(...(data as Quartier[]))
+      if (!data || data.length < 1000) break
+    }
+    return all
+  })
+}
+
+/** Centre d'activité de chaque commune : repli quand le quartier choisi n'a pas encore de coordonnées. */
+export async function listCommunePoints(): Promise<Loaded<{ commune: string; lat: number; lng: number }[]>> {
+  const sb = supabase
+  if (!sb) return { data: [], stale: false }
+  return withCache('commune-points', async () => {
+    const { data, error } = await sb.from('commune_points').select('commune,lat,lng')
     if (error) throw error
-    return data as Quartier[]
+    return data as { commune: string; lat: number; lng: number }[]
   })
 }
 

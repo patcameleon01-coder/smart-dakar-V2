@@ -130,7 +130,7 @@ export function Home() {
 
       <section aria-labelledby="h-near" className="stack">
         <div className="section-head"><h2 id="h-near">{t('ui.nearbyTitle')}</h2><Link to="/carte">{t('ui.seeAll')} ›</Link></div>
-        {home?.source === 'quarter' && <p className="muted">{t('near.fromQuarter', { q: home.label })}</p>}
+        {(home?.source === 'quarter' || home?.source === 'commune') && <p className="muted">{t('near.fromQuarter', { q: home.label })}</p>}
         {!home && pos.status === 'idle' && (
           <div className="card stack">
             <p className="muted">{t('home.nearbyConsent')}</p>
