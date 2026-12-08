@@ -112,6 +112,7 @@ export interface EstablishmentDetail {
   hours_source?: string | null
   whatsapp: string | null
   website: string | null
+  email?: string | null
   payment_methods: string[]
   services: string[]
   /** Particularités sourcées (« à savoir avant d'y aller »). */

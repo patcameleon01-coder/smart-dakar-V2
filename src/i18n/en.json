@@ -147,7 +147,8 @@
     "status": "Status",
     "locate": "How to find it",
     "landmark": "{{m}} m from “{{name}}”",
-    "locateSource": "Street and area at the listing's point: OpenStreetMap; landmark: Smart Dakar listings."
+    "locateSource": "Street and area at the listing's point: OpenStreetMap; landmark: Smart Dakar listings.",
+    "email": "Email"
   },
   "days": {
     "sun": "Sunday",

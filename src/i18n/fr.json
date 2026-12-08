@@ -147,7 +147,8 @@
     "status": "Statut",
     "locate": "Pour trouver l'endroit",
     "landmark": "À {{m}} m de « {{name}} »",
-    "locateSource": "Rue et quartier au point de la fiche : OpenStreetMap ; repère : fiches Smart Dakar."
+    "locateSource": "Rue et quartier au point de la fiche : OpenStreetMap ; repère : fiches Smart Dakar.",
+    "email": "E-mail"
   },
   "days": {
     "sun": "Dimanche",

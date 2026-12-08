@@ -263,6 +263,7 @@ export function Detail() {
           {dist && (<><dt>{t('detail.distance')}</dt><dd>{dist}</dd></>)}
           <dt>{t('detail.phone')}</dt><dd>{e.phone ?? NA}{e.phone && e.phone_source === 'osm' && <span className="muted small"> · {t('detail.toConfirmShort')}</span>}</dd>
           {e.whatsapp && <><dt>WhatsApp</dt><dd>{e.whatsapp}</dd></>}
+          {e.email && <><dt>{t('detail.email')}</dt><dd><a href={`mailto:${e.email}`}>{e.email}</a></dd></>}
           {e.website && <><dt>{t('detail.website')}</dt><dd><a href={e.website} target="_blank" rel="noopener noreferrer nofollow">{e.website.replace(/^https?:\/\//, '').replace(/\/$/, '')}</a></dd></>}
           {e.payment_methods.length > 0 && <><dt>{t('detail.payments')}</dt><dd>{e.payment_methods.join(', ')}</dd></>}
           {e.services.length > 0 && <><dt>{t('detail.services')}</dt><dd>{e.services.join(', ')}</dd></>}
