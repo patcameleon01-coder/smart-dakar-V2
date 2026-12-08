@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { PseudoEditor } from '../components/PseudoEditor'
 import { Link, Navigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { LangSwitch } from '../components/LangSwitch'
@@ -39,6 +40,7 @@ export function ProfilePage() {
       <div className="card stack">
         <div><strong>{user.email}</strong></div>
         <div className="muted">{roles.filter((r) => r !== 'user').join(', ') || t('profile.standardAccount')}</div>
+        <PseudoEditor />
       </div>
 
       <MyProfileCard />

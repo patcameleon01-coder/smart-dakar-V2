@@ -13,7 +13,7 @@ export interface Category {
   name_en: string
 }
 
-export interface Quartier { name: string; commune: string | null }
+export interface Quartier { name: string; commune: string | null; lat?: number | null; lng?: number | null }
 
 export interface Commune {
   id: string

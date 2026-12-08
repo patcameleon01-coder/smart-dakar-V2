@@ -1,11 +1,15 @@
 import { useEffect, useState, type FormEvent } from 'react'
+import { useHomePoint } from '../lib/homePoint'
+import { searchWithOpen } from '../lib/openSearch'
+import { WeekendIdeas } from '../components/WeekendIdeas'
+import { Greeting } from '../components/Greeting'
 import { Link, useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { Icon } from '../components/Icon'
 import { CategoryGrid, useCategoryLabel } from '../components/CategoryGrid'
 import { EstablishmentCard } from '../components/EstablishmentCard'
 import { BackendMissing, Empty, ErrorBox, Loading, StaleNotice } from '../components/Ui'
-import { listShowcase, listTips, searchEstablishments } from '../lib/api'
+import { listShowcase, listTips } from '../lib/api'
 import { Showcase } from '../components/Showcase'
 import { formatClock } from '../lib/format'
 import { useLoaded, useNow } from '../lib/hooks'
@@ -85,9 +89,11 @@ export function Home() {
   const { label } = useCategoryLabel()
   const featured = useLoaded(listShowcase, [])
   const tips = useLoaded(listTips, [])
+  const home = useHomePoint()
+  // Ouvert d'abord, puis du plus proche au plus éloigné de chez l'utilisateur (GPS, sinon son quartier).
   const nearby = useLoaded(
-    () => (pos.pos ? searchEstablishments({ lat: pos.pos.lat, lng: pos.pos.lng, pageSize: 6 }) : Promise.resolve({ data: [], stale: false })),
-    [pos.pos?.lat, pos.pos?.lng],
+    () => (home ? searchWithOpen({ lat: home.lat, lng: home.lng, pageSize: 6 }) : Promise.resolve({ data: [], stale: false })),
+    [home?.lat, home?.lng],
   )
 
   function submit(e: FormEvent) {
@@ -106,6 +112,7 @@ export function Home() {
         </div>
         <div className="home-meta"><Clock /><WeatherBox /></div>
       </header>
+      <Greeting />
       <form className="searchbar search-pill" role="search" onSubmit={submit}>
         <Icon name="search" size={20} className="search-ico" />
         <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={t('ui.searchPh')} aria-label={t('home.searchPlaceholder')} />
@@ -123,21 +130,23 @@ export function Home() {
 
       <section aria-labelledby="h-near" className="stack">
         <div className="section-head"><h2 id="h-near">{t('ui.nearbyTitle')}</h2><Link to="/carte">{t('ui.seeAll')} ›</Link></div>
-        {pos.status === 'idle' && (
+        {home?.source === 'quarter' && <p className="muted">{t('near.fromQuarter', { q: home.label })}</p>}
+        {!home && pos.status === 'idle' && (
           <div className="card stack">
             <p className="muted">{t('home.nearbyConsent')}</p>
             <button className="btn primary" onClick={() => void pos.request()}><Icon name="navigation" size={18} />{t('home.useMyPosition')}</button>
           </div>
         )}
-        {pos.status === 'asking' && <Loading />}
-        {(pos.status === 'denied' || pos.status === 'unavailable' || pos.status === 'timeout' || pos.status === 'unsupported') && (
+        {!home && pos.status === 'asking' && <Loading />}
+        {!home && (pos.status === 'denied' || pos.status === 'unavailable' || pos.status === 'timeout' || pos.status === 'unsupported') && (
           <div className="banner warn" role="alert">{t(`geo.${pos.status}`)} <button className="btn small" onClick={() => void pos.request()}>{t('state.retry')}</button></div>
         )}
-        {pos.status === 'granted' && (nearby.loading ? <Loading /> : nearby.error ? <ErrorBox error={nearby.error} onRetry={nearby.reload} /> : nearby.data && nearby.data.length > 0
+        {home && (nearby.loading ? <Loading /> : nearby.error ? <ErrorBox error={nearby.error} onRetry={nearby.reload} /> : nearby.data && nearby.data.length > 0
           ? <ul className="tiles">{nearby.data.map((e) => <EstablishmentCard key={e.id} e={e} variant="tile" categoryLabel={label(e.category_slug)} />)}</ul>
           : <Empty>{t('home.nearbyEmpty')}</Empty>)}
       </section>
 
+      <WeekendIdeas />
       <AdBanner />
       <Personal />
       <InstallButton />

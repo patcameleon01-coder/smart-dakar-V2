@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { EstablishmentCard } from './EstablishmentCard'
 import { useCategoryLabel } from './CategoryGrid'
 import { CityIllustration } from './Illustrations'
-import { searchEstablishments } from '../lib/api'
+import { listEmblematic } from '../lib/api'
 import { dayIndex } from '../lib/guides'
 import { useLoaded } from '../lib/hooks'
 import { usePrimaryPhoto } from '../lib/primaryPhotos'
@@ -14,11 +14,11 @@ function PromoVisual({ id }: { id: string }) {
   return <div className="promo-illu"><CityIllustration size={150} /></div>
 }
 
-/** « La découverte du jour » : une fiche publiée, choisie par rotation quotidienne. Jamais payante ni sponsorisée. */
+/** « La découverte du jour » : un lieu emblématique ou très fréquenté, choisi par rotation quotidienne. Jamais payante ni sponsorisée. */
 export function DailyDiscovery({ variant = 'list' }: { variant?: 'list' | 'banner' }) {
   const { t } = useTranslation()
   const { label } = useCategoryLabel()
-  const r = useLoaded(() => searchEstablishments({ pageSize: 50 }), [])
+  const r = useLoaded(listEmblematic, [])
   const list = r.data ?? []
   if (r.loading || r.error || list.length === 0) return null
   // Ordre fixe (par identifiant) : la fiche du jour ne change pas si le tri de la recherche évolue dans la journée.

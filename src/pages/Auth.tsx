@@ -6,6 +6,7 @@ import { Field, Notice } from '../components/Ui'
 import { useAuth } from '../lib/auth'
 import { supabase } from '../lib/supabase'
 import { backendConfigured } from '../lib/config'
+import { cleanPseudo } from '../lib/greeting'
 
 type Mode = 'signin' | 'signup' | 'forgot'
 
@@ -45,7 +46,7 @@ export function AuthPage() {
       } else if (mode === 'signup') {
         const { data, error } = await supabase.auth.signUp({
           email: email.trim(), password,
-          options: { data: { display_name: name.trim() || undefined }, emailRedirectTo: window.location.origin },
+          options: { data: { display_name: cleanPseudo(name) || undefined, pseudo: cleanPseudo(name) || undefined }, emailRedirectTo: window.location.origin },
         })
         if (error) throw error
         setMsg({ kind: 'info', text: data.session ? t('auth.signedUp') : t('auth.checkEmail') })
@@ -79,7 +80,7 @@ export function AuthPage() {
       )}
       <form className="stack card" onSubmit={submit}>
         {mode === 'signup' && (
-          <Field id="a-name" label={t('auth.name')}><input id="a-name" autoComplete="name" maxLength={80} value={name} onChange={(e) => setName(e.target.value)} /></Field>
+          <Field id="a-name" label={t('auth.name')}><input id="a-name" autoComplete="nickname" maxLength={30} value={name} onChange={(e) => setName(e.target.value)} /></Field>
         )}
         <Field id="a-email" label={t('auth.email')}>
           <input id="a-email" type="email" required autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} />

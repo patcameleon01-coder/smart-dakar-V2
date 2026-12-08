@@ -122,6 +122,7 @@ export const CATEGORY_SEED: CategorySeed[] = [
     children: [
       { slug: 'mosquees', fr: 'Mosquées', en: 'Mosques' },
       { slug: 'eglises', fr: 'Églises, cathédrales et paroisses', en: 'Churches, cathedrals & parishes' },
+      { slug: 'cimetieres', fr: 'Cimetières (musulmans, chrétiens, municipaux)', en: 'Cemeteries (Muslim, Christian, municipal)' },
       { slug: 'autres-lieux-de-culte', fr: 'Autres lieux de culte', en: 'Other places of worship' },
     ],
   },

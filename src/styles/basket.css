@@ -312,3 +312,7 @@ section > h2::before { display: none; }
 .me-grid { display: grid; grid-template-columns: auto 1fr; gap: .35rem 1rem; margin: 0; }
 .me-grid dt { color: var(--muted, #5b6470); font-size: .9rem; }
 .me-grid dd { margin: 0; font-weight: 600; display: flex; align-items: center; gap: .4rem; flex-wrap: wrap; }
+
+.home-greet { margin: 0; font-size: 1.05rem; line-height: 1.4; color: var(--ink); }
+.home-greet strong { font-weight: 700; }
+.home-greet span { color: var(--ink-2); }

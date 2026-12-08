@@ -1,1 +1,60 @@
-{"me": {"title": "My space", "status": "Status", "nationality": "Nationality", "quarter": "Neighbourhood", "addQuarter": "Add my neighbourhood", "homeTime": "Time – {{country}}", "rate": "Today's rate", "fixedParity": "official fixed parity", "rateSource": "Indicative rate, updated daily (ExchangeRate-API). Prices shown stay in CFA francs.", "yourQuarter": "Your neighbourhood (optional)", "quarterHint": "E.g. Ouest Foire, Liberté 6, Grand Médine…", "statusLabel": {"native": "Senegalese national", "student": "Student", "resident": "Foreign resident", "tourist": "Tourist / visitor", "entrepreneur": "Entrepreneur / investor"}}}
+{
+  "me": {
+    "title": "My space",
+    "status": "Status",
+    "nationality": "Nationality",
+    "quarter": "Neighbourhood",
+    "addQuarter": "Add my neighbourhood",
+    "homeTime": "Time – {{country}}",
+    "rate": "Today's rate",
+    "fixedParity": "official fixed parity",
+    "rateSource": "Indicative rate, updated daily (ExchangeRate-API). Prices shown stay in CFA francs.",
+    "yourQuarter": "Your neighbourhood (optional)",
+    "quarterHint": "E.g. Ouest Foire, Liberté 6, Grand Médine…",
+    "statusLabel": {
+      "native": "Senegalese national",
+      "student": "Student",
+      "resident": "Foreign resident",
+      "tourist": "Tourist / visitor",
+      "entrepreneur": "Entrepreneur / investor"
+    }
+  },
+  "greet": {
+    "morning": "Good morning",
+    "afternoon": "Good afternoon",
+    "evening": "Good evening",
+    "ask": {
+      "morning": [
+        "Where would you like to go this morning?",
+        "What will you explore this morning to start the day?"
+      ],
+      "afternoon": [
+        "A restaurant or a place to relax?",
+        "A lunch break or a stroll this afternoon?"
+      ],
+      "evening": [
+        "A good table or an outing tonight?",
+        "Fancy a sunset walk or a dinner?"
+      ]
+    },
+    "pseudo": "Nickname (optional)",
+    "pseudoHint": "The name used to greet you. 30 characters max.",
+    "pseudoSave": "Save nickname",
+    "pseudoSaved": "Nickname saved.",
+    "pseudoError": "The nickname could not be saved. Please try again."
+  },
+  "near": {
+    "fromQuarter": "Around your neighbourhood: {{q}}. Places open now come first."
+  },
+  "weekend": {
+    "title": "Ideas for this weekend",
+    "rain": "Rainy weather: outings under cover.",
+    "hot": "It is hot ({{t}} °C): beaches, parks and cool spots.",
+    "mild": "Great weather to explore the city.",
+    "noWeather": "Outings to enjoy the weekend.",
+    "more": "Other ideas",
+    "like": "I like these",
+    "thanks": "Thank you! Enjoy your weekend discoveries.",
+    "verify": "Check opening hours and access before you go."
+  }
+}

@@ -295,7 +295,7 @@
     "signup": "Create an account",
     "forgot": "Forgot password",
     "optional": "An account is optional: the directory stays open to everyone.",
-    "name": "Display name (optional)",
+    "name": "Nickname (optional)",
     "email": "Email address",
     "password": "Password",
     "passwordHint": "10 characters minimum, avoid common passwords.",

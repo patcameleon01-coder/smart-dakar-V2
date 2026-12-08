@@ -77,8 +77,13 @@ export function placeLine(e: { neighborhood?: string | null; commune?: string | 
  * renvoie la recherche sans le quartier et le nom du quartier, pour filtrer par position plutôt que par texte.
  * Seuls les noms d'au moins 5 lettres sont reconnus, le plus long d'abord.
  */
+/** Minuscules, sans accents ni ponctuation : pour comparer des noms de lieux. */
+export function foldText(v: string): string {
+  return v.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, ' ').trim()
+}
+
 export function splitQuartier(q: string, names: string[]): { q: string; quartier: string | null } {
-  const fold = (v: string) => v.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, ' ').trim()
+  const fold = foldText
   const fq = fold(q)
   if (!fq) return { q, quartier: null }
   const cands = [...new Set(names)].filter((n) => fold(n).length >= 5).sort((a, b) => fold(b).length - fold(a).length)
