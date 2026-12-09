@@ -9,7 +9,7 @@ export default defineConfig({
   plugins: [
     react(),
     VitePWA({
-      registerType: 'prompt',
+      registerType: 'autoUpdate',
       includeAssets: ['icons/favicon.svg'],
       manifest: {
         name: 'Smart Dakar',
@@ -28,7 +28,10 @@ export default defineConfig({
         ],
       },
       workbox: {
-        clientsClaim: true, // la première installation prend la main tout de suite ; les mises à jour attendent le bandeau
+        // La nouvelle version prend la main dès qu'elle est téléchargée (y compris sur les téléphones restés sur une ancienne version) ;
+        // la page se recharge alors d'elle-même, sauf pendant une saisie (voir lib/swRegister.ts).
+        skipWaiting: true,
+        clientsClaim: true,
         cleanupOutdatedCaches: true,
         navigateFallback: '/index.html',
         globPatterns: ['**/*.{js,css,html,svg,png,woff2}'],
