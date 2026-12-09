@@ -1,0 +1,128 @@
+/* ===== Smart Dakar : identité « Teranga » (déc. 2026) =====
+   Blanc net, vert du drapeau pour l'action, jaune et rouge en touches. Rassurant et très lisible.
+   Chargé en dernier : il redéfinit les jetons et l'habillage, jamais la structure. */
+
+:root {
+  --flag-green: #00853f; --flag-yellow: #fdef42; --flag-red: #e31b23;
+  --flag: linear-gradient(90deg, var(--flag-green) 0 33.3%, var(--flag-yellow) 33.3% 66.6%, var(--flag-red) 66.6%);
+  --vert: #00853f;          /* action principale */
+  --vert-deep: #00632f;     /* texte vert sur blanc (contraste AA) */
+  --vert-tint: #e8f4ec;
+  --jaune: #fdef42;
+  --jaune-tint: #fefbd8;
+  --jaune-ink: #6b5f00;
+  --rouge: #c4161d;
+  --rouge-tint: #fde8e8;
+
+  --green: var(--vert); --green-ink: var(--vert-deep); --green-deep: var(--vert-deep);
+  --mint: var(--vert-tint);
+  --yellow: var(--jaune); --yellow-ink: var(--jaune-ink);
+  --red: var(--rouge); --ok: var(--vert-deep);
+  --bg: #ffffff; --surface: #ffffff; --surface-2: #f4f7f5;
+  --ink: #12261b; --ink-2: #4d6457; --muted-ink: #4d6457;
+  --line: #dfe7e2; --focus: var(--vert);
+  --radius: 16px; --radius-sm: 12px;
+  --shadow: 0 1px 2px rgb(18 38 27 / .05);
+  --shadow-lift: 0 6px 18px -8px rgb(18 38 27 / .18);
+  --font: 'Figtree Variable', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --display: 'Bricolage Grotesque Variable', 'Figtree Variable', system-ui, sans-serif;
+}
+:root[data-theme='dark'] {
+  --vert: #4cc47f; --vert-deep: #6fd398; --vert-tint: #163324;
+  --jaune-tint: #2e2c12; --jaune-ink: #f3e55a; --rouge: #ff7a72; --rouge-tint: #3a1a1a;
+  --green: var(--vert); --green-ink: var(--vert-deep); --green-deep: #2f8f5a;
+  --mint: var(--vert-tint); --yellow: var(--jaune); --yellow-ink: var(--jaune-ink); --red: var(--rouge); --ok: var(--vert-deep);
+  --bg: #0d1511; --surface: #15201a; --surface-2: #1c2a22;
+  --ink: #eef4f0; --ink-2: #a8bdb0; --muted-ink: #a8bdb0; --line: #263a2f; --focus: var(--jaune);
+  --shadow: 0 1px 2px rgb(0 0 0 / .4); --shadow-lift: 0 10px 24px -10px rgb(0 0 0 / .7);
+}
+
+/* Liserés aux couleurs du drapeau */
+.topbar::after, .detail-hero::after, .photo-hero::after { background: var(--flag); }
+.tri-stripe i:nth-child(1) { background: var(--flag-green); } .tri-stripe i:nth-child(2) { background: var(--flag-yellow); } .tri-stripe i:nth-child(3) { background: var(--flag-red); }
+
+/* Typographie */
+body { font-family: var(--font); font-size: 16px; line-height: 1.55; background: var(--bg); color: var(--ink); }
+h1, h2, h3, .brand, .promo-title, .tile-name, .section-head h2 { font-family: var(--display); }
+h1 { font-size: clamp(1.7rem, 1.3rem + 1.8vw, 2.25rem); font-weight: 700; letter-spacing: -.025em; line-height: 1.08; text-wrap: balance; }
+h2 { font-size: 1.25rem; font-weight: 650; letter-spacing: -.015em; text-wrap: balance; }
+h3 { font-weight: 650; letter-spacing: -.01em; }
+.muted { color: var(--ink-2); }
+a { color: var(--green-ink); text-underline-offset: 3px; }
+
+/* En-tête blanc */
+.topbar { background: color-mix(in srgb, var(--bg) 96%, transparent); backdrop-filter: saturate(1.3) blur(10px); -webkit-backdrop-filter: saturate(1.3) blur(10px); border-bottom: 1px solid var(--line); }
+.brand { font-family: var(--display); font-weight: 750; letter-spacing: -.02em; color: var(--ink); }
+
+/* Boutons : vert plein */
+.btn { border-radius: 12px; border-color: var(--line); font-weight: 650; }
+.btn:hover { border-color: var(--vert); }
+.btn.primary { background: var(--vert); border-color: var(--vert); color: #fff; box-shadow: none; }
+.btn.primary:hover { background: var(--vert-deep); border-color: var(--vert-deep); }
+:root[data-theme='dark'] .btn.primary { color: #06210f; }
+:root[data-theme='dark'] .btn.primary:hover { background: #7fdca6; border-color: #7fdca6; }
+.btn.danger { border-color: var(--red); color: var(--red); }
+.chips .btn[aria-current='true'], .chips .btn[aria-pressed='true'], .tabs .btn.primary, .seg button.on { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+input:focus, select:focus, textarea:focus { border-color: var(--vert); box-shadow: 0 0 0 3px color-mix(in srgb, var(--vert) 22%, transparent); }
+
+/* Cartes : blanches, bordure fine */
+.card, .item, .tile, .cat { background: var(--surface); box-shadow: var(--shadow); border: 1px solid var(--line); }
+a.item:hover, .item:hover, .tile:hover { box-shadow: var(--shadow-lift); border-color: color-mix(in srgb, var(--vert) 35%, var(--line)); }
+.item .title > svg, .item .title > .orgmark { background: var(--vert-tint); color: var(--vert-deep); }
+.badge.ok { background: var(--vert-tint); color: var(--vert-deep); }
+.badge.bad { background: var(--rouge-tint); color: var(--rouge); }
+.badge.warn { background: var(--jaune-tint); color: var(--jaune-ink); }
+.section-head a { color: var(--vert-deep); }
+
+/* Accueil */
+.home-hello strong svg { color: var(--vert); }
+.meta-chip { background: var(--surface-2); border: 1px solid var(--line); box-shadow: none; }
+.meta-chip svg { color: var(--vert); }
+.search-pill input { background: var(--surface-2); border: 1px solid var(--line); box-shadow: none; }
+
+/* Bandeau « découverte du jour » : vert du drapeau, touche jaune */
+.promo { background: var(--flag-green); border-radius: 20px; box-shadow: none; }
+:root[data-theme='dark'] .promo { background: #0f5a31; }
+.promo::before { border-color: rgb(255 255 255 / .1); }
+.promo-kicker { color: var(--flag-yellow); letter-spacing: .08em; }
+.promo-title { font-size: 1.3rem; letter-spacing: -.015em; color: #fff; }
+.promo-btn { background: var(--flag-yellow); border-color: var(--flag-yellow); color: #12261b; }
+.promo-btn:hover { background: #fff6a0; border-color: #fff6a0; }
+.hero { background: var(--flag-green); }
+.hero .btn.primary { background: var(--flag-yellow); border-color: var(--flag-yellow); color: #12261b; }
+
+/* Catégories : vert, jaune, rouge en alternance */
+.cat-pill:nth-child(n) .cat-pill-ico { background: var(--vert-tint); color: var(--vert-deep); border: 0; }
+.cat-pill:nth-child(3n+2) .cat-pill-ico { background: var(--jaune-tint); color: var(--jaune-ink); }
+.cat-pill:nth-child(3n) .cat-pill-ico { background: var(--rouge-tint); color: var(--rouge); }
+.cat svg { color: var(--vert); }
+
+/* Tuiles « près de vous » */
+.tile-media { background: var(--surface-2); color: var(--vert); }
+.tile-go { background: var(--vert); }
+:root[data-theme='dark'] .tile-go { color: #06210f; }
+
+/* Fiche lieu */
+.detail-hero { background: var(--surface-2); }
+.mission { background: var(--jaune-tint); }
+.hero-add { color: var(--vert-deep); }
+.flag-hero.is-pharmacy { background: var(--surface-2); }
+
+/* Navigation basse */
+.bottomnav { box-shadow: none; border-top: 1px solid var(--line); }
+.bottomnav a[aria-current='page'] { color: var(--vert-deep); font-weight: 700; }
+.nav-bubble { background: var(--vert); box-shadow: 0 0 0 5px var(--bg); }
+:root[data-theme='dark'] .nav-bubble { color: #06210f; }
+@media (min-width: 860px) { .bottomnav a[aria-current='page'] { background: var(--vert-tint); } }
+
+/* Carte, démarrage, divers */
+.marker-cluster div { background: var(--vert); }
+.splash { background: radial-gradient(80% 50% at 50% 35%, color-mix(in srgb, var(--vert) 12%, transparent), transparent 70%); }
+.splash-bar i { background: var(--flag); }
+.trip-plan.is-best { border-left-color: var(--vert); }
+::selection { background: color-mix(in srgb, var(--jaune) 60%, transparent); }
+:root[data-theme='dark'] .sos { color: var(--red); border-color: var(--red); }
+
+@media (prefers-reduced-motion: reduce) {
+  .btn:active, .cat-pill:active, .tile:active { transform: none; }
+}
