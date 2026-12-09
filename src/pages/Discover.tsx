@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { DailyDiscovery } from '../components/DailyDiscovery'
@@ -21,6 +22,8 @@ export function DiscoverPage() {
   const { label } = useCategoryLabel()
   const featured = useLoaded(listShowcase, [])
   const emblematic = useLoaded(listEmblematic, [])
+  const [all, setAll] = useState(false)
+  const must = [...(emblematic.data ?? [])].sort((a, b) => a.name.localeCompare(b.name, 'fr'))
   const tourism = CATEGORY_SEED.find((c) => c.slug === 'tourisme')?.children ?? []
   const themes = ORDER.map((s) => tourism.find((c) => c.slug === s)).filter((c): c is NonNullable<typeof c> => !!c)
 
@@ -56,12 +59,15 @@ export function DiscoverPage() {
 
       <WeekendIdeas />
 
-      {emblematic.data && emblematic.data.length > 0 && (
+      {must.length > 0 && (
         <section aria-labelledby="h-disc-all" className="stack">
-          <h2 id="h-disc-all">{en ? 'Must-see places of Dakar' : 'Les incontournables de Dakar'}</h2>
+          <h2 id="h-disc-all">{en ? 'Must-see places of Dakar' : 'Les incontournables de Dakar'} ({must.length})</h2>
           <ul className="list">
-            {emblematic.data.slice(0, 12).map((e) => <EstablishmentCard key={e.id} e={e} categoryLabel={label(e.category_slug)} />)}
+            {(all ? must : must.slice(0, 12)).map((e) => <EstablishmentCard key={e.id} e={e} categoryLabel={label(e.category_slug)} />)}
           </ul>
+          {!all && must.length > 12 && (
+            <button className="btn" onClick={() => setAll(true)}>{en ? `Show all ${must.length} places` : `Voir les ${must.length} lieux`}</button>
+          )}
         </section>
       )}
 
