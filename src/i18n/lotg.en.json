@@ -44,7 +44,7 @@
     "pseudoError": "The nickname could not be saved. Please try again."
   },
   "near": {
-    "fromQuarter": "Around your neighbourhood: {{q}}. Places open now come first."
+    "fromQuarter": "Around your neighbourhood: {{q}}. The closest places come first."
   },
   "weekend": {
     "title": "Ideas for this weekend",

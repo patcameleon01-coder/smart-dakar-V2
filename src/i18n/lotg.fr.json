@@ -44,7 +44,7 @@
     "pseudoError": "Le pseudo n'a pas pu être enregistré. Réessayez."
   },
   "near": {
-    "fromQuarter": "Autour de votre quartier : {{q}}. Les lieux ouverts maintenant passent en premier."
+    "fromQuarter": "Autour de votre quartier : {{q}}. Les lieux les plus proches passent en premier."
   },
   "weekend": {
     "title": "Idées pour ce week-end",
