@@ -60,5 +60,10 @@
   "reflexes": {
     "title": "Bons réflexes avant de partir",
     "note": "Conseils établis uniquement à partir des informations de cette fiche. Horaires et conditions peuvent changer : vérifiez avant de vous déplacer."
+  },
+  "swUpdate": {
+    "ready": "Une nouvelle version de Smart Dakar est disponible.",
+    "apply": "Mettre à jour",
+    "later": "Plus tard"
   }
 }

@@ -60,5 +60,10 @@
   "reflexes": {
     "title": "Good habits before you go",
     "note": "Tips based only on the information in this listing. Hours and conditions can change: check before you go."
+  },
+  "swUpdate": {
+    "ready": "A new version of Smart Dakar is available.",
+    "apply": "Update",
+    "later": "Later"
   }
 }

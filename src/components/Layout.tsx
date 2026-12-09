@@ -9,6 +9,8 @@ import { useOnline } from '../lib/hooks'
 import { useAuth } from '../lib/auth'
 import { config, backendConfigured } from '../lib/config'
 
+import { UpdateBanner } from './UpdateBanner'
+
 export function Layout() {
   const { t } = useTranslation()
   const online = useOnline()
@@ -36,6 +38,7 @@ export function Layout() {
       </header>
       {!online && <div className="banner warn" role="status" style={{ margin: '0.5rem 1rem 0' }}><Icon name="wifi_off" size={16} /> {t('state.offline')}</div>}
       {!backendConfigured && config.demoData && <div className="banner demo" role="status" style={{ margin: '0.5rem 1rem 0' }}>{t('state.demoBanner')}</div>}
+      <UpdateBanner />
       <main id="main" className="main"><Outlet /></main>
       {showFab && (
         <aside aria-label={t('emergency.fab')}><Link to="/urgences" className="fab-sos" aria-label={t('emergency.fab')} onClick={() => { try { navigator.vibrate?.(12) } catch { /* retour haptique facultatif */ } }}>
