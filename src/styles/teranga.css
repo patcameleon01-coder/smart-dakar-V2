@@ -128,5 +128,5 @@ a.item:hover, .item:hover, .tile:hover { box-shadow: var(--shadow-lift); border-
 }
 
 /* Bandeau de mise à jour de l'appli */
-.banner.update { display: flex; align-items: center; gap: .6rem; flex-wrap: wrap; margin: .5rem 1rem 0; padding: .6rem .9rem; border-radius: 12px; background: var(--vert-tint); color: var(--vert-deep); border: 1px solid color-mix(in srgb, var(--vert) 30%, transparent); font-weight: 600; }
+.banner.update { max-width: calc(1040px - 48px); margin-inline: auto !important; display: flex; align-items: center; gap: .6rem; flex-wrap: wrap; margin: .5rem 1rem 0; padding: .6rem .9rem; border-radius: 12px; background: var(--vert-tint); color: var(--vert-deep); border: 1px solid color-mix(in srgb, var(--vert) 30%, transparent); font-weight: 600; }
 .banner.update span { flex: 1; min-width: 12rem; }

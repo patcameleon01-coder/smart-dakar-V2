@@ -28,6 +28,7 @@ export default defineConfig({
         ],
       },
       workbox: {
+        clientsClaim: true, // la première installation prend la main tout de suite ; les mises à jour attendent le bandeau
         cleanupOutdatedCaches: true,
         navigateFallback: '/index.html',
         globPatterns: ['**/*.{js,css,html,svg,png,woff2}'],

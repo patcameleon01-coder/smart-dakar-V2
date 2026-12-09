@@ -25,5 +25,11 @@ export function onUpdateReady(l: Listener): () => void {
   return () => { listeners.delete(l) }
 }
 
-export function applyUpdate() { void update?.(true) }
+export function applyUpdate() {
+  // Page pas encore contrôlée par le service worker (toute première visite) : un simple rechargement suffit.
+  if (!navigator.serviceWorker.controller) { window.location.reload(); return }
+  void update?.(true)
+  // Filet de sécurité : si la nouvelle version n'a pas pris la main au bout de 4 s, on recharge.
+  window.setTimeout(() => window.location.reload(), 4000)
+}
 export function dismissUpdate() { ready = false; listeners.forEach((l) => l(false)) }
