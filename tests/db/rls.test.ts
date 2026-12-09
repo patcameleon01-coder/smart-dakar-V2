@@ -73,6 +73,24 @@ describe('protection des champs de vérification', () => {
       db.query(`update establishments set verification = 'verified' where id = $1`, [publishedId]))).rejects.toThrow()
   })
 
+  it("un propriétaire ne peut pas se mettre en avant ni s'attribuer un badge de confiance", async () => {
+    for (const sql of [
+      `update establishments set emblematic = true where id = $1`,
+      `update establishments set featured_rank = 1 where id = $1`,
+      `update establishments set featured_image = 'https://example.test/x.jpg' where id = $1`,
+      `update establishments set trust = 'verified' where id = $1`,
+      `update establishments set payment_hold = true where id = $1`,
+      `update establishments set hours_source = 'reglementaire' where id = $1`,
+    ]) {
+      await expect(as(db, { role: 'authenticated', uid: alice }, () => db.query(sql, [publishedId]))).rejects.toThrow()
+    }
+    const r = await as(db, { role: 'authenticated', uid: bob }, () =>
+      db.query<{ emblematic: boolean; featured_rank: number | null; trust: string | null }>(
+        `insert into establishments (slug, name, category_id, emblematic, featured_rank, trust)
+         values ('bob-emb', 'Bob emblématique', $1, true, 1, 'verified') returning emblematic, featured_rank, trust`, [catId]))
+    expect(r.rows[0]).toEqual({ emblematic: false, featured_rank: null, trust: 'community' })
+  })
+
   it('une modification de contenu par le propriétaire annule une vérification existante', async () => {
     const src = await db.query<{ id: string }>(`insert into sources (name, trust_level) values ('Source test', 4) returning id`)
     await as(db, { role: 'authenticated', uid: mod }, () =>
