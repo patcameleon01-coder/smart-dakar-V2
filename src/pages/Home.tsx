@@ -36,7 +36,7 @@ function Personal() {
         <aside className="card stack" aria-label={t('personal.discover')}>
           <p>{t(msg)}</p>
           <div className="row">
-            <button className="btn primary" onClick={() => setOpen(false)}>{t('personal.discover')}</button>
+            <Link className="btn primary" to="/decouvrir">{t('personal.discover')}</Link>
             <button className="btn" onClick={() => setOpen(false)}>{t('personal.close')}</button>
           </div>
         </aside>

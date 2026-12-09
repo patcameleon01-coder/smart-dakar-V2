@@ -21,6 +21,7 @@ import { EmergencyPage } from './pages/Emergency'
 const FavoritesPage = lazy(() => import('./pages/Favorites').then((x) => ({ default: x.FavoritesPage })))
 const TransportPage = lazy(() => import('./pages/Transport').then((x) => ({ default: x.TransportPage })))
 const LinesPage = lazy(() => import('./pages/Lines').then((x) => ({ default: x.LinesPage })))
+const DiscoverPage = lazy(() => import('./pages/Discover').then((x) => ({ default: x.DiscoverPage })))
 const GuidesPage = lazy(() => import('./pages/Guides').then((x) => ({ default: x.GuidesPage })))
 const GuidePage = lazy(() => import('./pages/Guides').then((x) => ({ default: x.GuidePage })))
 const TipsPage = lazy(() => import('./pages/Tips').then((x) => ({ default: x.TipsPage })))
@@ -75,6 +76,7 @@ export default function App() {
                   <Route path="favoris" element={<FavoritesPage />} />
                   <Route path="transports" element={<TransportPage />} />
                   <Route path="lignes" element={<LinesPage />} />
+                  <Route path="decouvrir" element={<DiscoverPage />} />
                   <Route path="guides" element={<GuidesPage />} />
                   <Route path="guides/:profile" element={<GuidePage />} />
                   <Route path="conseils" element={<TipsPage />} />
