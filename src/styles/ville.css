@@ -69,7 +69,7 @@ h3 { font-weight: 650; letter-spacing: -.01em; }
 a { color: var(--green-ink); text-underline-offset: 3px; }
 
 /* En-tête : sable translucide, marque en latérite */
-.topbar { background: color-mix(in srgb, var(--bg) 86%, transparent); backdrop-filter: saturate(1.3) blur(10px); -webkit-backdrop-filter: saturate(1.3) blur(10px); }
+.topbar { background: color-mix(in srgb, var(--bg) 96%, transparent); backdrop-filter: saturate(1.3) blur(10px); -webkit-backdrop-filter: saturate(1.3) blur(10px); }
 .brand { font-family: var(--display); font-weight: 750; letter-spacing: -.02em; color: var(--laterite-deep); }
 :root[data-theme='dark'] .brand { color: var(--ink); }
 
@@ -164,3 +164,6 @@ a.item:hover, .item:hover, .tile:hover { box-shadow: var(--shadow-lift); }
 @media (prefers-reduced-motion: reduce) {
   .btn:active, .cat-pill:active, .tile:active { transform: none; }
 }
+
+/* SOS lisible en mode nuit (fond transparent) */
+:root[data-theme='dark'] .sos { color: var(--red); border-color: var(--red); }
