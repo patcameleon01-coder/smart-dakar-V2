@@ -9,10 +9,10 @@ import '@fontsource-variable/figtree'
 import './styles/teranga.css'
 import { applyTheme, getTheme } from './lib/theme'
 import App from './App'
-import { setupAutoUpdate } from './lib/swUpdate'
+import { startServiceWorker } from './lib/swRegister'
 
 applyTheme(getTheme())
-setupAutoUpdate()
+startServiceWorker()
 window.matchMedia?.('(prefers-color-scheme: dark)').addEventListener?.('change', () => applyTheme(getTheme()))
 
 createRoot(document.getElementById('root')!).render(
