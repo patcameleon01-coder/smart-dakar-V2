@@ -193,3 +193,9 @@ input:focus, select:focus, textarea:focus { border-color: var(--green); box-shad
   .showcase-nav { display: flex; justify-content: flex-end; gap: .4rem; margin-top: -.4rem; }
 }
 @media (prefers-reduced-motion: reduce) { .showcase-card img { transition: none; } }
+
+/* Vignettes illustrées (Mobilité et transports, accueil) */
+.cat-photo { position: relative; padding: 0; overflow: hidden; justify-content: flex-end; gap: 0; }
+.cat-photo img { display: block; width: 100%; height: 92px; object-fit: cover; background: var(--surface-2); }
+.cat-photo > span { padding: .55rem .75rem .2rem; }
+.cat-photo .cat-credit { padding: 0 .75rem .5rem; font-size: .62rem; font-weight: 400; color: var(--ink-2); line-height: 1.2; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

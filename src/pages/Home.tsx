@@ -13,6 +13,7 @@ import { listShowcase, listTips } from '../lib/api'
 import { Showcase } from '../components/Showcase'
 import { formatClock } from '../lib/format'
 import { useLoaded, useNow } from '../lib/hooks'
+import { DEFAULT_MOBILITY_TILES, listMobilityTiles } from '../lib/homeTiles'
 import { usePosition } from '../lib/position'
 import { fetchWeather, weatherKey, type Weather } from '../lib/weather'
 import { config } from '../lib/config'
@@ -87,6 +88,7 @@ export function Home() {
   const { label } = useCategoryLabel()
   const featured = useLoaded(listShowcase, [])
   const tips = useLoaded(listTips, [])
+  const mobility = useLoaded(listMobilityTiles, [])
   const home = useHomePoint()
   // Ouvert d'abord, puis du plus proche au plus éloigné de chez l'utilisateur (GPS, sinon son quartier).
   const nearby = useLoaded(
@@ -163,9 +165,16 @@ export function Home() {
       <section aria-labelledby="h-mob" className="stack">
         <div className="section-head"><h2 id="h-mob">{t('home.mobility')}</h2><Link to="/lignes">{t('ui.lines')} ›</Link></div>
         <div className="grid-cats">
-          {['ter', 'brt', 'dakar-dem-dikk', 'aftu'].map((s) => (
-            <Link key={s} className="cat" to={s === 'aftu' ? '/lignes' : `/categorie/${s}`}><Icon name="bus" size={24} /><span>{label(s) ?? s}</span></Link>
-          ))}
+          {(mobility.data ?? (mobility.loading ? [] : DEFAULT_MOBILITY_TILES)).map((m) => {
+            const name = (i18n.language === 'en' && m.label_en) || m.label_fr
+            return (
+              <Link key={m.id} className="cat cat-photo" to={m.href}>
+                <img src={m.image_url} alt="" loading="lazy" decoding="async" width={330} height={220} title={m.image_credit ?? undefined} />
+                <span>{name}</span>
+                {m.image_credit && <small className="cat-credit">{m.image_credit}</small>}
+              </Link>
+            )
+          })}
         </div>
         <Link to="/transports" className="btn">{t('home.mobilityMore')}</Link>
       </section>
