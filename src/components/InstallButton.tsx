@@ -27,7 +27,7 @@ export function InstallButton({ compact = false }: { compact?: boolean }) {
   return (
     <div className="stack">
       <button className={`btn ${compact ? 'small' : 'primary'}`} onClick={() => void onClick()} aria-expanded={help}>
-        <Icon name="phone" size={18} />{t('install.cta')}
+        <Icon name="download" size={18} />{t('install.cta')}
       </button>
       {note && <div className="banner" role="status">{note}</div>}
       {help && <div className="banner" role="status"><strong>{t('install.howTitle')}</strong><p>{steps}</p></div>}
