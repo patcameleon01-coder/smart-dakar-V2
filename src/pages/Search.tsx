@@ -1,5 +1,5 @@
 import { splitQuartier } from '../lib/format'
-import { useHomePoint } from '../lib/homePoint'
+import { useHomePointState } from '../lib/homePoint'
 import { hasPlaces, useCategoryCounts } from '../lib/categoryCounts'
 import { useEffect, useMemo, useState } from 'react'
 import { Link, Navigate, useParams, useSearchParams } from 'react-router-dom'
@@ -28,21 +28,22 @@ export function SearchPage() {
   const radius = Number(sp.get('radius') ?? '') || undefined
   const maxPrice = Number(sp.get('price') ?? '') || undefined
   const onlyOpen = sp.get('ouvert') === '1'
-  const home = useHomePoint()
+  const { home, pending: homePending } = useHomePointState()
   const neighborhood = sp.get('quartier') ?? ''
   const dnb = useDebounced(neighborhood)
   const dq = useDebounced(q)
 
   const [page, setPage] = useState(0)
   const [acc, setAcc] = useState<OpenResult[]>([])
-  const key = JSON.stringify([dq, category, commune, dnb, radius, maxPrice, onlyOpen, home?.lat, home?.lng])
+  const key = JSON.stringify([dq, category, commune, dnb, radius, maxPrice, onlyOpen, home?.lat, home?.lng, homePending])
   useEffect(() => { setPage(0); setAcc([]) }, [key])
 
   const quartiers = useLoaded(listQuartiers, [])
   // « pharmacie Ouest Foire » : le quartier tapé dans la recherche sert de filtre géographique.
   const split = useMemo(() => (dnb ? { q: dq, quartier: null } : splitQuartier(dq, (quartiers.data ?? []).map((x) => x.name))), [dq, dnb, quartiers.data])
   const res = useLoaded(
-    () => searchWithOpen({ q: split.q, category, commune, neighborhood: dnb || split.quartier || '', radiusM: radius, maxPrice, onlyOpen, lat: home?.lat, lng: home?.lng, page, pageSize: PAGE }),
+    // Tant que le point « chez moi » se calcule, on attend : sinon la première liste arrive sans tri par distance.
+    () => homePending ? new Promise<never>(() => undefined) : searchWithOpen({ q: split.q, category, commune, neighborhood: dnb || split.quartier || '', radiusM: radius, maxPrice, onlyOpen, lat: home?.lat, lng: home?.lng, page, pageSize: PAGE }),
     [key, page, split.quartier],
   )
   const rows = useMemo(() => {
