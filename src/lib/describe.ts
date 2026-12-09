@@ -1,7 +1,7 @@
 // Les fiches importées portent une note technique d'import (« Donnée OpenStreetMap n123… »).
 // On ne la montre pas comme description : on en tire la référence de source et on affiche une phrase lisible.
 
-export interface OsmRef { type: 'node' | 'way'; id: string; url: string }
+export interface OsmRef { type: 'node' | 'way' | 'relation'; id: string; url: string }
 
 const NOTE = /^Donnée OpenStreetMap\b/i
 
@@ -10,8 +10,15 @@ export function isImportNote(text: string | null | undefined): boolean {
 }
 
 export function osmRef(text: string | null | undefined): OsmRef | null {
-  const m = /OpenStreetMap ([nw])(\d+)/.exec(text ?? '')
+  const m = /OpenStreetMap ([nwa])(\d+)/.exec(text ?? '')
   if (!m) return null
+  if (m[1] === 'a') {
+    // Identifiant de surface (osmium) : pair = chemin (id / 2), impair = relation ((id - 1) / 2).
+    const n = BigInt(m[2])
+    const type = n % 2n === 0n ? 'way' : 'relation'
+    const id = (type === 'way' ? n / 2n : (n - 1n) / 2n).toString()
+    return { type, id, url: `https://www.openstreetmap.org/${type}/${id}` }
+  }
   const type = m[1] === 'n' ? 'node' : 'way'
   return { type, id: m[2], url: `https://www.openstreetmap.org/${type}/${m[2]}` }
 }

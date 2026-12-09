@@ -12,6 +12,9 @@ describe('description des fiches importées', () => {
   it('extrait la référence OpenStreetMap', () => {
     expect(osmRef(note)).toEqual({ type: 'node', id: '4075391722', url: 'https://www.openstreetmap.org/node/4075391722' })
     expect(osmRef('Donnée OpenStreetMap w191634699 — non vérifiée')?.type).toBe('way')
+    // identifiants de surface osmium : pair = chemin, impair = relation
+    expect(osmRef('Donnée OpenStreetMap a1006156060 — non vérifiée')).toEqual({ type: 'way', id: '503078030', url: 'https://www.openstreetmap.org/way/503078030' })
+    expect(osmRef('Donnée OpenStreetMap a784584567 — non vérifiée')?.type).toBe('relation')
     expect(osmRef('rien')).toBeNull()
   })
   it('construit une phrase avec les seules données de la fiche, sans répéter le quartier', () => {
