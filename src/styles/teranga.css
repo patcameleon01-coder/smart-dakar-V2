@@ -130,3 +130,14 @@ a.item:hover, .item:hover, .tile:hover { box-shadow: var(--shadow-lift); border-
 /* Bandeau de mise à jour de l'appli */
 .banner.update { box-sizing: border-box; width: min(992px, calc(100% - 2rem)); margin-inline: auto !important; display: flex; align-items: center; gap: .6rem; flex-wrap: wrap; margin: .5rem 1rem 0; padding: .6rem .9rem; border-radius: 12px; background: var(--vert-tint); color: var(--vert-deep); border: 1px solid color-mix(in srgb, var(--vert) 30%, transparent); font-weight: 600; }
 .banner.update span { flex: 1; min-width: 12rem; }
+
+/* Accueil : invitation à créer un compte (visiteurs) */
+.join-cta { display: flex; gap: 1rem; align-items: flex-start; padding: 1.25rem; border-radius: var(--radius); background: var(--vert-tint); border: 1px solid color-mix(in srgb, var(--vert) 25%, transparent); }
+.join-cta h2 { margin: 0; }
+.join-cta p { margin: 0; }
+.join-ico { flex: none; width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; background: var(--vert); color: #fff; }
+:root[data-theme='dark'] .join-ico { color: #06210f; }
+.join-list { list-style: none; margin: 0; padding: 0; display: grid; gap: .45rem; }
+.join-list li { display: flex; gap: .5rem; align-items: center; }
+.join-list svg { flex: none; color: var(--vert-deep); }
+@media (max-width: 480px) { .join-cta { flex-direction: column; } }

@@ -65,5 +65,13 @@
     "ready": "Une nouvelle version de Smart Dakar est disponible.",
     "apply": "Mettre à jour",
     "later": "Plus tard"
+  },
+  "join": {
+    "title": "Créez votre compte Smart Dakar",
+    "lead": "Gratuit, en une minute. La consultation de l'annuaire reste libre sans compte.",
+    "fav": "Retrouvez vos favoris sur tous vos appareils",
+    "contribute": "Ajoutez un lieu, une photo ou des horaires pour aider Dakar",
+    "cta": "Créer mon compte",
+    "signin": "J'ai déjà un compte"
   }
 }

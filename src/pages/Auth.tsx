@@ -24,8 +24,8 @@ export function AuthPage() {
   const { t } = useTranslation()
   const { user } = useAuth()
   const nav = useNavigate()
-  const loc = useLocation() as { state?: { from?: string } }
-  const [mode, setMode] = useState<Mode>('signin')
+  const loc = useLocation() as { state?: { from?: string; mode?: Mode } }
+  const [mode, setMode] = useState<Mode>(loc.state?.mode === 'signup' ? 'signup' : 'signin')
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [name, setName] = useState('')

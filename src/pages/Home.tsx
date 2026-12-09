@@ -4,6 +4,7 @@ import { searchWithOpen } from '../lib/openSearch'
 import { WeekendIdeas } from '../components/WeekendIdeas'
 import { Greeting } from '../components/Greeting'
 import { Link, useNavigate } from 'react-router-dom'
+import { useAuth } from '../lib/auth'
 import { useTranslation } from 'react-i18next'
 import { Icon } from '../components/Icon'
 import { CategoryGrid, useCategoryLabel } from '../components/CategoryGrid'
@@ -83,6 +84,7 @@ function WeatherBox() {
 export function Home() {
   const { t, i18n } = useTranslation()
   const nav = useNavigate()
+  const { user, loading: authLoading } = useAuth()
   const [q, setQ] = useState('')
   const pos = usePosition()
   const { label } = useCategoryLabel()
@@ -188,6 +190,24 @@ export function Home() {
           : <Empty>{t('tips.empty')}</Empty>}
         <Link to="/conseils" className="btn">{t('home.tipsMore')}</Link>
       </section>
+
+      {!user && !authLoading && (
+        <section aria-labelledby="h-join" className="join-cta">
+          <div className="join-ico" aria-hidden="true"><Icon name="user" size={26} /></div>
+          <div className="stack">
+            <h2 id="h-join">{t('join.title')}</h2>
+            <p className="muted">{t('join.lead')}</p>
+            <ul className="join-list">
+              <li><Icon name="heart" size={18} />{t('join.fav')}</li>
+              <li><Icon name="plus" size={18} />{t('join.contribute')}</li>
+            </ul>
+            <div className="row">
+              <Link to="/connexion" state={{ from: '/', mode: 'signup' }} className="btn primary">{t('join.cta')}</Link>
+              <Link to="/connexion" state={{ from: '/' }} className="btn">{t('join.signin')}</Link>
+            </div>
+          </div>
+        </section>
+      )}
     </div>
   )
 }

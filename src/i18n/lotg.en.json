@@ -65,5 +65,13 @@
     "ready": "A new version of Smart Dakar is available.",
     "apply": "Update",
     "later": "Later"
+  },
+  "join": {
+    "title": "Create your Smart Dakar account",
+    "lead": "Free, in one minute. Browsing the directory stays open without an account.",
+    "fav": "Get your favourites on all your devices",
+    "contribute": "Add a place, a photo or opening hours to help Dakar",
+    "cta": "Create my account",
+    "signin": "I already have an account"
   }
 }
