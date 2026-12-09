@@ -101,6 +101,8 @@ export interface EstablishmentDetail {
   category_id: string
   subcategory: string | null
   description_fr: string | null
+  featured_image?: string | null
+  featured_credit?: string | null
   description_en: string | null
   address: string | null
   neighborhood: string | null

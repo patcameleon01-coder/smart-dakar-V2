@@ -169,7 +169,7 @@ export function Detail() {
     return () => { live = false }
   }, [d0?.id])
   const canEdit = !!d0 && !!auth.user && (auth.isStaff || d0.owner_id === auth.user.id)
-  const hasOwnPhoto = !!d0 && (hasAcceptedPhoto(d0.photos ?? []) || !!emblemFor(d0.categories?.slug, d0.name))
+  const hasOwnPhoto = !!d0 && (hasAcceptedPhoto(d0.photos ?? []) || !!emblemFor(d0.categories?.slug, d0.name) || !!d0.featured_image)
   const ext = useExternalPhoto(d0 ? { id: d0.id, name: d0.name, lat: d0.lat, lng: d0.lng, neighborhood: d0.neighborhood, commune: d0.commune } : null, !!d0 && !hasOwnPhoto)
 
   if (res.loading) return <Loading />
@@ -206,7 +206,13 @@ export function Detail() {
   return (
     <article className="stack">
       {res.stale && <StaleNotice savedAt={res.savedAt} />}
-      {hasAcceptedPhoto(photos) ? <PhotoHero photos={photos} name={e.name} /> : emblem ? <FlagHero src={emblem.src} kind={emblem.kind} credit={emblem.credit} name={e.name} /> : ext ? (
+      {hasAcceptedPhoto(photos) ? <PhotoHero photos={photos} name={e.name} /> : emblem ? <FlagHero src={emblem.src} kind={emblem.kind} credit={emblem.credit} name={e.name} /> : e.featured_image ? (
+        <figure className="photo-hero">
+          <img src={e.featured_image} alt={e.name} decoding="async" referrerPolicy="no-referrer" />
+          {e.featured_credit && <figcaption>{e.featured_credit}</figcaption>}
+          <button className="hero-add" onClick={openUpload}><Icon name="plus" size={16} />{t('ui.addPhoto')}</button>
+        </figure>
+      ) : ext ? (
         <figure className="photo-hero">
           <img src={ext.url} alt={e.name} decoding="async" referrerPolicy="no-referrer" />
           <figcaption>{ext.creditUrl ? <a href={ext.creditUrl} target="_blank" rel="noopener noreferrer">{ext.credit}</a> : ext.credit}</figcaption>
