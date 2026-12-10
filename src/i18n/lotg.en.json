@@ -73,5 +73,9 @@
     "contribute": "Add a place, a photo or opening hours to help Dakar",
     "cta": "Create my account",
     "signin": "I already have an account"
+  },
+  "gmaps": {
+    "find": "Number on Google Maps",
+    "hint": "No confirmed number yet for this place: open it on Google Maps to find one."
   }
 }

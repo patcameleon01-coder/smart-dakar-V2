@@ -73,5 +73,9 @@
     "contribute": "Ajoutez un lieu, une photo ou des horaires pour aider Dakar",
     "cta": "Créer mon compte",
     "signin": "J'ai déjà un compte"
+  },
+  "gmaps": {
+    "find": "Numéro sur Google Maps",
+    "hint": "Ce lieu n'a pas encore de numéro confirmé : ouvrez sa fiche Google Maps pour le trouver."
   }
 }

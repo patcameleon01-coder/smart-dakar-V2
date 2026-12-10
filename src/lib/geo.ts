@@ -19,6 +19,13 @@ export function formatDistance(m: number | null | undefined): string | null {
 export type TravelMode = 'driving' | 'walking' | 'transit'
 
 /** Lien d'itinéraire universel : ouvre l'application de navigation du téléphone (Google Maps / Plans). */
+/** Recherche du lieu sur Google Maps (nom + quartier) : l'utilisateur y trouve le numéro à jour
+ *  quand la fiche n'en a pas encore de confirmé. */
+export function mapsSearchUrl(name: string, area?: string | null): string {
+  const query = [name, area, 'Dakar'].filter(Boolean).join(', ')
+  return `https://www.google.com/maps/search/?${new URLSearchParams({ api: '1', query }).toString()}`
+}
+
 export function directionsUrl(dest: { lat: number; lng: number }, mode: TravelMode = 'driving'): string {
   const params = new URLSearchParams({
     api: '1',

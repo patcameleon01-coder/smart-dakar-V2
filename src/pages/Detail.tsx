@@ -27,7 +27,7 @@ import { useFavorites } from '../lib/favorites'
 import { formatConverted, useFx } from '../lib/fx'
 import { usePrefs } from '../lib/prefs'
 import { ageInDays, formatDate, formatXof, STALE_AFTER_DAYS, telHref, whatsappHref } from '../lib/format'
-import { directionsUrl, distanceMeters, formatDistance } from '../lib/geo'
+import { directionsUrl, distanceMeters, formatDistance, mapsSearchUrl } from '../lib/geo'
 import { placeShareText, waShareUrl } from '../lib/share'
 import { useLoaded } from '../lib/hooks'
 import { usePosition } from '../lib/position'
@@ -248,9 +248,11 @@ export function Detail() {
 
       <Gallery photos={photos} name={e.name} skipFirst />
 
-      {(e.phone || (e.lat != null && e.lng != null)) && (
+      {(
         <div className="detail-cta">
-          {e.phone ? <a className="btn" href={telHref(e.phone)} onClick={() => trackPlace(e.id, 'call')}><Icon name="phone" size={18} />{t('detail.call')}</a> : null}
+          {e.phone
+            ? <a className="btn" href={telHref(e.phone)} onClick={() => trackPlace(e.id, 'call')}><Icon name="phone" size={18} />{t('detail.call')}</a>
+            : <a className="btn" href={mapsSearchUrl(e.name, e.neighborhood ?? e.commune)} target="_blank" rel="noopener noreferrer" title={t('gmaps.hint')}><Icon name="phone" size={18} />{t('gmaps.find')}</a>}
           {e.lat != null && e.lng != null && <a className="btn primary" href={directionsUrl({ lat: e.lat, lng: e.lng }, 'driving')} target="_blank" rel="noopener noreferrer" onClick={() => trackPlace(e.id, 'directions')}><Icon name="navigation" size={18} />{t('detail.directions')}</a>}
         </div>
       )}
