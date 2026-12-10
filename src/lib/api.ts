@@ -13,7 +13,7 @@ import type {
 
 const useDemo = () => !supabase && config.demoData
 
-function fallbackCategories(): Category[] {
+export function fallbackCategories(): Category[] {
   let n = 0
   return CATEGORY_SEED.flatMap((c, i) => {
     const top: Category = {
@@ -73,8 +73,8 @@ export async function searchEstablishments(p: SearchParams): Promise<Loaded<Sear
     // Hors ligne et recherche jamais faite : on cherche dans la copie des lieux autour de chez moi (signalée comme ancienne).
     const near = readNearPack()
     if (!near) throw err
-    const cats = readCache<Category[]>('categories')?.data ?? []
-    return { data: searchNearPack(near.pack.rows, p, cats), stale: true, savedAt: near.savedAt }
+    const cats = readCache<Category[]>('categories')?.data ?? fallbackCategories()
+    return { data: searchNearPack(near.pack.rows, { ...p, lat: p.lat ?? near.pack.center.lat, lng: p.lng ?? near.pack.center.lng }, cats), stale: true, savedAt: near.savedAt }
   }
 }
 

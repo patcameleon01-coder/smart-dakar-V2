@@ -244,7 +244,7 @@ export function Detail() {
         </div>
       </header>
 
-      {(e.trust ? e.trust !== 'verified' : e.verification !== 'verified') && <Mission slug={e.slug} lang={lang} missing={missing} done={4 - missing.length} />}
+      {!e.offline_lite && (e.trust ? e.trust !== 'verified' : e.verification !== 'verified') && <Mission slug={e.slug} lang={lang} missing={missing} done={4 - missing.length} />}
 
       <Gallery photos={photos} name={e.name} skipFirst />
 

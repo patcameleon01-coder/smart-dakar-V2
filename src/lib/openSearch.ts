@@ -2,7 +2,7 @@ import { requireSupabase, supabase } from './supabase'
 import { readCache, withCache } from './cache'
 import { readNearPack, searchNearPack } from './nearPack'
 import { config } from './config'
-import { searchEstablishments, type SearchParams } from './api'
+import { fallbackCategories, searchEstablishments, type SearchParams } from './api'
 import type { Category, SearchResult } from './types'
 
 /** Résultat de recherche enrichi : is_open = null quand les horaires de la fiche sont inconnus. */
@@ -21,8 +21,8 @@ export async function searchWithOpen(p: SearchParams & { onlyOpen?: boolean }) {
     // Hors ligne : copie des lieux autour de chez moi (sans état « ouvert », inconnu sans réseau ; impossible de filtrer « ouvert maintenant »).
     const near = readNearPack()
     if (!near || p.onlyOpen) throw err
-    const cats = readCache<Category[]>('categories')?.data ?? []
-    const data: OpenResult[] = searchNearPack(near.pack.rows, p, cats).map((r) => ({ ...r, is_open: null }))
+    const cats = readCache<Category[]>('categories')?.data ?? fallbackCategories()
+    const data: OpenResult[] = searchNearPack(near.pack.rows, { ...p, lat: p.lat ?? near.pack.center.lat, lng: p.lng ?? near.pack.center.lng }, cats).map((r) => ({ ...r, is_open: null }))
     return { data, stale: true, savedAt: near.savedAt }
   }
 }
