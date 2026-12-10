@@ -49,7 +49,7 @@ export function TripPlanner({ dest }: { dest: Dest }) {
 
   return (
     <section className="card stack" aria-labelledby="h-trip">
-      <h2 id="h-trip">{t('trip.title')}</h2>
+      <h2 id="h-trip" tabIndex={-1}>{t('trip.title')}</h2>
       <p className="muted">{t('trip.help')}</p>
 
       <div className="stack">

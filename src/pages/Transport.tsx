@@ -1,5 +1,5 @@
 import { hasPlaces, useCategoryCounts } from '../lib/categoryCounts'
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { Icon } from '../components/Icon'
@@ -20,6 +20,16 @@ export function TransportPage() {
   const [mode, setMode] = useState<TravelMode>('transit')
   const [picked, setPicked] = useState<{ lat: number; lng: number; name: string; neighborhood: string | null; commune: string | null } | null>(null)
   const dq = useDebounced(q)
+  const tripRef = useRef<HTMLDivElement>(null)
+  // Le panneau « Comment s'y rendre » s'ouvre sous la liste, souvent hors de l'écran : on l'amène à la vue.
+  useEffect(() => {
+    if (!picked) return
+    const el = tripRef.current
+    if (!el) return
+    const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+    el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' })
+    el.querySelector<HTMLElement>('h2')?.focus({ preventScroll: true })
+  }, [picked])
   const res = useLoaded(() => (dq.trim().length >= 2 ? searchEstablishments({ q: dq, pageSize: 8 }) : Promise.resolve({ data: [], stale: false })), [dq])
 
   return (
@@ -60,7 +70,7 @@ export function TransportPage() {
           ) : <Empty>{t('search.empty')}</Empty>
         )}
       </section>
-      {picked && <TripPlanner key={`${picked.lat},${picked.lng}`} dest={picked} />}
+      {picked && <div ref={tripRef} style={{ scrollMarginTop: 72 }}><TripPlanner key={`${picked.lat},${picked.lng}`} dest={picked} /></div>}
     </div>
   )
 }
