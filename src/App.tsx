@@ -14,11 +14,12 @@ import { refreshNearPack } from './lib/nearPack'
 import { listEmergencyNumbers } from './lib/api'
 import { fetchOnDuty } from './lib/duty'
 import { Home } from './pages/Home'
-import { SearchPage } from './pages/Search'
-import { Detail } from './pages/Detail'
 import { EmergencyPage } from './pages/Emergency'
 
 // Pages secondaires : chargées à la demande (déjà mises en cache par le service worker pour le hors-ligne).
+// Recherche et fiche : chargées à la demande (premier affichage de l'accueil plus rapide), puis gardées en cache hors ligne.
+const SearchPage = lazy(() => import('./pages/Search').then((x) => ({ default: x.SearchPage })))
+const Detail = lazy(() => import('./pages/Detail').then((x) => ({ default: x.Detail })))
 const FavoritesPage = lazy(() => import('./pages/Favorites').then((x) => ({ default: x.FavoritesPage })))
 const TransportPage = lazy(() => import('./pages/Transport').then((x) => ({ default: x.TransportPage })))
 const LinesPage = lazy(() => import('./pages/Lines').then((x) => ({ default: x.LinesPage })))

@@ -1,11 +1,14 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import { VitePWA } from 'vite-plugin-pwa'
+import { fileURLToPath } from 'node:url'
 
 import pkg from './package.json' with { type: 'json' }
 
 export default defineConfig({
   define: { __APP_VERSION__: JSON.stringify(pkg.version) },
+  // Le temps réel Supabase n'est pas utilisé : remplacé par un module vide pour alléger le premier chargement.
+  resolve: { alias: [{ find: /^@supabase\/realtime-js$/, replacement: fileURLToPath(new URL('./src/lib/realtimeStub.ts', import.meta.url)) }] },
   plugins: [
     react(),
     VitePWA({

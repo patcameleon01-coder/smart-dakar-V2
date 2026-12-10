@@ -1,6 +1,6 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
-import './i18n'
+import { detectLang, ensureLang } from './i18n'
 import './styles/app.css'
 import './styles/atlas.css'
 import './styles/basket.css'
@@ -15,8 +15,10 @@ applyTheme(getTheme())
 startServiceWorker()
 window.matchMedia?.('(prefers-color-scheme: dark)').addEventListener?.('change', () => applyTheme(getTheme()))
 
-createRoot(document.getElementById('root')!).render(
+const render = () => createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <App />
   </StrictMode>,
 )
+// Anglais : on attend ses textes (fichier en cache après la première fois) ; en cas d'échec on affiche en français.
+ensureLang(detectLang()).then(render, render)
