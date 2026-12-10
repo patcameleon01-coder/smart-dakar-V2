@@ -19,7 +19,7 @@ import { Icon } from '../components/Icon'
 import { TripPlanner } from '../components/TripPlanner'
 import { BackendMissing, Empty, ErrorBox, Field, Loading, Notice, StaleNotice, VerificationBadge } from '../components/Ui'
 import { useCategoryLabel } from '../components/CategoryGrid'
-import { createReport, getEstablishment, reportAnonymous } from '../lib/api'
+import { createReport, getEstablishment, reportAnonymous, signPhotoUrls } from '../lib/api'
 import { FlagHero, Gallery, PhotoHero, hasAcceptedPhoto } from '../components/Gallery'
 import { PhotoUpload } from '../components/PhotoUpload'
 import { useAuth } from '../lib/auth'
@@ -170,6 +170,15 @@ export function Detail() {
   }, [d0?.id])
   const canEdit = !!d0 && !!auth.user && (auth.isStaff || d0.owner_id === auth.user.id)
   const hasOwnPhoto = !!d0 && (hasAcceptedPhoto(d0.photos ?? []) || !!emblemFor(d0.categories?.slug, d0.name) || !!d0.featured_image)
+  // Photo de mise en avant : lien Wikimedia affiché tel quel, ou photo de l'appli (espace privé) via un lien signé.
+  const [featuredUrl, setFeaturedUrl] = useState<string | null>(null)
+  useEffect(() => {
+    let alive = true
+    setFeaturedUrl(null)
+    const src = d0?.featured_image
+    if (src) void signPhotoUrls([src]).then((u) => { if (alive) setFeaturedUrl(u[src] ?? null) })
+    return () => { alive = false }
+  }, [d0?.featured_image])
   const ext = useExternalPhoto(d0 ? { id: d0.id, name: d0.name, lat: d0.lat, lng: d0.lng, neighborhood: d0.neighborhood, commune: d0.commune } : null, !!d0 && !hasOwnPhoto)
 
   if (res.loading) return <Loading />
@@ -206,9 +215,9 @@ export function Detail() {
   return (
     <article className="stack">
       {res.stale && <StaleNotice savedAt={res.savedAt} />}
-      {hasAcceptedPhoto(photos) ? <PhotoHero photos={photos} name={e.name} /> : emblem ? <FlagHero src={emblem.src} kind={emblem.kind} credit={emblem.credit} name={e.name} /> : e.featured_image ? (
+      {hasAcceptedPhoto(photos) ? <PhotoHero photos={photos} name={e.name} /> : emblem ? <FlagHero src={emblem.src} kind={emblem.kind} credit={emblem.credit} name={e.name} /> : featuredUrl ? (
         <figure className="photo-hero">
-          <img src={e.featured_image} alt={e.name} decoding="async" referrerPolicy="no-referrer" />
+          <img src={featuredUrl} alt={e.name} decoding="async" referrerPolicy="no-referrer" />
           {e.featured_credit && <figcaption>{e.featured_credit}</figcaption>}
           <button className="hero-add" onClick={openUpload}><Icon name="plus" size={16} />{t('ui.addPhoto')}</button>
         </figure>
