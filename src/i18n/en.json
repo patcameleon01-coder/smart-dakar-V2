@@ -143,6 +143,7 @@
     "toConfirmShort": "to be confirmed",
     "osmSource": "OpenStreetMap (© contributors, ODbL licence)",
     "allDay": "Open 24 hours",
+    "offlineLite": "Offline: shortened version of this listing (hours, photos and details will appear once you are back online).",
     "hoursUnknown": "Opening hours not known yet. Know them? Use “Report a problem” at the bottom of this page.",
     "status": "Status",
     "locate": "How to find it",

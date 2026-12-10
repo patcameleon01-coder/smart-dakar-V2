@@ -1,6 +1,7 @@
 import { requireSupabase, supabase } from './supabase'
 import { prepareImage } from './image'
-import { withCache } from './cache'
+import { readCache, withCache } from './cache'
+import { readNearPack, searchNearPack } from './nearPack'
 import { config } from './config'
 import { CATEGORY_SEED } from './categories'
 import { COMMUNES } from './communes'
@@ -66,6 +67,18 @@ export async function searchEstablishments(p: SearchParams): Promise<Loaded<Sear
   }
   const sb = requireSupabase()
   const key = `search:${JSON.stringify({ ...p, lat: p.lat?.toFixed(3), lng: p.lng?.toFixed(3) })}`
+  try {
+    return await searchOnline(sb, key, p, pageSize, page)
+  } catch (err) {
+    // Hors ligne et recherche jamais faite : on cherche dans la copie des lieux autour de chez moi (signalée comme ancienne).
+    const near = readNearPack()
+    if (!near) throw err
+    const cats = readCache<Category[]>('categories')?.data ?? []
+    return { data: searchNearPack(near.pack.rows, p, cats), stale: true, savedAt: near.savedAt }
+  }
+}
+
+async function searchOnline(sb: ReturnType<typeof requireSupabase>, key: string, p: SearchParams, pageSize: number, page: number): Promise<Loaded<SearchResult[]>> {
   return withCache(key, async () => {
     const { data, error } = await sb.rpc('search_establishments', {
       q: p.q || null,
@@ -91,11 +104,33 @@ const DETAIL_SELECT = `*, categories(slug,name_fr,name_en,icon), sources(id,name
 export async function getEstablishment(slug: string): Promise<Loaded<EstablishmentDetail | null>> {
   if (useDemo()) return { data: demoDetail(slug), stale: false }
   const sb = requireSupabase()
-  return withCache(`est:${slug}`, async () => {
-    const { data, error } = await sb.from('establishments').select(DETAIL_SELECT).eq('slug', slug).maybeSingle()
-    if (error) throw error
-    return data as unknown as EstablishmentDetail | null
-  })
+  try {
+    return await withCache(`est:${slug}`, async () => {
+      const { data, error } = await sb.from('establishments').select(DETAIL_SELECT).eq('slug', slug).maybeSingle()
+      if (error) throw error
+      return data as unknown as EstablishmentDetail | null
+    })
+  } catch (err) {
+    // Hors ligne, fiche jamais ouverte : version réduite tirée de la copie des lieux autour de chez moi.
+    const near = readNearPack()
+    const row = near?.pack.rows.find((r) => r.slug === slug)
+    if (!near || !row) throw err
+    const cat = (readCache<Category[]>('categories')?.data ?? []).find((c) => c.slug === row.category_slug)
+    return { data: detailFromRow(row, cat), stale: true, savedAt: near.savedAt }
+  }
+}
+
+function detailFromRow(r: SearchResult, cat: Category | undefined): EstablishmentDetail {
+  return {
+    id: r.id, slug: r.slug, name: r.name, category_id: cat?.id ?? '', subcategory: null,
+    description_fr: null, description_en: null, address: r.address, neighborhood: r.neighborhood, commune: r.commune,
+    lat: r.lat, lng: r.lng, phone: r.phone, whatsapp: null, website: null, payment_methods: [], services: [],
+    price_min: r.price_min, price_max: r.price_max, price_currency: 'XOF', price_as_of: r.price_as_of,
+    status: 'published', featured: false, verification: r.verification, trust: r.trust,
+    verified_at: null, source_checked_on: null, updated_at: r.updated_at, owner_id: null,
+    categories: cat ? { slug: cat.slug, name_fr: cat.name_fr, name_en: cat.name_en, icon: cat.icon } : null,
+    sources: null, opening_hours: [], price_history: [], photos: [], offline_lite: true,
+  }
 }
 
 export async function listFeatured(): Promise<Loaded<SearchResult[]>> {

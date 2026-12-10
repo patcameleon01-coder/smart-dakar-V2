@@ -10,6 +10,7 @@ import { Welcome } from './pages/Welcome'
 import { OnboardingPage } from './pages/Onboarding'
 import { getPrefs } from './lib/prefs'
 import { refreshOfflinePack } from './lib/offlinePack'
+import { refreshNearPack } from './lib/nearPack'
 import { listEmergencyNumbers } from './lib/api'
 import { fetchOnDuty } from './lib/duty'
 import { Home } from './pages/Home'
@@ -47,12 +48,14 @@ function OnboardingGate({ onDone }: { onDone: () => void }) {
 }
 
 export default function App() {
-  // Paquet hors ligne (hôpitaux, pharmacies 24 h/24, police, numéros d'urgence) : rafraîchi en arrière-plan.
+  // Paquets hors ligne (hôpitaux, pharmacies 24 h/24, police, numéros d'urgence, lieux autour de chez moi) : rafraîchis en arrière-plan.
   useEffect(() => {
-    const go = () => { void refreshOfflinePack(); void listEmergencyNumbers().catch(() => undefined); void fetchOnDuty().catch(() => undefined) }
+    const go = () => { void refreshOfflinePack(); void refreshNearPack(); void listEmergencyNumbers().catch(() => undefined); void fetchOnDuty().catch(() => undefined) }
     const id = window.setTimeout(go, 3000)
+    // Le point « chez moi » peut n'être connu qu'après le chargement des quartiers : seconde tentative.
+    const id2 = window.setTimeout(() => void refreshNearPack(), 20000)
     window.addEventListener('online', go)
-    return () => { window.clearTimeout(id); window.removeEventListener('online', go) }
+    return () => { window.clearTimeout(id); window.clearTimeout(id2); window.removeEventListener('online', go) }
   }, [])
   const [welcomed, setWelcomed] = useState(hasChosenLang())
   const [onboarded, setOnboarded] = useState(getPrefs().onboarded)

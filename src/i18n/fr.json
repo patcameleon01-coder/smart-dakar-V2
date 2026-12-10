@@ -143,6 +143,7 @@
     "toConfirmShort": "à confirmer",
     "osmSource": "OpenStreetMap (© contributeurs, licence ODbL)",
     "allDay": "24h/24",
+    "offlineLite": "Hors connexion : version réduite de la fiche (horaires, photos et détails s'afficheront au retour du réseau).",
     "hoursUnknown": "Horaires pas encore connus. Vous les connaissez ? Utilisez « Signaler un problème » en bas de la fiche.",
     "status": "Statut",
     "locate": "Pour trouver l'endroit",

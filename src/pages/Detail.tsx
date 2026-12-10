@@ -308,7 +308,7 @@ export function Detail() {
         {e.hours_source === 'osm' && hours.length > 0 && <p className="muted small">{t('detail.toConfirm')}</p>}
         {e.hours_source === 'reglementaire' && hours.length > 0 && <p className="muted small">{t('detail.hoursRegulatory')}</p>}
         {e.hours_source === 'reglementaire-admin' && hours.length > 0 && <p className="muted small">{t('detail.hoursAdmin')}</p>}
-        {hours.length === 0 ? <p className="muted">{t('detail.hoursUnknown')}</p> : (
+        {hours.length === 0 ? <p className="muted">{t(e.offline_lite ? 'detail.offlineLite' : 'detail.hoursUnknown')}</p> : (
           <dl className="kv">
             {[...new Set(hours.map((h) => h.weekday))].sort((a, b) => ((a + 6) % 7) - ((b + 6) % 7)).map((wd) => (<Fragment key={wd}><dt>{t(`days.${DAYS[wd]}`)}</dt><dd>{hours.filter((h) => h.weekday === wd).map((h) => (h.opens.slice(0, 5) === '00:00' && ['00:00', '23:59'].includes(h.closes.slice(0, 5)) ? t('detail.allDay') : `${h.opens.slice(0, 5)} – ${h.closes.slice(0, 5)}`)).join(' · ')}</dd></Fragment>))}
           </dl>

@@ -3,7 +3,7 @@ import type { Loaded } from './types'
 const PREFIX = 'sd:cache:'
 const MAX_ENTRIES = 60
 /** Entrées essentielles au mode hors ligne : jamais évincées par le nettoyage. */
-const KEEP = new Set([PREFIX + 'offline-pack', PREFIX + 'emergency', PREFIX + 'duty'])
+const KEEP = new Set([PREFIX + 'offline-pack', PREFIX + 'offline-near', PREFIX + 'emergency', PREFIX + 'duty', PREFIX + 'categories'])
 
 interface Entry<T> {
   data: T

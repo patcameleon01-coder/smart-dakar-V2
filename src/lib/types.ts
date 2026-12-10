@@ -145,6 +145,8 @@ export interface EstablishmentDetail {
   opening_hours: OpeningHour[]
   price_history: PricePoint[]
   photos: Photo[]
+  /** Version réduite construite hors ligne (copie « autour de chez moi ») : horaires, photos et description absents. */
+  offline_lite?: boolean
 }
 
 export interface Tip {
