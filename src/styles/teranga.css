@@ -141,3 +141,7 @@ a.item:hover, .item:hover, .tile:hover { box-shadow: var(--shadow-lift); border-
 .join-list li { display: flex; gap: .5rem; align-items: center; }
 .join-list svg { flex: none; color: var(--vert-deep); }
 @media (max-width: 480px) { .join-cta { flex-direction: column; } }
+
+/* Titre focalisé par script (aller à la section) : pas de cadre de focus */
+[tabindex="-1"]:focus:not(:focus-visible) { outline: none; }
+h2[tabindex="-1"]:focus { outline: none; }
