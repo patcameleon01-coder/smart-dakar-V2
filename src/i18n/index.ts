@@ -40,8 +40,10 @@ export function ensureLang(lang: Lang): Promise<void> {
   enLoading ??= Promise.all([
     import('./en.json'), import('./transit.en.json'), import('./lota.en.json'), import('./lotd.en.json'),
     import('./lotb.en.json'), import('./lote.en.json'), import('./lotf.en.json'), import('./lotg.en.json'),
-  ]).then((mods) => {
+  ]).then(async (mods) => {
     i18n.addResourceBundle('en', 'translation', Object.assign({}, ...mods.map((m) => m.default)), true, true)
+    // La langue demandée au démarrage était déjà « en » sans textes : on la résout à nouveau maintenant qu'ils sont là.
+    if (i18n.language === 'en') await i18n.changeLanguage('en')
   }).catch((e) => { enLoading = null; throw e })
   return enLoading
 }
