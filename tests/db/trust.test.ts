@@ -8,6 +8,7 @@ let cat: string
 let low: string
 let high: string
 let staff: string
+let admin: string
 const dev = (i: number) => `00000000-0000-4000-8000-${String(i).padStart(12, '0')}`
 
 async function place(slug: string, source: string, verified = false): Promise<string> {
@@ -23,6 +24,7 @@ const trust = async (id: string) =>
 beforeAll(async () => {
   db = await createDb()
   staff = await createUser(db, 'staff@example.test', ['moderator'])
+  admin = await createUser(db, 'admin@example.test', ['admin'])
   cat = (await db.query<{ id: string }>(`insert into categories (slug, name_fr, name_en) values ('pharmacies','Pharmacies','Pharmacies') returning id`)).rows[0].id
   // Données de TEST uniquement (fictives).
   low = (await db.query<{ id: string }>(`insert into sources (name, trust_level) values ('Carte collaborative test', 2) returning id`)).rows[0].id
@@ -59,6 +61,16 @@ describe('vérification automatique', () => {
     const p = await place('test-un-appareil', low)
     for (let i = 0; i < 4; i++) await as(db, { role: 'anon' }, () => db.query('select confirm_place($1, true, $2)', [p, dev(9)]))
     expect((await trust(p)).trust).toBe('community')
+  })
+
+  it('limite de 20 avis par jour pour tout le monde, sauf l’administrateur', async () => {
+    const ids: string[] = []
+    for (let i = 0; i < 22; i++) ids.push(await place(`test-limite-${i}`, low))
+    for (let i = 0; i < 20; i++) await as(db, { role: 'anon' }, () => db.query('select confirm_place($1, true, $2)', [ids[i], dev(50)]))
+    await expect(as(db, { role: 'anon' }, () => db.query('select confirm_place($1, true, $2)', [ids[20], dev(50)]))).rejects.toThrow(/Trop d'avis/)
+    await expect(as(db, { role: 'authenticated', uid: staff }, () => db.query('select confirm_place($1, true, $2)', [ids[20], dev(50)]))).rejects.toThrow(/Trop d'avis/)
+    await as(db, { role: 'authenticated', uid: admin }, () => db.query('select confirm_place($1, true, $2)', [ids[20], dev(50)]))
+    await as(db, { role: 'authenticated', uid: admin }, () => db.query('select confirm_place($1, true, $2)', [ids[21], dev(50)]))
   })
 
   it('visiteurs en désaccord ou signalement « fermé » → à vérifier', async () => {
