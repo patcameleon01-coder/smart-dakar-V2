@@ -41,8 +41,9 @@ export function hasAcceptedPhoto(photos: Photo[]): boolean {
   return accepted(photos).length > 0
 }
 
-export function Gallery({ photos, name, skipFirst = false }: { photos: Photo[]; name: string; skipFirst?: boolean }) {
+export function Gallery({ photos, name, skipFirst = false, onMakePrimary }: { photos: Photo[]; name: string; skipFirst?: boolean; onMakePrimary?: (id: string) => Promise<void> }) {
   const { t } = useTranslation()
+  const [busy, setBusy] = useState<string | null>(null)
   const list = useMemo(() => accepted(photos).slice(skipFirst ? 1 : 0), [photos, skipFirst])
   const [urls, setUrls] = useState<Record<string, string>>({})
   const [open, setOpen] = useState<number | null>(null)
@@ -68,9 +69,17 @@ export function Gallery({ photos, name, skipFirst = false }: { photos: Photo[]; 
     <>
       <div className="row" style={{ overflowX: 'auto', flexWrap: 'nowrap' }} role="list" aria-label={t('photos.gallery')}>
         {list.map((p, i) => urls[p.storage_path] && (
-          <button key={p.id} role="listitem" onClick={() => setOpen(i)} aria-label={t('photos.zoom')} style={{ border: 0, padding: 0, background: 'none', flex: '0 0 auto' }}>
-            <img src={urls[p.storage_path]} alt={p.alt_text ?? p.caption ?? name} loading={i === 0 ? 'eager' : 'lazy'} decoding="async" width={240} height={160} style={{ borderRadius: 12, objectFit: 'cover' }} />
-          </button>
+          <div key={p.id} role="listitem" className="gallery-item">
+            <button type="button" onClick={() => setOpen(i)} aria-label={t('photos.zoom')} style={{ border: 0, padding: 0, background: 'none' }}>
+              <img src={urls[p.storage_path]} alt={p.alt_text ?? p.caption ?? name} loading={i === 0 ? 'eager' : 'lazy'} decoding="async" width={240} height={160} style={{ borderRadius: 12, objectFit: 'cover' }} />
+            </button>
+            {onMakePrimary && (
+              <button type="button" className="btn small" disabled={busy !== null}
+                onClick={() => { setBusy(p.id); void onMakePrimary(p.id).finally(() => setBusy(null)) }}>
+                {busy === p.id ? '…' : t('photos.setPrimary')}
+              </button>
+            )}
+          </div>
         ))}
       </div>
       {open !== null && list[open] && urls[list[open].storage_path] && (

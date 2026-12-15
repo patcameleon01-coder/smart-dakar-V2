@@ -178,3 +178,4 @@ h2[tabindex="-1"]:focus { outline: none; }
 .fact-value { font-variant-numeric: tabular-nums; }
 .chips-list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .4rem; }
 .chips-list li { padding: .3rem .65rem; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--line); font-size: .86rem; }
+.gallery-item { flex: 0 0 auto; display: grid; gap: .35rem; justify-items: start; }

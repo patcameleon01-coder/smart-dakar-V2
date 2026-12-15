@@ -9,7 +9,6 @@ import { OrgMark } from '../components/OrgMark'
 import { useEffect, useState, type FormEvent, Fragment } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { Essentials, FactsSections, Story } from '../components/PlaceFacts'
-import { hasStory } from '../lib/api'
 import { useTranslation } from 'react-i18next'
 import { TOP_ICON_BY_SLUG } from '../lib/categories'
 import { embassyFlag } from '../lib/countries'
@@ -21,7 +20,7 @@ import { Icon } from '../components/Icon'
 import { TripPlanner } from '../components/TripPlanner'
 import { BackendMissing, Empty, ErrorBox, Field, Loading, Notice, StaleNotice, VerificationBadge } from '../components/Ui'
 import { useCategoryLabel } from '../components/CategoryGrid'
-import { createReport, getEstablishment, reportAnonymous, signPhotoUrls } from '../lib/api'
+import { createReport, getEstablishment, hasStory, moderatePhoto, reportAnonymous, signPhotoUrls } from '../lib/api'
 import { FlagHero, Gallery, PhotoHero, hasAcceptedPhoto } from '../components/Gallery'
 import { PhotoUpload } from '../components/PhotoUpload'
 import { useAuth } from '../lib/auth'
@@ -253,7 +252,8 @@ export function Detail() {
 
       {!e.offline_lite && (e.trust ? e.trust !== 'verified' : e.verification !== 'verified') && <Mission slug={e.slug} lang={lang} missing={missing} done={4 - missing.length} />}
 
-      <Gallery photos={photos} name={e.name} skipFirst />
+      <Gallery photos={photos} name={e.name} skipFirst
+        onMakePrimary={auth.isStaff ? async (id) => { await moderatePhoto(id, { is_primary: true }); res.reload() } : undefined} />
 
       {(
         <div className="detail-cta">
