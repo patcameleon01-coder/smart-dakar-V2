@@ -96,5 +96,10 @@
     "readMore": "Lire la suite",
     "readLess": "Réduire",
     "goThere": "J'y vais"
+  },
+  "moved": {
+    "title": "Smart Dakar a changé d'adresse",
+    "body": "Cette copie de l'application ne reçoit plus les mises à jour. Ouvrez la nouvelle adresse : vos préférences et vos favoris suivent, puis réinstallez l'application depuis là (et supprimez l'ancienne icône).",
+    "cta": "Ouvrir la nouvelle version"
   }
 }

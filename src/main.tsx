@@ -10,6 +10,10 @@ import './styles/teranga.css'
 import { applyTheme, getTheme } from './lib/theme'
 import App from './App'
 import { startServiceWorker } from './lib/swRegister'
+import { importMigration } from './lib/migrate'
+
+// Arrivée depuis l'ancienne adresse : on reprend préférences, favoris et « chez moi » avant tout le reste.
+importMigration()
 
 applyTheme(getTheme())
 startServiceWorker()

@@ -5,14 +5,14 @@
   "outputDirectory": "dist",
   "redirects": [
     {
-      "source": "/:path*",
+      "source": "/:path((?!sw\\.js$|registerSW\\.js$|workbox-[^/]+\\.js$|index\\.html$|google[^/]*\\.html$|manifest\\.webmanifest$|assets/|icons/|logos/|locales/).*)",
       "has": [
         {
           "type": "host",
           "value": "smart-dakar-v2.vercel.app"
         }
       ],
-      "destination": "https://smart-dakar-v2-final.vercel.app/:path*",
+      "destination": "https://smart-dakar-v2-final.vercel.app/:path",
       "permanent": true
     }
   ],
