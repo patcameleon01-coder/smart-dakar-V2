@@ -12,7 +12,7 @@ import { usePrimaryPhoto } from '../lib/primaryPhotos'
 import { emblemFor } from '../lib/emblems'
 import { placeLine } from '../lib/format'
 
-export function EstablishmentCard({ e, categoryLabel, variant = 'row' }: { e: OpenResult; categoryLabel?: string; variant?: 'row' | 'tile' }) {
+export function EstablishmentCard({ e, categoryLabel, variant = 'row', teaser }: { e: OpenResult; categoryLabel?: string; variant?: 'row' | 'tile'; teaser?: string }) {
   const sponsored = useSponsored(e.id)
   const { t } = useTranslation()
   const { ids, toggle } = useFavorites()
@@ -47,6 +47,7 @@ export function EstablishmentCard({ e, categoryLabel, variant = 'row' }: { e: Op
         {sponsored && <span className="badge">{t('ads.sponsored')}</span>}
         <Link to={`/lieu/${e.slug}`} className="tile-name">{e.name}</Link>
         <span className="tile-meta">{placeLine(e) ?? categoryLabel ?? t('common.unknown')}</span>
+        {teaser && <p className="tile-teaser">{teaser}</p>}
         <div className="tile-foot">
           <strong>{dist ?? '—'}</strong>
           <Link to={`/lieu/${e.slug}`} className="tile-go" aria-label={e.name}><Icon name="navigation" size={16} /></Link>

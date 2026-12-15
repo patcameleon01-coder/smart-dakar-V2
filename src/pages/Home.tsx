@@ -20,7 +20,7 @@ import { fetchWeather, weatherKey, type Weather } from '../lib/weather'
 import { config } from '../lib/config'
 import { AdBanner } from '../components/AdBanner'
 import { DailyDiscovery } from '../components/DailyDiscovery'
-import { InstallButton } from '../components/InstallButton'
+import { InstallButton, IosInstallBanner } from '../components/InstallButton'
 import { PROFILE_SHORTCUTS, countVisit, usePrefs } from '../lib/prefs'
 
 function Personal() {
@@ -120,6 +120,8 @@ export function Home() {
         <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={t('ui.searchPh')} aria-label={t('home.searchPlaceholder')} />
         <button className="btn primary search-go" type="submit" aria-label={t('nav.search')}><Icon name="list" size={18} /></button>
       </form>
+
+      <IosInstallBanner />
 
       <DailyDiscovery variant="banner" />
 

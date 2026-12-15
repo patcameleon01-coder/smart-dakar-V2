@@ -41,6 +41,7 @@ const MapPage = lazy(() => import('./pages/MapPage').then((m) => ({ default: m.M
 const ProPage = lazy(() => import('./pages/Pro').then((m) => ({ default: m.ProPage })))
 const NewListingPage = lazy(() => import('./pages/Pro').then((m) => ({ default: m.NewListingPage })))
 const ManageListingPage = lazy(() => import('./pages/Pro').then((m) => ({ default: m.ManageListingPage })))
+const InstallPage = lazy(() => import('./pages/Install').then((m) => ({ default: m.InstallPage })))
 const AdminPage = lazy(() => import('./pages/Admin').then((m) => ({ default: m.AdminPage })))
 
 /** Première ouverture : onboarding facultatif, puis redirection vers l'accueil. */
@@ -85,6 +86,7 @@ export default function App() {
                   <Route path="guides/:profile" element={<GuidePage />} />
                   <Route path="conseils" element={<TipsPage />} />
                   <Route path="urgences" element={<EmergencyPage />} />
+                  <Route path="installer" element={<InstallPage />} />
                   <Route path="pharmacies-de-garde" element={<OnDutyPage />} />
                   <Route path="connexion" element={<AuthPage />} />
                   <Route path="nouveau-mot-de-passe" element={<NewPasswordPage />} />

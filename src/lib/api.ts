@@ -164,6 +164,41 @@ export async function listEmblematic(): Promise<Loaded<SearchResult[]>> {
   })
 }
 
+/** Lieu qui a une photo approuvée et une vraie histoire (description rédigée, pas une fiche brute importée). */
+export type StoryPlace = SearchResult & { story_fr: string; story_en: string | null }
+
+const STORY_MIN = 150
+export function hasStory(desc: string | null | undefined): desc is string {
+  return !!desc && desc.length >= STORY_MIN && !/^Donnée OpenStreetMap/i.test(desc)
+}
+
+/** Première phrase d'une description, pour une accroche courte sous la photo. */
+export function teaserOf(desc: string, max = 140): string {
+  const first = desc.split(/(?<=[.!?])\s+/)[0] ?? desc
+  return first.length <= max ? first : first.slice(0, max).replace(/\s+\S*$/, '') + '…'
+}
+
+export async function listStoryPlaces(): Promise<Loaded<StoryPlace[]>> {
+  if (useDemo()) return { data: [], stale: false }
+  const sb = requireSupabase()
+  return withCache('story-places', async () => {
+    const { data, error } = await sb
+      .from('establishments')
+      .select('id,slug,name,commune,neighborhood,address,lat,lng,phone,verification,trust,price_min,price_max,price_as_of,updated_at,description_fr,description_en,categories(slug),photos!inner(id)')
+      .eq('status', 'published').eq('photos.moderation', 'accepted')
+      .not('description_fr', 'is', null)
+      .limit(300)
+    if (error) throw error
+    type Row = Omit<SearchResult, 'category_slug' | 'distance_m'> & { description_fr: string | null; description_en: string | null; categories: { slug: string } | null }
+    return (data as unknown as Row[])
+      .filter((r) => hasStory(r.description_fr))
+      .map(({ description_fr, description_en, categories, ...r }) => ({
+        ...(r as Omit<SearchResult, 'category_slug' | 'distance_m'>), category_slug: categories?.slug ?? '', distance_m: null,
+        story_fr: description_fr as string, story_en: hasStory(description_en) ? description_en : null,
+      }))
+  })
+}
+
 export interface ShowcasePlace {
   id: string; slug: string; name: string; commune: string | null; category_slug: string
   tagline_fr: string | null; tagline_en: string | null; kicker_fr: string | null; kicker_en: string | null; image: string | null; image_pos: string | null; credit: string | null

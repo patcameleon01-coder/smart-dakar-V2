@@ -43,3 +43,10 @@ export function useInstall() {
     },
   }
 }
+
+/** Navigateur utilisé sur iPhone/iPad : l'ajout à l'écran d'accueil est le plus fiable dans Safari. */
+export function iosBrowser(ua = typeof navigator !== 'undefined' ? navigator.userAgent : ''): 'safari' | 'other' | 'inapp' {
+  if (/FBAN|FBAV|Instagram|Line\/|WhatsApp|Snapchat|TikTok|musical_ly|GSA\//i.test(ua)) return 'inapp'
+  if (/CriOS|FxiOS|EdgiOS|OPiOS|YaBrowser|DuckDuckGo/i.test(ua)) return 'other'
+  return 'safari'
+}

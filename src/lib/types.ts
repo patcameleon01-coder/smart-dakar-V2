@@ -94,7 +94,25 @@ export interface Photo {
   moderation?: 'open' | 'in_review' | 'accepted' | 'rejected'
 }
 
+/** Faits vérifiés (au moins deux sources concordantes) qui donnent du relief à une fiche. */
+export interface PlaceFact { label: string; year?: number | null; value?: string | null }
+export interface PlaceFacts {
+  specialty_fr?: string | null
+  specialty_en?: string | null
+  story_fr?: string | null
+  story_en?: string | null
+  founded?: number | null
+  awards?: PlaceFact[]
+  results?: PlaceFact[]       // écoles : taux de réussite (BFEM, Bac, CFEE…) par année
+  programs?: string[]         // universités : filières
+  accreditations?: PlaceFact[] // agréments (ANAQ-Sup, ministère…)
+  partners?: string[]          // établissements partenaires à l'étranger
+  sources?: Array<{ label: string; url: string }>
+  checked_on?: string | null
+}
+
 export interface EstablishmentDetail {
+  facts?: PlaceFacts | null
   id: string
   slug: string
   name: string
