@@ -22,3 +22,9 @@ describe('histoires du week-end', () => {
     expect(teaserOf('mot '.repeat(60), 30).endsWith('…')).toBe(true)
   })
 })
+
+describe('notes internes', () => {
+  it("ne prend pas une note de vérification pour une histoire", () => {
+    expect(hasStory("Zoo ouvert du mardi au dimanche, 10h–13h ; entrée 500 F CFA (au-senegal.com, page modifiée le 23/11/2025) ; OpenStreetMap indique aussi 500 FCFA. Niveau B (tarif confirmé par deux sources), horaires C.")).toBe(false)
+  })
+})

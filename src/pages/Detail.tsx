@@ -9,6 +9,7 @@ import { OrgMark } from '../components/OrgMark'
 import { useEffect, useState, type FormEvent, Fragment } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { Essentials, FactsSections, Story } from '../components/PlaceFacts'
+import { hasStory } from '../lib/api'
 import { useTranslation } from 'react-i18next'
 import { TOP_ICON_BY_SLUG } from '../lib/categories'
 import { embassyFlag } from '../lib/countries'
@@ -198,7 +199,7 @@ export function Detail() {
   const catName = label(e.categories?.slug) ?? (lang === 'en' ? e.categories?.name_en : e.categories?.name_fr) ?? null
   const desc = isImportNote(rawDesc) ? autoDescription(e, catName, lang) : rawDesc
   const factStory = lang === 'en' ? e.facts?.story_en ?? e.facts?.story_fr : e.facts?.story_fr
-  const story = factStory ?? (!isImportNote(rawDesc) && rawDesc && rawDesc.length >= 150 ? rawDesc : null)
+  const story = factStory ?? (!isImportNote(rawDesc) && hasStory(rawDesc) ? rawDesc : null)
   const dist = pos.pos && e.lat != null && e.lng != null ? formatDistance(distanceMeters(pos.pos, { lat: e.lat, lng: e.lng })) : null
   const wa = e.whatsapp ? whatsappHref(e.whatsapp) : null
   const priceAge = ageInDays(e.price_as_of)
