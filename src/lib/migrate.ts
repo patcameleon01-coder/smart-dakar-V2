@@ -5,7 +5,7 @@
  */
 export const OLD_HOST = 'smart-dakar-v2.vercel.app'
 export const NEW_ORIGIN = 'https://smart-dakar-v2-final.vercel.app'
-const KEYS = ['sd:prefs', 'sd:lang', 'sd:homepoint', 'sd:theme', 'sd:favs', 'sd:fx']
+const KEYS = ['sd:prefs', 'sd:lang', 'sd:homepoint', 'sd:theme', 'sd:favs', 'sd:fx', 'sd_anon', 'sd:staff-device']
 
 export function isOldHost(host = typeof location !== 'undefined' ? location.host : ''): boolean {
   return host === OLD_HOST

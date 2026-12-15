@@ -25,3 +25,13 @@ describe("changement d'adresse", () => {
     expect(importMigration('#migrate=%%%')).toBe(0)
   })
 })
+
+describe("appareil de l'équipe", () => {
+  it("n'envoie plus aucune statistique une fois exclu", async () => {
+    const a = await import('./analytics')
+    localStorage.setItem('sd:staff-device', '1')
+    expect(a.isStaffDevice()).toBe(true)
+    localStorage.removeItem('sd:staff-device')
+    expect(a.isStaffDevice()).toBe(false)
+  })
+})

@@ -42,6 +42,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     return () => { alive = false; sub.subscription.unsubscribe() }
   }, [])
 
+  // Membre de l'équipe connecté : cet appareil ne compte plus dans les statistiques (visites passées retirées aussi).
+  const staff = roles.includes('moderator') || roles.includes('admin')
+  useEffect(() => { if (staff) void import('./analytics').then((a) => a.excludeThisDevice()) }, [staff])
+
   const value = useMemo<AuthState>(() => ({
     user: session?.user ?? null,
     session,

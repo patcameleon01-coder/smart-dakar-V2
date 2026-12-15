@@ -6,6 +6,21 @@ import { supabase } from './supabase'
  */
 const ANON = 'sd_anon'
 const LAST = 'sd_visit_day'
+const STAFF = 'sd:staff-device'
+
+/** Appareil d'un membre de l'équipe : ses visites ne comptent jamais dans les statistiques. */
+export function isStaffDevice(): boolean {
+  try { return localStorage.getItem(STAFF) === '1' } catch { return false }
+}
+
+/** Appelé quand un administrateur ou modérateur est connecté : l'appareil est exclu, ses visites passées retirées. */
+export async function excludeThisDevice(): Promise<void> {
+  if (!supabase || isStaffDevice()) return
+  const id = anonId()
+  if (!id) return
+  const { error } = await supabase.rpc('exclude_my_device', { p_anon: id })
+  if (!error) { try { localStorage.setItem(STAFF, '1') } catch { /* stockage indisponible */ } }
+}
 
 export function anonId(): string | null {
   try {
@@ -16,6 +31,7 @@ export function anonId(): string | null {
 }
 
 async function send(kind: 'visit' | 'standalone' | 'install'): Promise<void> {
+  if (isStaffDevice()) return
   const id = anonId()
   if (!id || !supabase) return
   try { await supabase.rpc('track_app_event', { p_anon: id, p_kind: kind }) } catch { /* facultatif */ }
@@ -49,7 +65,7 @@ const sentPlace = new Set<string>()
  * par fiche, type et jour et par appareil. Respecte « Ne pas suivre ». Jamais bloquant.
  */
 export function trackPlace(establishmentId: string, kind: PlaceEvent): void {
-  if (!supabase || !establishmentId) return
+  if (!supabase || !establishmentId || isStaffDevice()) return
   try { if (navigator.doNotTrack === '1') return } catch { /* ignoré */ }
   const key = `${establishmentId}:${kind}:${new Date().toISOString().slice(0, 10)}`
   if (sentPlace.has(key)) return
