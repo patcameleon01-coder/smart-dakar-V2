@@ -1,19 +1,236 @@
 [
-  {
-    "id_prefix": "d4b3668a",
-    "name": "Université Cheikh Anta Diop",
-    "facts": {
-      "founded": 1957,
-      "specialty_fr": "La plus ancienne université du Sénégal et l'une des plus grandes d'Afrique de l'Ouest francophone : six facultés, des écoles et des instituts de recherche dont l'IFAN.",
-      "story_fr": "Créée le 24 février 1957 sous le nom d'Université de Dakar, elle est officiellement inaugurée le 9 décembre 1959. Elle hérite de l'École africaine de médecine, ouverte en 1918, et de l'Institut français d'Afrique noire (IFAN), créé en 1936. Le 30 mars 1987, quelques mois après la mort de l'historien et anthropologue Cheikh Anta Diop, chercheur de l'IFAN, elle prend son nom. Sa devise : « Lux mea lex », la lumière est ma loi.",
-      "programs": ["Sciences et techniques (FST)", "Lettres et sciences humaines (FLSH)", "Sciences juridiques et politiques (FSJP)", "Sciences économiques et de gestion (FASEG)", "Sciences et technologies de l'éducation et de la formation (FASTEF)", "Médecine, pharmacie et odonto-stomatologie (FMPOS)"],
-      "sources": [
-        { "label": "Site officiel UCAD", "url": "https://www.ucad.sn/" },
-        { "label": "Plateforme Afrique de la Commission européenne", "url": "https://africa-knowledge-platform.ec.europa.eu/node/36885" },
-        { "label": "Brochure UCAD 2022-2023 (Université de Lille)", "url": "https://international-exchanges.univ-lille.fr/fileadmin/ulp2n/2195/brochure_ucad_2022-2023-fr.pdf" },
-        { "label": "ARUA — profil membre", "url": "https://arua.org/?p=9902" }
-      ],
-      "checked_on": "2026-12-15"
+ {
+  "id_prefix": "d4b3668a",
+  "name": "Université Cheikh Anta Diop",
+  "facts": {
+   "founded": 1957,
+   "specialty_fr": "La plus ancienne université du Sénégal et l'une des plus grandes d'Afrique de l'Ouest francophone : six facultés, des écoles et des instituts de recherche dont l'IFAN.",
+   "story_fr": "Créée le 24 février 1957 sous le nom d'Université de Dakar, elle est officiellement inaugurée le 9 décembre 1959. Elle hérite de l'École africaine de médecine, ouverte en 1918, et de l'Institut français d'Afrique noire (IFAN), créé en 1936. Le 30 mars 1987, quelques mois après la mort de l'historien et anthropologue Cheikh Anta Diop, chercheur de l'IFAN, elle prend son nom. Sa devise : « Lux mea lex », la lumière est ma loi.",
+   "programs": [
+    "Sciences et techniques (FST)",
+    "Lettres et sciences humaines (FLSH)",
+    "Sciences juridiques et politiques (FSJP)",
+    "Sciences économiques et de gestion (FASEG)",
+    "Sciences et technologies de l'éducation et de la formation (FASTEF)",
+    "Médecine, pharmacie et odonto-stomatologie (FMPOS)"
+   ],
+   "sources": [
+    {
+     "label": "Site officiel UCAD",
+     "url": "https://www.ucad.sn/"
+    },
+    {
+     "label": "Plateforme Afrique de la Commission européenne",
+     "url": "https://africa-knowledge-platform.ec.europa.eu/node/36885"
+    },
+    {
+     "label": "Brochure UCAD 2022-2023 (Université de Lille)",
+     "url": "https://international-exchanges.univ-lille.fr/fileadmin/ulp2n/2195/brochure_ucad_2022-2023-fr.pdf"
+    },
+    {
+     "label": "ARUA — profil membre",
+     "url": "https://arua.org/?p=9902"
     }
+   ],
+   "checked_on": "2026-12-15"
   }
+ },
+ {
+  "id_prefix": "3dae9daf",
+  "name": "ESP",
+  "facts": {
+   "founded": 1964,
+   "specialty_fr": "L'école d'ingénieurs publique de l'UCAD, à vocation interafricaine : six départements, du génie informatique au génie civil, et la gestion.",
+   "story_fr": "L'ESP est née en mai 1964 sous le nom d'Institut polytechnique. Elle a ensuite été Institut universitaire de technologie, puis École nationale supérieure universitaire de technologie (ENSUT). La loi n° 94-78 du 24 novembre 1994 en fait l'École supérieure polytechnique, rattachée à l'Université Cheikh Anta Diop.",
+   "programs": [
+    "Génie informatique",
+    "Génie électrique",
+    "Génie mécanique",
+    "Génie civil",
+    "Génie chimique et biologie appliquée",
+    "Gestion"
+   ],
+   "sources": [
+    {
+     "label": "ESP — brochure officielle",
+     "url": "https://esp.sn/wp-content/uploads/2025/11/BROCHURE-MICROSOFT-EXCEL.pdf"
+    },
+    {
+     "label": "Au Sénégal — fiche ESP",
+     "url": "https://www.au-senegal.com/ecole-superieure-polytechnique-esp,3697.html?lang=fr"
+    },
+    {
+     "label": "ANAQ-Sup — rapport d'évaluation (licence STCF)",
+     "url": "https://anaqsup.sn/wp-content/uploads/2023/08/rapport_devaluation_externe_d_licence_stcf_esp_ucad-1.pdf"
+    },
+    {
+     "label": "ANAQ-Sup — rapport d'évaluation (DST informatique)",
+     "url": "https://anaqsup.sn/wp-content/uploads/2023/08/rapport_deval_externe_dst_informatique_esp_ucad-1.pdf"
+    }
+   ],
+   "checked_on": "2026-12-15"
+  }
+ },
+ {
+  "id_prefix": "a17ec23b",
+  "name": "ISM",
+  "facts": {
+   "founded": 1992,
+   "specialty_fr": "Grande école privée de Dakar : management, droit, ingénierie informatique et digitale, science politique, de la licence au MBA.",
+   "story_fr": "L'Institut supérieur de management a été fondé en 1992 par Amadou Diaw. En 2017, vingt-cinq ans après sa création, il rejoint le réseau Galileo Global Education. Il forme aujourd'hui de la licence aux masters et au MBA.",
+   "programs": [
+    "Management",
+    "Droit",
+    "Ingénierie informatique et digitale",
+    "Science politique",
+    "MBA"
+   ],
+   "sources": [
+    {
+     "label": "ANAQ-Sup — rapport d'évaluation du master Management de projets",
+     "url": "https://anaqsup.sn/wp-content/uploads/2023/08/ism_rapport_devaluation_externe_ism_master_management_de_projets.pdf"
+    },
+    {
+     "label": "ANAQ-Sup — rapport d'évaluation du MBA",
+     "url": "https://anaqsup.sn/wp-content/uploads/2023/08/ISM_REE_MBA_CS-22-07-22.pdf"
+    },
+    {
+     "label": "Brochure Groupe ISM (MBA & Master 2020)",
+     "url": "https://www.lyceemermozdakar.org/medias/mermoz/ISM-Brochure__MBA_Master_2020_compressed.pdf"
+    },
+    {
+     "label": "Ndarinfo — rachat par Galileo",
+     "url": "https://www.ndarinfo.com/EDUCATION-le-Groupe-ISM-vendu-a-l-europeen-Galileo_a18592.html"
+    }
+   ],
+   "checked_on": "2026-12-15"
+  }
+ },
+ {
+  "id_prefix": "0847c850",
+  "name": "ESMT",
+  "facts": {
+   "founded": 1981,
+   "specialty_fr": "École intergouvernementale des télécommunications et du numérique, qui forme des techniciens, licenciés et masters pour toute l'Afrique de l'Ouest.",
+   "story_fr": "L'ESMT a été créée à Dakar en 1981 à l'initiative de sept pays d'Afrique de l'Ouest : Bénin, Burkina Faso, Mali, Mauritanie, Niger, Sénégal et Togo. Le projet a été soutenu par le PNUD, l'Union internationale des télécommunications (UIT) et les coopérations française, suisse et canadienne.",
+   "programs": [
+    "Télécommunications et réseaux",
+    "Informatique et systèmes d'information",
+    "Management et économie numérique"
+   ],
+   "sources": [
+    {
+     "label": "ANAQ-Sup — rapport d'évaluation (master SI)",
+     "url": "https://anaqsup.sn/wp-content/uploads/2023/08/Rapport-Evaluation-externe-Master-pro-SI-spe%CC%81cialite%CC%81-ISI_ESMT-1-2.pdf"
+    },
+    {
+     "label": "EPFL — fiche ESMT",
+     "url": "https://www.epfl.ch/research/domains/exaf/?p=2644"
+    },
+    {
+     "label": "UIT — présentation ESMT",
+     "url": "https://www.itu.int/en/ITU-D/Regional-Presence/Africa/Documents/ESMT%20IoT%2028-30%20June%202017,%20Mauritius.pdf"
+    },
+    {
+     "label": "Osiris — article 2018",
+     "url": "https://osiris.sn/le-nigerien-moussa-saley-adamou-elu-dg-de-l-ecole-superieure-multinationale-de.html"
+    }
+   ],
+   "checked_on": "2026-12-15"
+  }
+ },
+ {
+  "id_prefix": "19dc212f",
+  "name": "CESTI - UCAD",
+  "facts": {
+   "founded": 1965,
+   "specialty_fr": "L'école de journalisme de l'Université Cheikh Anta Diop, qui forme depuis 1965 des journalistes venus de toute l'Afrique francophone.",
+   "story_fr": "Le Centre d'études des sciences et techniques de l'information a été créé en 1965 avec l'appui de l'UNESCO. Rattaché à l'Université Cheikh Anta Diop, il a fêté ses soixante ans en 2025. Ses étudiants y préparent notamment le Diplôme supérieur de journalisme, en trois ans.",
+   "programs": [
+    "Diplôme supérieur de journalisme"
+   ],
+   "sources": [
+    {
+     "label": "SenCampus — fiche CESTI",
+     "url": "https://www.sencampus.com/etablissement/cesti-centre-detudes-des-sciences-et-techniques-de-linformation"
+    },
+    {
+     "label": "Yop / L-Frii — concours CESTI 2025",
+     "url": "https://yop.l-frii.com/formations/ucad-concours-dentree-au-cesti-2025-les-resultats-du-concours-sont-disponibles-niveau-licence-et-bac/"
+    },
+    {
+     "label": "AllAfrica — 60e anniversaire du CESTI",
+     "url": "https://fr.allafrica.com/stories/202506020904.html"
+    },
+    {
+     "label": "Africa Check — fonds audiovisuel du CESTI",
+     "url": "https://africacheck.org/fr/fact-checks/blog/analyse-fonds-audiovisuel-du-cesti-une-mine-inexploitable"
+    }
+   ],
+   "checked_on": "2026-12-15"
+  }
+ },
+ {
+  "id_prefix": "3d4ce994",
+  "name": "BEM Dakar",
+  "facts": {
+   "founded": 2008,
+   "specialty_fr": "Le campus dakarois de BEM Bordeaux, aujourd'hui associé à KEDGE Business School : la première grande école de management française installée en Afrique subsaharienne.",
+   "story_fr": "BEM Dakar a ouvert ses portes à la rentrée 2008, à Sacré-Cœur III. L'École de management de Bordeaux devenait ainsi la première grande école de management française à s'implanter physiquement en Afrique subsaharienne. En 2013, BEM Bordeaux a fusionné avec Euromed Marseille pour former KEDGE Business School, à laquelle le campus de Dakar est associé.",
+   "partners": [
+    "KEDGE Business School (Bordeaux, Marseille)"
+   ],
+   "sources": [
+    {
+     "label": "KEDGE — campus associé de Dakar",
+     "url": "https://student.kedge.edu/about-kedge/campuses/dakar-campus"
+    },
+    {
+     "label": "L'Étudiant — BEM Dakar accueille ses premiers étudiants",
+     "url": "https://www.letudiant.fr/educpros/actualite/bem-dakar-accueille-ses-premiers-etudiants.html"
+    },
+    {
+     "label": "SenCampus — BEM Dakar",
+     "url": "https://www.sencampus.com/ecoles/bem-dakar"
+    },
+    {
+     "label": "Le Grand Frère — BEM",
+     "url": "https://legrandfrere.africa/etablissement/bem/"
+    }
+   ],
+   "checked_on": "2026-12-15"
+  }
+ },
+ {
+  "id_prefix": "b842e009",
+  "name": "Université Amadou Mahtar Mbow",
+  "facts": {
+   "founded": 2012,
+   "specialty_fr": "La deuxième université publique de Dakar, au cœur du pôle urbain de Diamniadio, tournée vers l'ingénierie, l'urbanisme, les géosciences et l'économie.",
+   "story_fr": "Créée par décret le 24 décembre 2012 comme deuxième université publique de Dakar, elle prend en 2015 le nom d'Amadou Mahtar Mbow, ancien directeur général de l'UNESCO. Les cours ont commencé à la rentrée 2019-2020, et le campus de Diamniadio a été inauguré le 1er décembre 2022.",
+   "sources": [
+    {
+     "label": "ANAQ-Sup — rapport d'évaluation (licence Management des organisations)",
+     "url": "https://anaqsup.sn/wp-content/uploads/2025/03/Rapport-de%CC%81valuation-externe-management-des-organisation-UAM.pdf"
+    },
+    {
+     "label": "ANAQ-Sup — rapport d'évaluation (licence Environnement)",
+     "url": "https://anaqsup.sn/wp-content/uploads/2025/01/Rapport-externe-Licence-Environnement-_UAM.pdf"
+    },
+    {
+     "label": "Dakaractu — inauguration",
+     "url": "https://www.dakaractu.com/Inauguration-UAM-de-Diamniadio-Macky-Sall-inaugure-un-bijou-de-7-pavillons-et-de-5-000-lits-d-un-cout-global-de-65_a226908.html"
+    },
+    {
+     "label": "Alwihda Info — inauguration",
+     "url": "https://www.alwihdainfo.com/senegal-l-universite-amadou-mahtar-mbow-inauguree-a119481/"
+    },
+    {
+     "label": "Guindima — fiche UAM",
+     "url": "https://guindima.sn/educa/etablissement/universite-amadou-mahtar-mbow/"
+    }
+   ],
+   "checked_on": "2026-12-15"
+  }
+ }
 ]
