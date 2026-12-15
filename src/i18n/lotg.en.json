@@ -96,5 +96,10 @@
     "readMore": "Read more",
     "readLess": "Show less",
     "goThere": "Take me there"
+  },
+  "moved": {
+    "title": "Smart Dakar has moved",
+    "body": "This copy of the app no longer receives updates. Open the new address: your preferences and favourites come along. Then reinstall the app from there (and remove the old icon).",
+    "cta": "Open the new version"
   }
 }
