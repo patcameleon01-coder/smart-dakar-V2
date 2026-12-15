@@ -8,6 +8,8 @@ import { requireSupabase } from '../lib/supabase'
 import { OrgMark } from '../components/OrgMark'
 import { useEffect, useState, type FormEvent, Fragment } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
+import { Essentials, FactsSections, Story } from '../components/PlaceFacts'
+import { hasStory } from '../lib/api'
 import { useTranslation } from 'react-i18next'
 import { TOP_ICON_BY_SLUG } from '../lib/categories'
 import { embassyFlag } from '../lib/countries'
@@ -196,6 +198,8 @@ export function Detail() {
   const osm = osmRef(e.description_fr)
   const catName = label(e.categories?.slug) ?? (lang === 'en' ? e.categories?.name_en : e.categories?.name_fr) ?? null
   const desc = isImportNote(rawDesc) ? autoDescription(e, catName, lang) : rawDesc
+  const factStory = lang === 'en' ? e.facts?.story_en ?? e.facts?.story_fr : e.facts?.story_fr
+  const story = factStory ?? (!isImportNote(rawDesc) && hasStory(rawDesc) ? rawDesc : null)
   const dist = pos.pos && e.lat != null && e.lng != null ? formatDistance(distanceMeters(pos.pos, { lat: e.lat, lng: e.lng })) : null
   const wa = e.whatsapp ? whatsappHref(e.whatsapp) : null
   const priceAge = ageInDays(e.price_as_of)
@@ -244,6 +248,9 @@ export function Detail() {
         </div>
       </header>
 
+      <Essentials openNow={openNow} dist={dist} area={[e.neighborhood, e.commune].filter(Boolean).join(', ') || null}
+        price={e.price_min != null ? formatXof(e.price_min, i18n.language) : null} founded={e.facts?.founded ?? null} />
+
       {!e.offline_lite && (e.trust ? e.trust !== 'verified' : e.verification !== 'verified') && <Mission slug={e.slug} lang={lang} missing={missing} done={4 - missing.length} />}
 
       <Gallery photos={photos} name={e.name} skipFirst />
@@ -263,7 +270,11 @@ export function Detail() {
         <button className="btn" aria-pressed={fav} onClick={onFav}><Icon name="heart" size={18} style={fav ? { fill: 'currentColor', color: 'var(--red)' } : undefined} />{fav ? t('detail.unfavorite') : t('detail.favorite')}</button>
       </div>
 
-      {desc && <p lang={lang === 'en' && !e.description_en && !isImportNote(rawDesc) ? 'fr' : undefined}>{desc}</p>}
+      {story
+        ? <Story text={story} lang={lang === 'en' && !e.description_en && !(e.facts?.story_en) ? 'fr' : undefined} />
+        : desc && <p lang={lang === 'en' && !e.description_en && !isImportNote(rawDesc) ? 'fr' : undefined}>{desc}</p>}
+
+      {e.facts && <FactsSections facts={e.facts} lang={lang} />}
 
       {(e.highlights?.length ?? 0) > 0 && (
         <section className="card stack highlights" aria-labelledby="h-highlights">

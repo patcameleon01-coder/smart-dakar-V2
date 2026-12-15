@@ -1,0 +1,19 @@
+[
+  {
+    "id_prefix": "d4b3668a",
+    "name": "Université Cheikh Anta Diop",
+    "facts": {
+      "founded": 1957,
+      "specialty_fr": "La plus ancienne université du Sénégal et l'une des plus grandes d'Afrique de l'Ouest francophone : six facultés, des écoles et des instituts de recherche dont l'IFAN.",
+      "story_fr": "Créée le 24 février 1957 sous le nom d'Université de Dakar, elle est officiellement inaugurée le 9 décembre 1959. Elle hérite de l'École africaine de médecine, ouverte en 1918, et de l'Institut français d'Afrique noire (IFAN), créé en 1936. Le 30 mars 1987, quelques mois après la mort de l'historien et anthropologue Cheikh Anta Diop, chercheur de l'IFAN, elle prend son nom. Sa devise : « Lux mea lex », la lumière est ma loi.",
+      "programs": ["Sciences et techniques (FST)", "Lettres et sciences humaines (FLSH)", "Sciences juridiques et politiques (FSJP)", "Sciences économiques et de gestion (FASEG)", "Sciences et technologies de l'éducation et de la formation (FASTEF)", "Médecine, pharmacie et odonto-stomatologie (FMPOS)"],
+      "sources": [
+        { "label": "Site officiel UCAD", "url": "https://www.ucad.sn/" },
+        { "label": "Plateforme Afrique de la Commission européenne", "url": "https://africa-knowledge-platform.ec.europa.eu/node/36885" },
+        { "label": "Brochure UCAD 2022-2023 (Université de Lille)", "url": "https://international-exchanges.univ-lille.fr/fileadmin/ulp2n/2195/brochure_ucad_2022-2023-fr.pdf" },
+        { "label": "ARUA — profil membre", "url": "https://arua.org/?p=9902" }
+      ],
+      "checked_on": "2026-12-15"
+    }
+  }
+]

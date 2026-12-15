@@ -77,5 +77,24 @@
   "gmaps": {
     "find": "Number on Google Maps",
     "hint": "No confirmed number yet for this place: open it on Google Maps to find one."
+  },
+  "facts": {
+    "essential": "At a glance",
+    "story": "Its story",
+    "unique": "What makes it special",
+    "founded": "Founded in {{y}}",
+    "awards": "Awards and rankings",
+    "results": "Pass rates",
+    "programs": "Programmes offered",
+    "accreditations": "Accreditations",
+    "partners": "Partners abroad",
+    "sources": "Sources",
+    "checked": "Checked on {{d}}, from at least two sources.",
+    "openNow": "Open now",
+    "closedNow": "Closed now",
+    "from": "from {{p}}",
+    "readMore": "Read more",
+    "readLess": "Show less",
+    "goThere": "Take me there"
   }
 }

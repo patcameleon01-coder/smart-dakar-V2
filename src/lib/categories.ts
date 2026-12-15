@@ -76,6 +76,7 @@ export const CATEGORY_SEED: CategorySeed[] = [
       { slug: 'stations-service', fr: 'Stations-service', en: 'Petrol stations' },
       { slug: 'paiement-factures', fr: 'Paiement Senelec et Sen’Eau', en: 'Senelec & Sen’Eau payment points' },
       { slug: 'coworking', fr: 'Centres d’affaires et coworking', en: 'Business centres & coworking' },
+      { slug: 'medias', fr: 'Médias : télévision et radio', en: 'Media: TV & radio', icon: 'message' },
       { slug: 'centres-appel', fr: 'Centres d’appels', en: 'Call centres', icon: 'briefcase' },
       { slug: 'recrutement', fr: 'Cabinets de recrutement et intérim', en: 'Recruitment & temp agencies', icon: 'briefcase' },
       { slug: 'pressing', fr: 'Pressing et blanchisserie', en: 'Dry cleaning & laundry' },
