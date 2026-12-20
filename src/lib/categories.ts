@@ -93,12 +93,12 @@ export const CATEGORY_SEED: CategorySeed[] = [
       { slug: 'centres-appel', fr: 'Centres d’appels', en: 'Call centres' },
       { slug: 'recrutement', fr: 'Cabinets de recrutement et intérim', en: 'Recruitment & temp agencies' },
       { slug: 'emploi-insertion', fr: 'Emploi et insertion des jeunes', en: 'Employment & youth integration' },
-      { slug: 'formation-pro', fr: 'Formation professionnelle', en: 'Vocational training' },
     ],
   },
   {
     slug: 'education', fr: 'Éducation et formation', en: 'Education & training', icon: 'graduation-cap',
     children: [
+      { slug: 'formation-pro', fr: 'Formation professionnelle', en: 'Vocational training' },
       { slug: 'ecoles', fr: 'Écoles maternelles, primaires et secondaires', en: 'Nursery, primary & secondary schools' },
       { slug: 'ecoles-catholiques', fr: 'Écoles catholiques', en: 'Catholic schools' },
       { slug: 'ecoles-coraniques', fr: 'Daaras, écoles franco-arabes et instituts islamiques', en: 'Quranic schools (daaras), Franco-Arabic schools & Islamic institutes' },
