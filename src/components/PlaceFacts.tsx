@@ -57,8 +57,12 @@ function FactList({ items }: { items: PlaceFact[] }) {
 export function FactsSections({ facts, lang }: { facts: Facts; lang: 'fr' | 'en' }) {
   const { t, i18n } = useTranslation()
   const specialty = lang === 'en' ? facts.specialty_en ?? facts.specialty_fr : facts.specialty_fr
+  const standing = lang === 'en' ? facts.standing_en ?? facts.standing_fr : facts.standing_fr
+  const influence = lang === 'en' ? facts.influence_en ?? facts.influence_fr : facts.influence_fr
   const blocks: React.ReactNode[] = []
   if (specialty) blocks.push(<section key="sp" className="card stack fact-card" aria-labelledby="h-unique"><h2 id="h-unique"><Icon name="star" size={18} />{t('facts.unique')}</h2><p>{specialty}</p></section>)
+  if (standing) blocks.push(<section key="st" className="card stack fact-card" aria-labelledby="h-standing"><h2 id="h-standing"><Icon name="award" size={18} />{t('facts.standing')}</h2><p>{standing}</p></section>)
+  if (influence) blocks.push(<section key="in" className="card stack fact-card" aria-labelledby="h-influence"><h2 id="h-influence"><Icon name="globe" size={18} />{t('facts.influence')}</h2><p>{influence}</p></section>)
   if (facts.awards?.length) blocks.push(<section key="aw" className="card stack fact-card" aria-labelledby="h-awards"><h2 id="h-awards"><Icon name="award" size={18} />{t('facts.awards')}</h2><FactList items={facts.awards} /></section>)
   if (facts.results?.length) blocks.push(<section key="rs" className="card stack fact-card" aria-labelledby="h-results"><h2 id="h-results"><Icon name="graduation-cap" size={18} />{t('facts.results')}</h2><FactList items={facts.results} /></section>)
   if (facts.programs?.length) blocks.push(<section key="pg" className="card stack fact-card" aria-labelledby="h-programs"><h2 id="h-programs"><Icon name="graduation-cap" size={18} />{t('facts.programs')}</h2><ul className="chips-list">{facts.programs.map((p) => <li key={p}>{p}</li>)}</ul></section>)

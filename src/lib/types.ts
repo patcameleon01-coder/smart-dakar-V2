@@ -102,6 +102,10 @@ export interface PlaceFacts {
   story_fr?: string | null
   story_en?: string | null
   founded?: number | null
+  standing_fr?: string | null   // place / classement au Sénégal
+  standing_en?: string | null
+  influence_fr?: string | null  // rayonnement, influence
+  influence_en?: string | null
   awards?: PlaceFact[]
   results?: PlaceFact[]       // écoles : taux de réussite (BFEM, Bac, CFEE…) par année
   programs?: string[]         // universités : filières
