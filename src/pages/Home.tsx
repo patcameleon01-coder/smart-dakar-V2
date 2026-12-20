@@ -1,6 +1,7 @@
 import { useEffect, useState, type FormEvent } from 'react'
 import { useHomePoint } from '../lib/homePoint'
 import { searchWithOpen } from '../lib/openSearch'
+import { KeyPlacesNear } from '../components/KeyPlacesNear'
 import { WeekendIdeas } from '../components/WeekendIdeas'
 import { Greeting } from '../components/Greeting'
 import { Link, useNavigate } from 'react-router-dom'
@@ -149,6 +150,8 @@ export function Home() {
           ? <ul className="tiles">{nearby.data.map((e) => <EstablishmentCard key={e.id} e={e} variant="tile" categoryLabel={label(e.category_slug)} />)}</ul>
           : <Empty>{t('home.nearbyEmpty')}</Empty>)}
       </section>
+
+      {home && <KeyPlacesNear point={home} />}
 
       <WeekendIdeas />
       <AdBanner />
