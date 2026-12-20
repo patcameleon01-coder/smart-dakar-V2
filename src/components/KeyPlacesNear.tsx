@@ -18,9 +18,14 @@ export function KeyPlacesNear({ point }: { point: { lat: number; lng: number } }
   const [seen, setSeen] = useState(() => typeof IntersectionObserver === 'undefined')
   useEffect(() => {
     if (seen || !ref.current) return
-    const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { setSeen(true); io.disconnect() } }, { rootMargin: '400px' })
-    io.observe(ref.current)
-    return () => io.disconnect()
+    // On attend que le haut de la page soit affiché (sinon le bloc, encore remonté par les squelettes, paraîtrait déjà visible).
+    let io: IntersectionObserver | undefined
+    const start = window.setTimeout(() => {
+      if (!ref.current) return
+      io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { setSeen(true); io?.disconnect() } }, { rootMargin: '300px' })
+      io.observe(ref.current)
+    }, 2500)
+    return () => { window.clearTimeout(start); io?.disconnect() }
   }, [seen])
   if (!seen) return <div ref={ref} style={{ minHeight: 120 }} aria-hidden="true" />
   return <KeyPlacesList point={point} />
