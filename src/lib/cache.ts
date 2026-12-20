@@ -65,16 +65,33 @@ export function writeCache<T>(key: string, data: T): void {
  * Réseau d'abord ; en cas d'échec, repli sur la dernière copie locale, signalée « stale ».
  * Une donnée issue du cache n'est jamais présentée comme fraîche.
  */
-export async function withCache<T>(key: string, fetcher: () => Promise<T>): Promise<Loaded<T>> {
-  try {
-    const data = await fetcher()
-    writeCache(key, data)
-    return { data, stale: false }
-  } catch (err) {
-    const hit = readCache<T>(key)
-    if (hit) return { data: hit.data, stale: true, savedAt: hit.savedAt }
-    throw err
-  }
+/** Requêtes identiques simultanées : une seule part sur le réseau, les autres attendent la même réponse. */
+const inflight = new Map<string, Promise<unknown>>()
+/** Référentiels qui changent rarement (catégories, quartiers…) : réponse récente gardée en mémoire quelques minutes. */
+const recent = new Map<string, { at: number; data: unknown }>()
+
+export async function withCache<T>(key: string, fetcher: () => Promise<T>, opts?: { shareMs?: number }): Promise<Loaded<T>> {
+  const shareMs = opts?.shareMs ?? 0
+  const hot = recent.get(key)
+  if (shareMs > 0 && hot && Date.now() - hot.at < shareMs) return { data: hot.data as T, stale: false }
+  const pending = inflight.get(key) as Promise<Loaded<T>> | undefined
+  if (pending) return pending
+  const run = (async (): Promise<Loaded<T>> => {
+    try {
+      const data = await fetcher()
+      writeCache(key, data)
+      if (shareMs > 0) recent.set(key, { at: Date.now(), data })
+      return { data, stale: false }
+    } catch (err) {
+      const hit = readCache<T>(key)
+      if (hit) return { data: hit.data, stale: true, savedAt: hit.savedAt }
+      throw err
+    } finally {
+      inflight.delete(key)
+    }
+  })()
+  inflight.set(key, run)
+  return run
 }
 
 export function clearCache(): void {

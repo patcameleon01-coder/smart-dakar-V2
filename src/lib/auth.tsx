@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from 'react'
+import { createContext, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import type { Session, User } from '@supabase/supabase-js'
 import { supabase } from './supabase'
 import type { Role } from './types'
@@ -21,10 +21,17 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [roles, setRoles] = useState<Role[]>([])
   const [loading, setLoading] = useState(Boolean(supabase))
 
-  async function loadRoles(uid: string | undefined) {
-    if (!supabase || !uid) return setRoles([])
-    const { data } = await supabase.from('user_roles').select('role').eq('user_id', uid)
-    setRoles(((data ?? []) as { role: Role }[]).map((r) => r.role))
+  const rolesInflight = useRef<{ uid: string; p: Promise<void> } | null>(null)
+  function loadRoles(uid: string | undefined): Promise<void> {
+    if (!supabase || !uid) { setRoles([]); return Promise.resolve() }
+    // La session initiale et l'écoute d'authentification déclenchent la même lecture : une seule requête.
+    if (rolesInflight.current?.uid === uid) return rolesInflight.current.p
+    const p = (async () => {
+      const { data } = await supabase.from('user_roles').select('role').eq('user_id', uid)
+      setRoles(((data ?? []) as { role: Role }[]).map((r) => r.role))
+    })().finally(() => { if (rolesInflight.current?.p === p) rolesInflight.current = null })
+    rolesInflight.current = { uid, p }
+    return p
   }
 
   useEffect(() => {

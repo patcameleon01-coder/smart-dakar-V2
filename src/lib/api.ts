@@ -33,7 +33,7 @@ export async function listCategories(): Promise<Loaded<Category[]>> {
     const { data, error } = await sb.from('categories').select('*').order('sort_order')
     if (error) throw error
     return data as Category[]
-  })
+  }, { shareMs: 300_000 })
 }
 
 export interface SearchParams {
@@ -253,7 +253,7 @@ export async function listQuartiers(): Promise<Loaded<Quartier[]>> {
       if (!data || data.length < 1000) break
     }
     return all
-  })
+  }, { shareMs: 300_000 })
 }
 
 export interface Reflexes { fr: [string, string][]; en: [string, string][] }
@@ -274,7 +274,7 @@ export async function listCommunePoints(): Promise<Loaded<{ commune: string; lat
     const { data, error } = await sb.from('commune_points').select('commune,lat,lng')
     if (error) throw error
     return data as { commune: string; lat: number; lng: number }[]
-  })
+  }, { shareMs: 300_000 })
 }
 
 /** Numéros d'urgence publiés : toujours accompagnés de leur source et de leur date de consultation. */

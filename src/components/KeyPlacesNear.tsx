@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { Icon } from './Icon'
@@ -11,7 +12,21 @@ import { TOP_ICON_BY_SLUG } from '../lib/categories'
 /** Types de lieux essentiels : on affiche le plus proche de chacun, sans que l'utilisateur ait à chercher. */
 export const KEY_CATEGORIES = ['urgences', 'hopitaux', 'pharmacies', 'commissariats', 'mairies', 'banques', 'gares-routieres'] as const
 
+/** Les 7 recherches ne partent que lorsque le bloc approche de l'écran : l'ouverture de l'accueil n'attend pas ce bloc. */
 export function KeyPlacesNear({ point }: { point: { lat: number; lng: number } }) {
+  const ref = useRef<HTMLDivElement>(null)
+  const [seen, setSeen] = useState(() => typeof IntersectionObserver === 'undefined')
+  useEffect(() => {
+    if (seen || !ref.current) return
+    const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { setSeen(true); io.disconnect() } }, { rootMargin: '400px' })
+    io.observe(ref.current)
+    return () => io.disconnect()
+  }, [seen])
+  if (!seen) return <div ref={ref} style={{ minHeight: 120 }} aria-hidden="true" />
+  return <KeyPlacesList point={point} />
+}
+
+function KeyPlacesList({ point }: { point: { lat: number; lng: number } }) {
   const { t } = useTranslation()
   const { label } = useCategoryLabel()
   const r = useLoaded(async () => {
