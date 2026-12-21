@@ -4,6 +4,21 @@ import { BackendMissing, Empty, ErrorBox, Loading, Notice } from '../components/
 import { useAsync, useDebounced } from '../lib/hooks'
 import { listLines, NETWORKS, type LineRow, type Network } from '../lib/transit'
 
+/** Regroupe l'aller et le retour d'une même ligne (même réseau, même numéro, mêmes terminus) en une seule entrée. */
+export function mergeDirections(rows: LineRow[]): (LineRow & { bothWays: boolean })[] {
+  const out = new Map<string, LineRow & { bothWays: boolean }>()
+  for (const l of rows) {
+    const ends = [l.terminus_a ?? '', l.terminus_b ?? ''].map(norm).sort().join('|')
+    const key = `${l.network}:${norm(l.code)}:${ends}`
+    const prev = out.get(key)
+    if (!prev) { out.set(key, { ...l, bothWays: false }); continue }
+    // On garde l'entrée qui a le plus d'arrêts renseignés.
+    const keep = l.via.length > prev.via.length ? { ...l } : { ...prev }
+    out.set(key, { ...keep, bothWays: true })
+  }
+  return [...out.values()]
+}
+
 const norm = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
 
 /** Annuaire des lignes (AFTU, Dem Dikk, TER, BRT) : terminus et arrêts tels que les donnent les sources. */
@@ -13,7 +28,7 @@ export function LinesPage() {
   const [q, setQ] = useState('')
   const dq = useDebounced(q)
   const res = useAsync(listLines, [])
-  const rows = (res.data ?? []).filter((l) => (net === 'all' || l.network === net)
+  const rows = mergeDirections(res.data ?? []).filter((l) => (net === 'all' || l.network === net)
     && (!dq.trim() || norm([l.code, l.name, l.terminus_a, l.terminus_b, ...l.via].filter(Boolean).join(' ')).includes(norm(dq))))
 
   return (
@@ -35,12 +50,13 @@ export function LinesPage() {
   )
 }
 
-function LineItem({ l }: { l: LineRow }) {
+function LineItem({ l }: { l: LineRow & { bothWays?: boolean } }) {
   const { t } = useTranslation()
   return (
     <li className="item">
       <span className="title"><span className="badge">{t(`trip.network.${l.network}`)}</span> {t('trip.line')} {l.code}</span>
-      <span>{[l.terminus_a, l.terminus_b].filter(Boolean).join(' ⇄ ') || l.name}</span>
+      <span>{l.terminus_a && l.terminus_a === l.terminus_b ? t('lines.sameEnds', { name: l.terminus_a }) : [l.terminus_a, l.terminus_b].filter(Boolean).join(' ⇄ ') || l.name}</span>
+      {l.bothWays && <span className="muted small">{t('lines.bothWays')}</span>}
       {l.via.length > 0 && (
         <details>
           <summary>{t('lines.stops', { n: l.via.length })}</summary>

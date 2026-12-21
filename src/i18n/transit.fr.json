@@ -83,6 +83,8 @@
     "all": "Tous",
     "empty": "Aucune ligne publiée pour le moment.",
     "stops": "{{n}} arrêts ou repères",
-    "source": "Source"
+    "source": "Source",
+    "bothWays": "Aller et retour (même itinéraire en sens inverse)",
+    "sameEnds": "Départ et arrivée : {{name}}"
   }
 }
