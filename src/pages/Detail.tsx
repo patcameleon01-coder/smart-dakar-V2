@@ -330,7 +330,7 @@ export function Detail() {
       <Reflexes id={e.id} />
 
       {e.lat != null && e.geo_precision === 'street' && <p className="muted small">{t('trust.approx')}</p>}
-      {e.lat != null && e.lng != null && <TripPlanner dest={{ lat: e.lat, lng: e.lng, name: e.name, neighborhood: e.neighborhood, commune: e.commune }} />}
+      {e.lat != null && e.lng != null && <TripPlanner dest={{ id: e.id, lat: e.lat, lng: e.lng, name: e.name, neighborhood: e.neighborhood, commune: e.commune }} />}
 
       {(e.price_min != null || e.price_history.length > 0) && (
       <section className="card stack" aria-labelledby="h-price">

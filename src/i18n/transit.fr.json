@@ -69,7 +69,11 @@
     "legRideNet": "Prenez le {{net}}",
     "wideWalk": "Aucune ligne ne passe à moins de 500 m du départ et de l'arrivée. Voici les trajets avec un peu plus de marche (jusqu'à {{m}} m) :",
     "share": "Partager sur WhatsApp",
-    "shareNote": "Durées estimées, hors embouteillages. Vérifiez auprès de l'opérateur."
+    "shareNote": "Durées estimées, hors embouteillages. Vérifiez auprès de l'opérateur.",
+    "nearTitle": "Lignes à proximité",
+    "nearHelp": "Lignes publiées les plus proches de ce lieu. Distance à vol d'oiseau jusqu'au tracé : la marche réelle peut être plus longue.",
+    "nearStop": "À environ {{d}} · repère : {{name}}",
+    "nearApprox": "position d'arrêt approximative"
   },
   "lines": {
     "title": "Lignes de transport",

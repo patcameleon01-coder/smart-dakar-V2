@@ -97,6 +97,25 @@ export async function linesForPlace(places: string[]): Promise<PlaceLine[]> {
   return (data ?? []) as PlaceLine[]
 }
 
+export interface NearLine { line_id: string; network: Network; code: string; name: string; terminus_a: string | null; terminus_b: string | null; stop_name: string | null; walk_m: number; approx: boolean }
+
+/** Lignes publiées les plus proches d'une fiche (table précalculée, distance à vol d'oiseau jusqu'au tracé). */
+export async function linesNearEstablishment(id: string): Promise<NearLine[]> {
+  if (!supabase) return []
+  const { data, error } = await supabase
+    .from('establishment_transit')
+    .select('stop_name,walk_m,approx,rank,transit_lines(id,network,code,name,terminus_a,terminus_b)')
+    .eq('establishment_id', id)
+    .order('rank')
+    .limit(6)
+  if (error) throw error
+  type Row = { stop_name: string | null; walk_m: number; approx: boolean; transit_lines: { id: string; network: Network; code: string; name: string; terminus_a: string | null; terminus_b: string | null } | { id: string; network: Network; code: string; name: string; terminus_a: string | null; terminus_b: string | null }[] | null }
+  return ((data ?? []) as unknown as Row[]).flatMap((r) => {
+    const l = Array.isArray(r.transit_lines) ? r.transit_lines[0] : r.transit_lines
+    return l ? [{ line_id: l.id, network: l.network, code: l.code, name: l.name, terminus_a: l.terminus_a, terminus_b: l.terminus_b, stop_name: r.stop_name, walk_m: r.walk_m, approx: r.approx }] : []
+  })
+}
+
 export async function nearestStations(to: Point): Promise<Station[]> {
   if (!supabase) return []
   const { data, error } = await supabase.rpc('nearest_stations', { d_lat: to.lat, d_lng: to.lng })

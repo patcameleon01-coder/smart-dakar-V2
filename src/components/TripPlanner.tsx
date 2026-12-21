@@ -9,11 +9,11 @@ import { directionsUrl, formatDistance } from '../lib/geo'
 import { useAsync, useDebounced } from '../lib/hooks'
 import { usePosition } from '../lib/position'
 import {
-  adviceForDistance, linesForPlace, nearestHubs, nearestStations, placeTerms, planTripV2, straight, walkMinutes, WIDE_WALK_M,
+  adviceForDistance, linesForPlace, linesNearEstablishment, nearestHubs, nearestStations, placeTerms, planTripV2, straight, walkMinutes, WIDE_WALK_M,
   type Point, type TripLeg, type TripPlan,
 } from '../lib/transit'
 
-interface Dest extends Point { name: string; neighborhood?: string | null; commune?: string | null }
+interface Dest extends Point { id?: string; name: string; neighborhood?: string | null; commune?: string | null }
 
 /**
  * « Comment s'y rendre » : propose, pour une destination, des trajets en transport en commun (lignes réelles et arrêts),
@@ -38,6 +38,7 @@ export function TripPlanner({ dest }: { dest: Dest }) {
     return { list: await planTripV2(origin, D, WIDE_WALK_M), wide: true }
   }, [origin?.lat, origin?.lng, dest.lat, dest.lng])
   const area = useAsync(() => linesForPlace(placeTerms(dest)), [dest.neighborhood, dest.commune])
+  const near = useAsync(() => (dest.id ? linesNearEstablishment(dest.id) : Promise.resolve([])), [dest.id])
   const rail = useAsync(() => nearestStations(D), [dest.lat, dest.lng])
   const hubs = useAsync(() => nearestHubs(D), [dest.lat, dest.lng])
 
@@ -105,6 +106,22 @@ export function TripPlanner({ dest }: { dest: Dest }) {
               {(plans.data?.list ?? []).map((p, i) => <PlanCard key={i} plan={p} best={i === 0} route={`${origin.name ?? t('trip.myPosition')} → ${dest.name}`} />)}
             </ol>
           ) : <p className="muted">{t('trip.noneFound')}</p>}
+        </div>
+      )}
+
+      {(near.data ?? []).length > 0 && (
+        <div className="stack">
+          <h3>{t('trip.nearTitle')}</h3>
+          <p className="muted small">{t('trip.nearHelp')}</p>
+          <ul className="list">
+            {(near.data ?? []).map((l) => (
+              <li key={l.line_id} className="item">
+                <span className="title"><span className="badge">{netLabel(l.network)}</span> {t('trip.line')} {l.code}</span>
+                <span className="muted">{[l.terminus_a, l.terminus_b].filter(Boolean).join(' ⇄ ')}</span>
+                <span className="muted small">{t('trip.nearStop', { d: formatDistance(l.walk_m) ?? '', name: l.stop_name ?? '' })}{l.approx ? ` · ${t('trip.nearApprox')}` : ''}</span>
+              </li>
+            ))}
+          </ul>
         </div>
       )}
 

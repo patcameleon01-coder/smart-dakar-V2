@@ -69,7 +69,11 @@
     "legRideNet": "Take the {{net}}",
     "wideWalk": "No line passes within 500 m of both start and destination. Here are routes with a bit more walking (up to {{m}} m):",
     "share": "Share on WhatsApp",
-    "shareNote": "Estimated times, excluding traffic. Check with the operator."
+    "shareNote": "Estimated times, excluding traffic. Check with the operator.",
+    "nearTitle": "Lines nearby",
+    "nearHelp": "Published lines closest to this place. Straight-line distance to the route: the actual walk may be longer.",
+    "nearStop": "About {{d}} away · landmark: {{name}}",
+    "nearApprox": "approximate stop position"
   },
   "lines": {
     "title": "Transport lines",
