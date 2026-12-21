@@ -16,6 +16,11 @@ describe('emblèmes des fiches', () => {
     expect(logo('ter', 'Gare TER Colobane')).toBe('logo:TER Dakar Logo.svg')
     expect(logo('universites', 'CESTI - UCAD')).toBe('logo:Logo Université Cheikh-Anta-Diop.svg')
   })
+  it('PAMECAS : logo fourni par l’administrateur pour toutes les agences', () => {
+    expect(emblemFor('banques', 'PAMECAS — agence Médina')?.src).toBe('/logos/pamecas.jpg')
+    expect(emblemFor('banques', 'Pamecas Bargny — agence Bargny')?.kind).toBe('logo')
+    expect(emblemFor('banques', 'Banque sans rapport')).toBeNull()
+  })
   it('ne détourne pas un nom sans rapport', () => {
     expect(logo('mosquees', 'Grande Mosquée UCAD')).toBeNull()
     expect(logo('plages', 'Plage de la BCEAO')).toBeNull()

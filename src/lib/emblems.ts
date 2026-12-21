@@ -29,6 +29,7 @@ const BRANDS: Array<[RegExp, string, string, string[]?]> = [
   [/^auchan\b/i, 'Auchan Retail logo.svg', 'Auchan'],
   [/^casino\b/i, 'Logo of Casino Supermarchés.svg', 'Casino'],
   [/^(la )?brioche dor[ée]e\b/i, '/logos/brioche-doree.png', 'La Brioche Dorée'],
+  [/\bpamecas\b/i, '/logos/pamecas.jpg', 'PAMECAS'],
   [/^kfc\b/i, 'KFC 2026 (wordmark).svg', 'KFC'],
   [/^axa\b/i, 'AXA Logo.svg', 'AXA'],
   [/\bnovotel\b/i, 'Novotel logo 2019.png', 'Novotel'],
