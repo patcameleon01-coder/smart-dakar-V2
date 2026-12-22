@@ -21,6 +21,11 @@ describe('emblèmes des fiches', () => {
     expect(emblemFor('banques', 'Pamecas Bargny — agence Bargny')?.kind).toBe('logo')
     expect(emblemFor('banques', 'Banque sans rapport')).toBeNull()
   })
+  it('Sonatel : logo Wikimedia Commons', () => {
+    expect(logo('electronique', 'Sonatel — Agence Orange des Almadies')).toBe('logo:Sonatel logo.svg')
+    expect(logo('electronique', 'Sonatel (Grand Yoff)')).toBe('logo:Sonatel logo.svg')
+    expect(logo('banques', 'CBAO — agence Sud Foire (Cité Sonatel II)')).not.toBe('logo:Sonatel logo.svg')
+  })
   it('ne détourne pas un nom sans rapport', () => {
     expect(logo('mosquees', 'Grande Mosquée UCAD')).toBeNull()
     expect(logo('plages', 'Plage de la BCEAO')).toBeNull()

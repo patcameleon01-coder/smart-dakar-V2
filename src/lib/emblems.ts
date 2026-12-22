@@ -25,6 +25,7 @@ const BRANDS: Array<[RegExp, string, string, string[]?]> = [
   [/^cbao\b/i, 'Logo CBAO groupe Attijari Wafa Bank.jpg', 'CBAO'],
   [/^banque atlantique\b/i, 'Logo-banque-atlantique.png', 'Banque Atlantique'],
   [/^bceao\b|banque centrale des [ée]tats/i, 'Central Bank of West African States wordmark.svg', 'BCEAO'],
+  [/^sonatel\b/i, 'Sonatel logo.svg', 'Sonatel'],
   [/^orange\b/i, 'Orange logo.svg', 'Orange'],
   [/^auchan\b/i, 'Auchan Retail logo.svg', 'Auchan'],
   [/^casino\b/i, 'Logo of Casino Supermarchés.svg', 'Casino'],
