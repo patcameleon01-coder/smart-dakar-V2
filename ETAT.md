@@ -450,3 +450,10 @@ data/seed/sante-2026-11-15.csv OK. Autres thèmes fait (18-19/11, dpl_ELmDC1iC7M
 - Découverte du jour : uniquement `emblematic = true` (41 lieux, migration 049).
 - Rubrique Cimetières (26 fiches, OSM + Google Maps ; statut municipal d'après Le Soleil, juin 2025) — migration 050.
 - À faire : géolocaliser les ~1 340 quartiers sans coordonnées ; tester le pseudo avec un compte réel.
+
+## 2026-12-23 — Robots : plus comptés, robots.txt fermé (déployé, commit 035135d)
+- Constat : pic de visites du 23/12 = ShapBot (≈14 000 requêtes, 16:58–17:14 UTC, 695 événements `visit` gonflés dans app_events). Visiteurs réels ≈ normal.
+- analytics.ts : `isAutomated()` (navigator.webdriver ou UA bot/crawl/headless/curl/python-requests…) → plus de `visit`/`standalone`/`install`/stat de fiche pour les robots. Tests : src/lib/analytics.bot.test.ts. Contrôle Chrome : visiteur normal compté 1 fois, ShapBot non compté.
+- api/robots.ts : ShapBot, GPTBot, ClaudeBot, CCBot, Google-Extended, PerplexityBot, Bytespider, Amazonbot, Ahrefs, Semrush… en Disallow: /. Googlebot, Bing et aperçus de liens (WhatsApp, Facebook, Telegram…) restent autorisés (référencement + partage). Test : tests/functions/robots.test.ts.
+- Pare-feu Vercel : NON appliqué (l'intégration MCP n'a pas accès : 404 « Seawall Config not found »). À faire par Mabanza : reconnecter l'intégration Vercel, ou activer Firewall › Bot Protection / AI Bots dans le tableau de bord.
+- Reste à décider : exception par IP pour sa machine (IP à fournir), nettoyage des 695 événements du 23/12 (16:55–17:20 UTC).
