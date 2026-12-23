@@ -1,7 +1,12 @@
 // @vitest-environment node
 import { describe, expect, it } from 'vitest'
-import { isBlockedAgent } from '../../api/_botGuard'
 import middleware, { config } from '../../middleware'
+
+// La garde est testée à travers le middleware lui-même (une seule unité, sans import à résoudre au démarrage).
+function isBlockedAgent(ua: string | null | undefined): boolean {
+  const headers: Record<string, string> = ua == null ? {} : { 'user-agent': ua }
+  return middleware(new Request('https://smart-dakar-v2-final.vercel.app/', { headers }))?.status === 403
+}
 
 const BROWSERS = [
   'Mozilla/5.0 (Linux; Android 12; TECNO KG5k) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36',
