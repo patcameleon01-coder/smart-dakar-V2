@@ -8,6 +8,18 @@ const ANON = 'sd_anon'
 const LAST = 'sd_visit_day'
 const STAFF = 'sd:staff-device'
 
+/**
+ * Robots et navigateurs pilotés par script : leurs chargements de page ne comptent jamais comme des visites
+ * (un robot n'a pas de stockage entre deux chargements, donc chaque passage créerait une « nouvelle » visite).
+ */
+const AUTOMATED = /bot|crawl|spider|scrap|headless|lighthouse|phantomjs|puppeteer|playwright|python-requests|curl\/|wget\/|httpx|aiohttp|go-http-client|libwww/i
+export function isAutomated(): boolean {
+  try {
+    if (navigator.webdriver === true) return true
+    return AUTOMATED.test(navigator.userAgent || '')
+  } catch { return false }
+}
+
 /** Appareil d'un membre de l'équipe : ses visites ne comptent jamais dans les statistiques. */
 export function isStaffDevice(): boolean {
   try { return localStorage.getItem(STAFF) === '1' } catch { return false }
@@ -31,14 +43,14 @@ export function anonId(): string | null {
 }
 
 async function send(kind: 'visit' | 'standalone' | 'install'): Promise<void> {
-  if (isStaffDevice()) return
+  if (isStaffDevice() || isAutomated()) return
   const id = anonId()
   if (!id || !supabase) return
   try { await supabase.rpc('track_app_event', { p_anon: id, p_kind: kind }) } catch { /* facultatif */ }
 }
 
 export function trackUsage(): void {
-  if (!supabase) return
+  if (!supabase || isAutomated()) return
   try { if (navigator.doNotTrack === '1') return } catch { /* ignoré */ }
   const day = new Date().toISOString().slice(0, 10)
   try {
@@ -65,7 +77,7 @@ const sentPlace = new Set<string>()
  * par fiche, type et jour et par appareil. Respecte « Ne pas suivre ». Jamais bloquant.
  */
 export function trackPlace(establishmentId: string, kind: PlaceEvent): void {
-  if (!supabase || !establishmentId || isStaffDevice()) return
+  if (!supabase || !establishmentId || isStaffDevice() || isAutomated()) return
   try { if (navigator.doNotTrack === '1') return } catch { /* ignoré */ }
   const key = `${establishmentId}:${kind}:${new Date().toISOString().slice(0, 10)}`
   if (sentPlace.has(key)) return
