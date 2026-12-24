@@ -86,6 +86,7 @@ export const CATEGORY_SEED: CategorySeed[] = [
       { slug: 'nettoyage-domicile', fr: 'Nettoyage et entretien à domicile', en: 'Home cleaning & maintenance' },
       { slug: 'artisans', fr: 'Autres artisans et réparateurs', en: 'Other craftspeople & repairers' },
       { slug: 'orphelinats', fr: 'Orphelinats et pouponnières', en: 'Orphanages & infant homes', icon: 'home' },
+      { slug: 'aide-enfance', fr: 'Aide et protection de l’enfance', en: 'Child support & protection', icon: 'home' },
     ],
   },
   {

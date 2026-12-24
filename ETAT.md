@@ -469,3 +469,8 @@ data/seed/sante-2026-11-15.csv OK. Autres thèmes fait (18-19/11, dpl_ELmDC1iC7M
 - 12 fiches publiées (5 recoupées, 7 « à vérifier »), 4 brouillons (Guédiawaye ×2, Grace And Mercy, Keur Sokhna Diarra). Mots-clés de recherche ajoutés.
 - Écartés : Le refuge des cœurs (Bayakh, hors région), Maison Rose et Centre de premier accueil (adresses de refuge, discrétion), Fatima Zahra (aucune adresse), Serigne Abass Grand Yoff (classé site religieux).
 - À décider : masquer l'invitation à ajouter une photo sur ces fiches (enfants).
+
+## 2026-12-24 (suite) — Rubrique « Aide et protection de l'enfance » (base en ligne ; code non poussé)
+- Migration `aide_enfance` appliquée directement sur Supabase (SQL conservé dans supabase_migrations.schema_migrations, pas de fichier local).
+- 35 fiches publiées, 5 brouillons (Casa di Ibrahima, Apehs, Sourire des enfants, Éclats de Sourire, Enfants Soleil Malika = fermé en mars 2026). 6 fiches sans position.
+- Urgences : 116 (Ginddi) et 800 805 805 (AJS). Exclus volontairement : Maison Rose, Centre de premier accueil (adresses de refuge).
