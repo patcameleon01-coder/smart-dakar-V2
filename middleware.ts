@@ -11,16 +11,16 @@ const KNOWN_BAD =
 
 /** Moteurs de recherche et robots d'aperçu de lien (partage WhatsApp, Telegram, Facebook…) : utiles au site. */
 const ALLOWED_BOTS =
-  /googlebot|google-inspectiontool|googleother|storebot-google|google-site-verification|bingbot|bingpreview|msnbot|duckduckbot|applebot|yandexbot|baiduspider|qwantify|bravebot|facebookexternalhit|whatsapp|twitterbot|telegrambot|linkedinbot|slackbot|discordbot|pinterest|skypeuripreview|vkshare/i
+  /googlebot|google-inspectiontool|googleother|storebot-google|google-site-verification|bingbot|bingpreview|msnbot|duckduckbot|applebot|yandexbot|baiduspider|qwantify|bravebot|facebookexternalhit|whatsapp|twitterbot|telegrambot|linkedinbot|slackbot|discordbot|pinterest|skypeuripreview|vkshare|instagram|threads|snapchat|snap url preview|viber|tiktokspider|redditbot|line\/|linespider|kakaotalk|signal|microsoft teams|msteams|teamsbot|google-pagerenderer|googlemessages|cardyb|bluesky|mastodon|iframely|embedly|zoombot|webex|imessage|tumblr|flipboard|mattermost|rocket\.chat/i
 
 /** Tout autre visiteur qui s'annonce comme un robot. */
 const GENERIC_BOT = /bot|crawl|spider|scrap|slurp/i
 
 function isBlockedAgent(userAgent: string | null | undefined): boolean {
   const ua = (userAgent ?? '').trim()
-  if (ua.length < 8) return true // un vrai navigateur envoie toujours une identité complète
   if (KNOWN_BAD.test(ua)) return true
   if (ALLOWED_BOTS.test(ua)) return false
+  if (ua.length < 8) return true // un vrai navigateur envoie toujours une identité complète
   return GENERIC_BOT.test(ua)
 }
 

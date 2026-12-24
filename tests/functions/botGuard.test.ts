@@ -31,6 +31,17 @@ const ALLOWED = [
   'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_5) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/13.1.1 Safari/605.1.15 (Applebot/0.1; +http://www.apple.com/go/applebot)',
   'facebookexternalhit/1.1 (+http://www.facebook.com/externalhit_uatext.php)',
   'WhatsApp/2.23.20.0 A',
+  'WhatsApp/2.23.20.0 N',
+  'WhatsApp/2.2587.9 W',
+  'Viber',
+  'Mozilla/5.0 (compatible; Snap URL Preview Service; bot; snapchat; https://developers.snap.com/robots)',
+  'Mozilla/5.0 (compatible; TikTokSpider; ttspider-feedback@tiktok.com)',
+  'Mozilla/5.0 (compatible; redditbot/1.0; +http://www.reddit.com/feedback)',
+  'facebookexternalhit/1.1;line-poker/1.0',
+  'Mozilla/5.0 (Windows NT 6.1; WOW64) SkypeUriPreview Preview/0.5 skype-url-preview@microsoft.com',
+  'Mozilla/5.0 (compatible; Pinterestbot/1.0; +http://www.pinterest.com/bot.html)',
+  'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_11_1) AppleWebKit/601.2.4 (KHTML, like Gecko) Version/9.0.1 Safari/601.2.4 facebookexternalhit/1.1 Facebot Twitterbot/1.0',
+  'Mozilla/5.0 (compatible; Bluesky Cardyb/1.1; +mailto:support@bsky.app)',
   'Twitterbot/1.0',
   'TelegramBot (like TwitterBot)',
   'LinkedInBot/1.0 (compatible; Mozilla/5.0; Apache-HttpClient +http://www.linkedin.com)',
@@ -78,7 +89,7 @@ describe('middleware', () => {
   it('laisse passer un visiteur normal, Googlebot et WhatsApp', () => {
     expect(middleware(req('/lieu/pharmacie-x', { 'user-agent': BROWSERS[0] }))).toBeUndefined()
     expect(middleware(req('/sitemap.xml', { 'user-agent': ALLOWED[0] }))).toBeUndefined()
-    expect(middleware(req('/lieu/x', { 'user-agent': ALLOWED[8] }))).toBeUndefined()
+    expect(middleware(req('/lieu/x', { 'user-agent': ALLOWED.find((u) => u.startsWith('WhatsApp'))! }))).toBeUndefined()
   })
 
   it('laisse robots.txt lisible même pour un robot refusé', () => {
