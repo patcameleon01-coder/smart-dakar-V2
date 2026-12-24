@@ -103,5 +103,88 @@
     "title": "Smart Dakar has moved",
     "body": "This copy of the app no longer receives updates. Open the new address: your preferences and favourites come along. Then reinstall the app from there (and remove the old icon).",
     "cta": "Open the new version"
+  },
+  "festive": {
+    "label": "Holiday message",
+    "close": "Close message",
+    "bang": "!",
+    "soonText": "Smart Dakar wishes you happy preparations.",
+    "newYear": {
+      "day": "Happy New Year {{year}}",
+      "text": "Health, peace and success to you and your loved ones."
+    },
+    "yearEnd": {
+      "day": "Happy holidays",
+      "text": "Smart Dakar wishes you a lovely time with your loved ones."
+    },
+    "christmas": {
+      "soon": "Christmas is coming",
+      "day": "Merry Christmas",
+      "text": "Peace and joy to you and your loved ones."
+    },
+    "women": {
+      "day": "Happy International Women’s Day",
+      "text": "A tribute to all the women who bring Dakar to life."
+    },
+    "easter": {
+      "soon": "Easter is coming",
+      "day": "Happy Easter",
+      "text": "Peace and joy to you and your loved ones."
+    },
+    "independence": {
+      "soon": "Independence Day is coming",
+      "day": "Happy Independence Day",
+      "text": "Long live Senegal: one people, one goal, one faith."
+    },
+    "labour": {
+      "day": "Happy Labour Day",
+      "text": "Thank you to everyone who keeps Dakar moving."
+    },
+    "ascension": {
+      "day": "Happy Ascension Day",
+      "text": "Peace and joy to you and your loved ones."
+    },
+    "pentecost": {
+      "day": "Happy Pentecost",
+      "text": "Peace and joy to you and your loved ones."
+    },
+    "assumption": {
+      "day": "Happy Assumption Day",
+      "text": "Peace and joy to you and your loved ones."
+    },
+    "allSaints": {
+      "day": "Happy All Saints’ Day",
+      "text": "A thought for your loved ones, near and far."
+    },
+    "ramadan": {
+      "soon": "Ramadan is coming",
+      "day": "Ramadan Mubarak",
+      "text": "A month of peace, sharing and health for you and your loved ones."
+    },
+    "korite": {
+      "soon": "Korité (Eid al-Fitr) is coming",
+      "day": "Happy Korité (Eid al-Fitr)",
+      "text": "Peace, forgiveness and sharing with your loved ones."
+    },
+    "tabaski": {
+      "soon": "Tabaski (Eid al-Adha) is coming",
+      "day": "Happy Tabaski (Eid al-Adha)",
+      "text": "Health, sharing and happiness with your family."
+    },
+    "tamkharit": {
+      "soon": "Tamkharit (Ashura) is coming",
+      "day": "Happy Tamkharit",
+      "text": "Peace and sharing with your loved ones."
+    },
+    "magal": {
+      "soon": "The Grand Magal of Touba is coming",
+      "day": "Happy Magal",
+      "text": "Enjoy the celebration, and travel safely."
+    },
+    "gamou": {
+      "soon": "Gamou (Mawlid) is coming",
+      "day": "Happy Gamou (Mawlid)",
+      "text": "Enjoy the celebration, and travel safely."
+    }
   }
 }

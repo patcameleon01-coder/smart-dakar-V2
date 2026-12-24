@@ -72,7 +72,7 @@ a.item:hover, .item:hover { border-color: transparent; box-shadow: var(--shadow-
 .badge.bad { background: color-mix(in srgb, var(--red) 12%, var(--surface)); color: #b0141b; }
 :root[data-theme='dark'] .badge.bad { color: var(--red); }
 .badge.warn { background: color-mix(in srgb, var(--yellow) 45%, var(--surface)); color: var(--yellow-ink); border: 0; }
-section > h2::before { display: none; }
+section > h2::before { }
 
 /* Titres de section avec « Voir tout › » */
 .section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; }
@@ -108,7 +108,7 @@ section > h2::before { display: none; }
 
 /* Catégories en pastilles rondes défilantes */
 .cat-pills { display: flex; gap: .9rem; overflow-x: auto; padding: .2rem .1rem .6rem; scroll-snap-type: x mandatory; scrollbar-width: none; }
-.cat-pills::-webkit-scrollbar { display: none; }
+.cat-pills::-webkit-scrollbar { }
 .cat-pill { flex: none; width: 74px; display: grid; justify-items: center; gap: .4rem; text-decoration: none; color: var(--ink); font-size: .72rem; font-weight: 500; text-align: center; line-height: 1.2; scroll-snap-align: start; transition: transform .15s; }
 .cat-pill-ico { width: 60px; height: 60px; display: grid; place-items: center; border-radius: 50%; background: var(--surface); box-shadow: var(--shadow); color: var(--green); }
 .cat-pill:nth-child(3n+2) .cat-pill-ico { color: #8a6d00; background: color-mix(in srgb, var(--yellow) 30%, var(--surface)); }
@@ -141,7 +141,7 @@ section > h2::before { display: none; }
 .bottomnav { background: var(--surface); border-top: 0; box-shadow: 0 -6px 20px rgb(11 77 44 / .08); border-radius: 22px 22px 0 0; padding-top: .35rem; overflow: visible; }
 .bottomnav a { font-size: .72rem; font-weight: 500; color: var(--ink-2); } /* contraste ≥ 4,5:1 */
 .bottomnav a[aria-current='page'] { color: var(--green); font-weight: 600; }
-.bottomnav a[aria-current='page']::before { display: none; }
+.bottomnav a[aria-current='page']::before { }
 .bottomnav a[aria-current='page'] svg { transform: none; }
 .bottomnav a.nav-center { position: relative; }
 .nav-bubble { width: 58px; height: 58px; margin-top: -30px; display: grid; place-items: center; border-radius: 50%; background: var(--green-deep); color: #fff; box-shadow: 0 8px 18px rgb(11 77 44 / .35), 0 0 0 5px var(--bg); transition: transform .15s; }
@@ -318,3 +318,31 @@ section > h2::before { display: none; }
 .home-greet span { color: var(--ink-2); }
 
 .reflexes { margin: 0; padding-left: 1.1rem; display: grid; gap: .5rem; line-height: 1.45; }
+
+/* Vœux de fête (accueil) : fond vert profond, liseré aux couleurs du drapeau */
+.festive { position: relative; display: flex; align-items: center; gap: .85rem; padding: .9rem 3rem .9rem 1.1rem; overflow: hidden;
+  border-radius: var(--radius); background: #064e27; color: #fff; }
+.festive::before { content: ''; position: absolute; inset: 0 auto 0 0; width: 5px; background: linear-gradient(#00853f 33.3%, #fdef42 0 66.6%, #e31b23 0); }
+.festive-art { flex: none; }
+.festive p { margin: 0; display: grid; gap: .1rem; line-height: 1.35; }
+.festive strong { font-size: 1.15rem; }
+.festive span { font-size: .95rem; color: #dcefe2; }
+.festive button { position: absolute; top: 0; right: 0; width: 44px; height: 44px; border: 0; background: none; color: #fff; font-size: 1.5rem; line-height: 1; cursor: pointer; }
+/* Décors de Noël et du Nouvel An */
+.season-svg { flex: none; }
+.season p { position: relative; }
+.season strong { font-family: 'Bricolage Grotesque Variable', system-ui, sans-serif; font-size: 1.5rem; line-height: 1.15; font-weight: 800; letter-spacing: -.01em; }
+.season-1 { flex-direction: column; gap: .3rem; padding: 0 0 .4rem; background: none; color: var(--ink); text-align: center; overflow: visible; }
+.season-1::before, .season-2::before, .season-3::before { content: none; }
+.season-1 .season-svg { width: calc(100% + 2rem); margin: .1rem -1rem 0; }
+.season-1 p { padding: 0 2.700rem; } .season-1 strong { color: var(--green-ink); } .season-1 span { color: var(--ink-2); }
+.season-1 button { top: auto; bottom: 0; color: var(--ink-2); }
+.season-2 { padding: 0; min-height: 236px; align-items: flex-start; background: #0c2f4a; }
+.season-2 .season-svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.season-2 p { padding: 1rem 0 0 1.100rem; max-width: 64%; } .season-2 span { color: #e4f0f5; }
+.season-3 { background: #ffe39a; color: #2b2410; padding: .9rem 1.100rem .6rem; justify-content: space-between; min-height: 172px; }
+.season-3 .season-svg { order: 2; width: min(44%, 176px); margin-right: .9rem; } .season-3 span { color: #54481f; } .season-3 button { color: #2b2410; }
+@media (prefers-reduced-motion: no-preference) {
+  .tw { animation: tw 3.2s ease-in-out infinite; } .tw1 { animation-delay: 1.05s; } .tw2 { animation-delay: 2.1s; }
+  @keyframes tw { 50% { opacity: .45; } }
+}

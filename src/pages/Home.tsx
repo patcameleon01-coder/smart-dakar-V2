@@ -4,6 +4,7 @@ import { searchWithOpen } from '../lib/openSearch'
 import { KeyPlacesNear } from '../components/KeyPlacesNear'
 import { WeekendIdeas } from '../components/WeekendIdeas'
 import { Greeting } from '../components/Greeting'
+import { FestiveBanner } from '../components/FestiveBanner'
 import { Link, useNavigate } from 'react-router-dom'
 import { useAuth } from '../lib/auth'
 import { useTranslation } from 'react-i18next'
@@ -115,6 +116,7 @@ export function Home() {
         </div>
         <div className="home-meta"><Clock /><WeatherBox /></div>
       </header>
+      <FestiveBanner />
       <Greeting />
       <form className="searchbar search-pill" role="search" onSubmit={submit}>
         <Icon name="search" size={20} className="search-ico" />

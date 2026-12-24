@@ -103,5 +103,88 @@
     "title": "Smart Dakar a changé d'adresse",
     "body": "Cette copie de l'application ne reçoit plus les mises à jour. Ouvrez la nouvelle adresse : vos préférences et vos favoris suivent, puis réinstallez l'application depuis là (et supprimez l'ancienne icône).",
     "cta": "Ouvrir la nouvelle version"
+  },
+  "festive": {
+    "label": "Message de fête",
+    "close": "Fermer le message",
+    "bang": " !",
+    "soonText": "Smart Dakar vous souhaite de bons préparatifs.",
+    "newYear": {
+      "day": "Bonne année {{year}}",
+      "text": "Santé, paix et réussite à vous et à vos proches."
+    },
+    "yearEnd": {
+      "day": "Bonnes fêtes de fin d’année",
+      "text": "Smart Dakar vous souhaite de beaux moments avec vos proches."
+    },
+    "christmas": {
+      "soon": "Noël approche",
+      "day": "Joyeux Noël",
+      "text": "Paix et joie à vous et à vos proches."
+    },
+    "women": {
+      "day": "Bonne journée des droits des femmes",
+      "text": "Hommage à toutes les femmes qui font vivre Dakar."
+    },
+    "easter": {
+      "soon": "Pâques approche",
+      "day": "Joyeuses Pâques",
+      "text": "Paix et joie à vous et à vos proches."
+    },
+    "independence": {
+      "soon": "Le 4 avril approche",
+      "day": "Bonne fête de l’Indépendance",
+      "text": "Vive le Sénégal, un peuple, un but, une foi."
+    },
+    "labour": {
+      "day": "Bonne fête du Travail",
+      "text": "Merci à toutes celles et ceux qui font avancer Dakar."
+    },
+    "ascension": {
+      "day": "Bonne fête de l’Ascension",
+      "text": "Paix et joie à vous et à vos proches."
+    },
+    "pentecost": {
+      "day": "Bonne fête de la Pentecôte",
+      "text": "Paix et joie à vous et à vos proches."
+    },
+    "assumption": {
+      "day": "Bonne fête de l’Assomption",
+      "text": "Paix et joie à vous et à vos proches."
+    },
+    "allSaints": {
+      "day": "Bonne fête de la Toussaint",
+      "text": "Une pensée pour vos proches, ici et ailleurs."
+    },
+    "ramadan": {
+      "soon": "Le Ramadan approche",
+      "day": "Bon Ramadan",
+      "text": "Un mois de paix, de partage et de santé pour vous et vos proches."
+    },
+    "korite": {
+      "soon": "La Korité approche",
+      "day": "Bonne fête de Korité",
+      "text": "Paix, pardon et partage avec vos proches."
+    },
+    "tabaski": {
+      "soon": "La Tabaski approche",
+      "day": "Bonne fête de Tabaski",
+      "text": "Santé, partage et bonheur en famille."
+    },
+    "tamkharit": {
+      "soon": "La Tamkharit approche",
+      "day": "Bonne fête de Tamkharit",
+      "text": "Paix et partage avec vos proches."
+    },
+    "magal": {
+      "soon": "Le Grand Magal de Touba approche",
+      "day": "Bon Magal",
+      "text": "Bonne célébration, et prudence sur la route."
+    },
+    "gamou": {
+      "soon": "Le Gamou approche",
+      "day": "Bon Gamou",
+      "text": "Bonne célébration, et prudence sur la route."
+    }
   }
 }
