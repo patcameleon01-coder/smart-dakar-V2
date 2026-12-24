@@ -479,3 +479,6 @@ data/seed/sante-2026-11-15.csv OK. Autres thèmes fait (18-19/11, dpl_ELmDC1iC7M
 - middleware.ts : toutes les messageries/réseaux autorisés (Snapchat, Viber, TikTok, Reddit, Bluesky… étaient refusés). Consigne de Mabanza : ne jamais bloquer le partage.
 - Image par défaut public/partage.jpg (1200×630) dans index.html ; api/lieu.ts met la photo acceptée de la fiche si elle existe (lien signé 7 j pour le stockage privé). Tests : lieu.test.ts.
 - Pare-feu Vercel réglé par Mabanza le 24/12 : Bot Protection = Journal, Bots IA = Refuser.
+
+## 2026-12-24 — Vœux de fête sur l'accueil
+- src/lib/festive.ts (calendrier : fêtes fixes, Pâques calculé, fêtes musulmanes via calendrier Umm al-Qura, vœu sur 3 jours), FestiveBanner.tsx, textes festive.* dans lotg.*.json. Décor guirlande (SeasonArt.tsx, choix n° 1 de Mabanza) du 20/12 au 31/01. Décors 2 (nuit) et 3 (baobab) : commit 2b1b7de.

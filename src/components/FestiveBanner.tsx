@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { useAuth } from '../lib/auth'
 import { festiveOf, type FestiveArt } from '../lib/festive'
 import { pseudoOf } from '../lib/greeting'
-import { SeasonArt, seasonDeco } from './SeasonArt'
+import { SeasonArt } from './SeasonArt'
 
 const SEEN = 'sd:festive-closed'
 
@@ -29,10 +29,10 @@ export function FestiveBanner() {
   const name = pseudoOf(user)
   const close = () => { setClosed(f.key); try { localStorage.setItem(SEEN, f.key) } catch { /* ignoré */ } }
   const wish = t(`festive.${f.id}.${f.phase}`, { year: f.year })
-  const deco = ['christmas', 'yearEnd', 'newYear'].includes(f.id) ? seasonDeco() : 0
+  const deco = ['christmas', 'yearEnd', 'newYear'].includes(f.id)
   return (
-    <aside className={deco ? `festive season season-${deco}` : 'festive'} aria-label={t('festive.label')}>
-      {deco ? <SeasonArt deco={deco} /> : <Art kind={f.art} />}
+    <aside className={deco ? 'festive season season-lights' : 'festive'} aria-label={t('festive.label')}>
+      {deco ? <SeasonArt /> : <Art kind={f.art} />}
       <p>
         <strong>{f.phase === 'day' && name ? `${wish}, ${name}` : wish}{t('festive.bang')}</strong>
         <span>{f.phase === 'day' ? t(`festive.${f.id}.text`) : t('festive.soonText')}</span>
