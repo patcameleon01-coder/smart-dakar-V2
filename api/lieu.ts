@@ -10,6 +10,27 @@ interface Row {
   categories: { name_fr: string; slug: string } | null
 }
 
+/** Photo acceptée de la fiche pour l'aperçu de partage ; null → image Smart Dakar par défaut (déjà dans index.html). */
+export async function sharePhoto(slug: string, base: string): Promise<string | null> {
+  try {
+    const rows = await sb<{ storage_path: string }[]>(
+      `photos?select=storage_path,establishments!inner(slug)&establishments.slug=eq.${encodeURIComponent(slug)}&moderation=eq.accepted&order=is_primary.desc,position.asc&limit=1`)
+    const path = rows[0]?.storage_path
+    if (!path) return null
+    if (/^https:\/\/((upload|thumb|commons)\.wikimedia\.org|live\.staticflickr\.com)\//.test(path)) return path
+    const key = path.split('#')[0]
+    if (/^\/brand\/[a-z0-9-]+\.(webp|png|jpe?g)$/.test(key)) return base + key
+    if (!/^[0-9a-f-]{36}\/[0-9a-f-]{36}\.(webp|jpe?g|png)$/.test(key)) return null
+    // Stockage privé : lien signé d'une semaine (l'application de messagerie garde ensuite sa propre copie).
+    const r = await fetch(`${SB_URL}/storage/v1/object/sign/establishment-photos/${key}`, {
+      method: 'POST', headers: { apikey: SB_KEY, Authorization: `Bearer ${SB_KEY}`, 'content-type': 'application/json' },
+      body: JSON.stringify({ expiresIn: 604800 }),
+    })
+    const signed = r.ok ? ((await r.json()) as { signedURL?: string }).signedURL : undefined
+    return signed ? `${SB_URL}/storage/v1${signed}` : null
+  } catch { return null }
+}
+
 export default async function handler(req: Request): Promise<Response> {
   const base = origin(req)
   const slug = new URL(req.url).searchParams.get('slug') ?? ''
@@ -40,6 +61,7 @@ export default async function handler(req: Request): Promise<Response> {
   }
 
   if (e) {
+    const photo = await sharePhoto(e.slug, base)
     const place = [e.neighborhood, e.commune].filter(Boolean).join(', ')
     const cat = e.categories?.name_fr ?? 'Lieu'
     const title = `${e.name}${place ? ` — ${place}` : ''} | Smart Dakar`
@@ -65,6 +87,11 @@ export default async function handler(req: Request): Promise<Response> {
       `<meta property="og:url" content="${esc(url)}" />`,
       `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>`,
     ].join('\n    ')
+    if (photo) {
+      html = html
+        .replace(/<meta property="og:image(:[a-z]+)?"[^>]*>\s*/g, '')
+        .replace('</head>', `    <meta property="og:image" content="${esc(photo)}" />\n    <meta property="og:image:alt" content="${esc(e.name)}" />\n  </head>`)
+    }
     html = html
       .replace(/<title>[\s\S]*?<\/title>/, '')
       .replace(/<meta name="description"[^>]*>/, '')

@@ -474,3 +474,8 @@ data/seed/sante-2026-11-15.csv OK. Autres thèmes fait (18-19/11, dpl_ELmDC1iC7M
 - Migration `aide_enfance` appliquée directement sur Supabase (SQL conservé dans supabase_migrations.schema_migrations, pas de fichier local).
 - 35 fiches publiées, 5 brouillons (Casa di Ibrahima, Apehs, Sourire des enfants, Éclats de Sourire, Enfants Soleil Malika = fermé en mars 2026). 6 fiches sans position.
 - Urgences : 116 (Ginddi) et 800 805 805 (AJS). Exclus volontairement : Maison Rose, Centre de premier accueil (adresses de refuge).
+
+## 2026-12-24 — Partage : aperçus de lien
+- middleware.ts : toutes les messageries/réseaux autorisés (Snapchat, Viber, TikTok, Reddit, Bluesky… étaient refusés). Consigne de Mabanza : ne jamais bloquer le partage.
+- Image par défaut public/partage.jpg (1200×630) dans index.html ; api/lieu.ts met la photo acceptée de la fiche si elle existe (lien signé 7 j pour le stockage privé). Tests : lieu.test.ts.
+- Pare-feu Vercel réglé par Mabanza le 24/12 : Bot Protection = Journal, Bots IA = Refuser.

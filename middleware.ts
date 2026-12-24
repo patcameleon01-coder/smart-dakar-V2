@@ -26,7 +26,7 @@ function isBlockedAgent(userAgent: string | null | undefined): boolean {
 
 // Tout sauf les fichiers de l'application (déjà servis une fois la page autorisée).
 export const config = {
-  matcher: '/((?!assets/|icons/|logos/|locales/).*)',
+  matcher: '/((?!assets/|icons/|logos/|locales/|brand/|partage.jpg).*)',
 }
 
 export default function middleware(request: Request): Response | undefined {

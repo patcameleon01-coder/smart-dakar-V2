@@ -105,6 +105,7 @@ describe('middleware', () => {
     const re = new RegExp('^' + config.matcher + '$')
     expect(re.test('/assets/index-abc.js')).toBe(false)
     expect(re.test('/icons/favicon.svg')).toBe(false)
+    expect(re.test('/partage.jpg')).toBe(false) // image d'aperçu : lisible par toutes les applications
     expect(re.test('/')).toBe(true)
     expect(re.test('/lieu/pharmacie-x')).toBe(true)
   })
