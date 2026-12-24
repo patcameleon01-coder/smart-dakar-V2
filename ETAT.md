@@ -464,3 +464,8 @@ data/seed/sante-2026-11-15.csv OK. Autres thèmes fait (18-19/11, dpl_ELmDC1iC7M
 - Contrôle Chrome en production : ShapBot/GPTBot/robot inconnu/python-requests = 403 ; navigateur, Googlebot, WhatsApp, facebookexternalhit = 200. Attention : un fetch('/') depuis un navigateur ayant déjà le service worker répond depuis le cache (faux 200) → tester avec ?controle=N.
 - Limites : un robot qui ment sur son identité passe ; accès direct à l'API Supabase avec la clé publique non filtré ; pare-feu Vercel toujours inaccessible (404 Seawall, y compris en création PUT).
 - Branches de test restées sur GitHub (suppression refusée 403) : test/anti-robots, test/barriere-robots.
+
+## 2026-12-24 — Rubrique « Orphelinats et pouponnières » (base en ligne, migration 067 ; code non poussé)
+- 12 fiches publiées (5 recoupées, 7 « à vérifier »), 4 brouillons (Guédiawaye ×2, Grace And Mercy, Keur Sokhna Diarra). Mots-clés de recherche ajoutés.
+- Écartés : Le refuge des cœurs (Bayakh, hors région), Maison Rose et Centre de premier accueil (adresses de refuge, discrétion), Fatima Zahra (aucune adresse), Serigne Abass Grand Yoff (classé site religieux).
+- À décider : masquer l'invitation à ajouter une photo sur ces fiches (enfants).
