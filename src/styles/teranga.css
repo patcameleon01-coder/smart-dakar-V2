@@ -179,3 +179,14 @@ h2[tabindex="-1"]:focus { outline: none; }
 .chips-list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .4rem; }
 .chips-list li { padding: .3rem .65rem; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--line); font-size: .86rem; }
 .gallery-item { flex: 0 0 auto; display: grid; gap: .35rem; justify-items: start; }
+
+/* Assurances santé : visibles dès le haut de la fiche et sur les cartes */
+.insurers { display: grid; gap: .6rem; background: var(--vert-tint); border-color: color-mix(in srgb, var(--green) 40%, var(--line)); }
+.insurers h2 { display: flex; align-items: center; gap: .45rem; margin: 0; font-size: 1.05rem; }
+.insurers h2 svg { color: var(--green); flex: none; }
+.insurers ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .45rem; }
+.insurers li { padding: .35rem .7rem; border-radius: 12px; background: var(--surface); border: 1px solid color-mix(in srgb, var(--green) 35%, var(--line)); }
+.insurers p { margin: 0; }
+.insurers summary { cursor: pointer; min-height: 32px; display: list-item; }
+.insurers details p { overflow-wrap: anywhere; }
+.insurer-badge { white-space: normal; background: var(--vert-tint); color: var(--vert-deep); }

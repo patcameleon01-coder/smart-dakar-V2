@@ -17,6 +17,8 @@ import { useIsOnDuty } from '../lib/duty'
 import { HoursEditor } from '../components/HoursEditor'
 import { useExternalPhoto } from '../lib/externalPhotos'
 import { Icon } from '../components/Icon'
+import { Insurers } from '../components/Insurers'
+import { splitInsurers } from '../lib/insurers'
 import { TripPlanner } from '../components/TripPlanner'
 import { BackendMissing, Empty, ErrorBox, Field, Loading, Notice, StaleNotice, VerificationBadge } from '../components/Ui'
 import { useCategoryLabel } from '../components/CategoryGrid'
@@ -207,6 +209,7 @@ export function Detail() {
   const hours = [...e.opening_hours].sort((a, b) => a.weekday - b.weekday || a.opens.localeCompare(b.opens))
   const openNow = isOpenAt(hours)
   const photos = e.photos ?? []
+  const { insurers, rest: tips } = splitInsurers(e.highlights)
   const missing = [!e.address && 'address', !e.phone && 'phone', hours.length === 0 && 'hours', photos.length === 0 && 'photo'].filter(Boolean) as string[]
 
   async function onFav() {
@@ -250,6 +253,8 @@ export function Detail() {
       <Essentials openNow={openNow} dist={dist} area={[e.neighborhood, e.commune].filter(Boolean).join(', ') || null}
         price={e.price_min != null ? formatXof(e.price_min, i18n.language) : null} founded={e.facts?.founded ?? null} />
 
+      <Insurers list={insurers} source={e.highlights_source} />
+
       {!e.offline_lite && (e.trust ? e.trust !== 'verified' : e.verification !== 'verified') && <Mission slug={e.slug} lang={lang} missing={missing} done={4 - missing.length} />}
 
       <Gallery photos={photos} name={e.name} skipFirst
@@ -276,11 +281,11 @@ export function Detail() {
 
       {e.facts && <FactsSections facts={e.facts} lang={lang} />}
 
-      {(e.highlights?.length ?? 0) > 0 && (
+      {tips.length > 0 && (
         <section className="card stack highlights" aria-labelledby="h-highlights">
           <h2 id="h-highlights">{t('detail.highlights')}</h2>
-          <ul lang={lang === 'en' ? 'fr' : undefined}>{e.highlights!.map((h) => <li key={h}>{h}</li>)}</ul>
-          {e.highlights_source && <p className="muted small">{t('detail.highlightsSource')} : {e.highlights_source}</p>}
+          <ul lang={lang === 'en' ? 'fr' : undefined}>{tips.map((h) => <li key={h}>{h}</li>)}</ul>
+          {e.highlights_source && insurers.length === 0 && <p className="muted small">{t('detail.highlightsSource')} : {e.highlights_source}</p>}
         </section>
       )}
 

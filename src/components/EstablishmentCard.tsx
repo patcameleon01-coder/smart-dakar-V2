@@ -9,6 +9,7 @@ import { formatDistance } from '../lib/geo'
 import { TOP_ICON_BY_SLUG } from '../lib/categories'
 import type { OpenResult } from '../lib/openSearch'
 import { usePrimaryPhoto } from '../lib/primaryPhotos'
+import { useCardInsurers } from '../lib/insurers'
 import { emblemFor } from '../lib/emblems'
 import { placeLine } from '../lib/format'
 
@@ -20,6 +21,7 @@ export function EstablishmentCard({ e, categoryLabel, variant = 'row', teaser }:
   const fav = ids.has(e.id)
   const dist = formatDistance(e.distance_m)
   const realPhoto = usePrimaryPhoto(e.id)
+  const insurers = useCardInsurers(e.id, e.category_slug)
   const emblem = realPhoto ? null : emblemFor(e.category_slug, e.name)
   const photo = realPhoto ?? (emblem ? { url: emblem.src, caption: emblem.credit ?? null } : null)
 
@@ -75,6 +77,7 @@ export function EstablishmentCard({ e, categoryLabel, variant = 'row', teaser }:
         <VerificationBadge status={e.verification} trust={e.trust} />
         {e.is_open != null && <span className={`badge ${e.is_open ? 'ok' : 'bad'}`}>{e.is_open ? t('now.open') : t('now.closed')}</span>}
         {sponsored && <span className="badge">{t('ads.sponsored')}</span>}
+        {insurers.length > 0 && <span className="badge insurer-badge"><Icon name="shield" size={13} />{t('detail.insurersShort', { names: insurers.join(', ') })}</span>}
       </div>
     </li>
   )
