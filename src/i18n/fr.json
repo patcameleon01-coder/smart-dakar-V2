@@ -466,32 +466,6 @@
     "aboutTitle": "À propos",
     "aboutText": "Smart Dakar est un guide pratique gratuit de Dakar. La qualité et la traçabilité des informations priment sur leur quantité : chaque fiche indique sa source et sa date de vérification quand elles existent.",
     "version": "Version {{v}}",
-    "privacy": {
-      "collect": {
-        "h": "Données collectées",
-        "p": "Consulter l'annuaire ne demande aucun compte. Sans compte, vos favoris restent sur votre appareil. Si vous créez un compte, nous enregistrons votre e-mail, votre nom affiché facultatif, vos favoris, vos signalements et vos contributions. Les signalements et messages envoyés sans compte sont liés à un identifiant aléatoire de l'appareil, pour limiter les abus."
-      },
-      "geo": {
-        "h": "Localisation",
-        "p": "Votre position n'est demandée qu'après votre action explicite. Elle sert uniquement à calculer les distances et n'est pas enregistrée dans notre base."
-      },
-      "cache": {
-        "h": "Stockage sur l'appareil",
-        "p": "Pour fonctionner hors ligne, l'application garde sur votre appareil une copie des dernières fiches consultées, vos favoris sans compte, votre langue et votre thème. Vous pouvez tout effacer depuis la page Profil ou les réglages de votre navigateur."
-      },
-      "rights": {
-        "h": "Vos droits",
-        "p": "Vous pouvez supprimer votre compte depuis votre profil. Pour demander l'accès, la rectification ou l'effacement de vos données, utilisez le formulaire de contact de la page À propos."
-      },
-      "retention": {
-        "h": "Conservation",
-        "p": "Les données de compte sont supprimées avec le compte. Les journaux d'audit et les justificatifs de paiement sont conservés pour la sécurité et les obligations comptables."
-      },
-      "processors": {
-        "h": "Prestataires",
-        "p": "L'hébergement et la base de données sont fournis par des prestataires techniques. Les paiements sont traités par des prestataires agréés : nous ne stockons aucune donnée de carte bancaire."
-      }
-    },
     "terms": {
       "purpose": {
         "h": "Objet",

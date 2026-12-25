@@ -466,32 +466,6 @@
     "aboutTitle": "About",
     "aboutText": "Smart Dakar is a free practical guide to Dakar. Quality and traceability of information come before quantity: each listing shows its source and verification date when they exist.",
     "version": "Version {{v}}",
-    "privacy": {
-      "collect": {
-        "h": "Data collected",
-        "p": "Browsing the directory needs no account. Without an account, your favourites stay on your device. If you create an account, we store your email, optional display name, favourites, reports and contributions. Reports and messages sent without an account are tied to a random device identifier, to limit abuse."
-      },
-      "geo": {
-        "h": "Location",
-        "p": "Your location is requested only after your explicit action. It is used solely to compute distances and is not stored in our database."
-      },
-      "cache": {
-        "h": "On-device storage",
-        "p": "To work offline, the app keeps on your device a copy of recently viewed places, your favourites without an account, your language and theme. You can clear everything from the Profile page or your browser settings."
-      },
-      "rights": {
-        "h": "Your rights",
-        "p": "You can delete your account from your profile. To request access, correction or deletion of your data, use the contact form on the About page."
-      },
-      "retention": {
-        "h": "Retention",
-        "p": "Account data is deleted with the account. Audit logs and payment records are kept for security and accounting obligations."
-      },
-      "processors": {
-        "h": "Providers",
-        "p": "Hosting and the database are provided by technical providers. Payments are handled by licensed providers: we do not store any card data."
-      }
-    },
     "terms": {
       "purpose": {
         "h": "Purpose",

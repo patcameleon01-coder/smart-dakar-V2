@@ -190,3 +190,11 @@ h2[tabindex="-1"]:focus { outline: none; }
 .insurers summary { cursor: pointer; min-height: 32px; display: list-item; }
 .insurers details p { overflow-wrap: anywhere; }
 .insurer-badge { white-space: normal; background: var(--vert-tint); color: var(--vert-deep); }
+
+/* Politique de confidentialité : lignes lisibles sur téléphone (pas de tableau à faire défiler) */
+.policy-list { margin: .5rem 0; padding-left: 1.2rem; list-style: disc; display: grid; gap: .35rem; }
+.policy-rows { margin: .5rem 0; }
+.policy-rows > div { padding: .65rem 0; border-top: 1px solid var(--line); }
+.policy-rows > div:first-child { border-top: 0; }
+.policy-rows dt { font-weight: 600; }
+.policy-rows dd { margin: .15rem 0 0; }

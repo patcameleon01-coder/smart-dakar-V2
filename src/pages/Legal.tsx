@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { Field, Notice } from '../components/Ui'
 import { anonId } from '../lib/analytics'
 import { requireSupabase } from '../lib/supabase'
+import { PRIVACY, PRIVACY_UPDATED, type PrivacyBlock } from './privacyContent'
 
 /** Éditeur et moyen de contact, communs aux pages légales. */
 function Publisher() {
@@ -44,21 +45,29 @@ function ContactForm() {
   )
 }
 
-/**
- * Textes de base honnêtes sur le fonctionnement réel de l'application.
- * Ils doivent être relus par un juriste et complétés (identité de l'éditeur, contact DPO, droit applicable)
- * avant le lancement public — voir docs/LAUNCH-CHECKLIST.md.
- */
+function Block({ b }: { b: PrivacyBlock }) {
+  if (typeof b === 'string') return <p>{b}</p>
+  if ('list' in b) return <ul className="policy-list">{b.list.map((x) => <li key={x}>{x}</li>)}</ul>
+  return (
+    <dl className="policy-rows">
+      {b.rows.map(([h, d, more]) => <div key={h}><dt>{h}</dt><dd>{d}</dd>{more && <dd className="muted">{more}</dd>}</div>)}
+    </dl>
+  )
+}
+
+/** Politique de confidentialité : texte dans privacyContent.ts, fidèle au fonctionnement réel de l'application. */
 export function PrivacyPage() {
   const { t, i18n } = useTranslation()
   const fr = i18n.language !== 'en'
-  const items = ['collect', 'geo', 'cache', 'rights', 'retention', 'processors'] as const
+  const text = fr ? PRIVACY.fr : PRIVACY.en
+  const date = new Intl.DateTimeFormat(fr ? 'fr-FR' : 'en-GB', { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(PRIVACY_UPDATED))
   return (
     <article className="stack">
       <h1>{t('legal.privacyTitle')}</h1>
+      <p className="muted">{fr ? 'Version du' : 'Version of'} <time dateTime={PRIVACY_UPDATED}>{date}</time></p>
+      <p>{text.intro}</p>
       <Publisher />
-      {items.map((k) => <section key={k} className="card"><h2>{t(`legal.privacy.${k}.h`)}</h2><p>{t(`legal.privacy.${k}.p`)}</p></section>)}
-      <section className="card"><h2>{fr ? 'Mesure d’audience' : 'Audience measurement'}</h2><p>{fr ? 'Pour savoir combien d’appareils utilisent l’application, un identifiant aléatoire est enregistré sur votre appareil et envoyé au plus une fois par jour, avec le type d’usage (visite, ouverture depuis l’écran d’accueil, installation). Aucun nom, e-mail, adresse IP ni position n’y est associé. Le signal « Ne pas suivre » du navigateur est respecté.' : 'To know how many devices use the app, a random identifier is stored on your device and sent at most once a day, with the kind of use (visit, opened from home screen, install). No name, email, IP address or location is attached. The browser “Do Not Track” signal is honoured.'}</p></section>
+      {text.sections.map((s) => <section key={s.id} id={s.id} className="card"><h2>{s.h}</h2>{s.blocks.map((b, i) => <Block key={i} b={b} />)}</section>)}
     </article>
   )
 }
