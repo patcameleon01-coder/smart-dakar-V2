@@ -496,3 +496,10 @@ data/seed/sante-2026-11-15.csv OK. Autres thèmes fait (18-19/11, dpl_ELmDC1iC7M
 - Mentions « Agréé … » dans `highlights` (392 fiches publiées + 37 brouillons) : Ascoma 336 (02/2026), TransVie 152 (annuaire 2026), GGA Sénégal 178 (05/2025), IPM Ridwan 200 (2023). Croisement par numéro de téléphone, sinon nom exact + adresse. Recherche possible : « dentiste ascoma ».
 - Corrigé : Pharmacie de l'aéroport (fermée) → Pharmacie Lexper (même lien) ; numéro faux retiré de la Pharmacie de la Corniche ; Pharmacie de l'Islam créée. Aucun code modifié, donc aucun déploiement.
 - 25/12 16:32 : encadré « Assurances acceptées » (haut de fiche) et badge sur les cartes, en production (commit 75bf4d4, dpl_98tc9T6knJ8Swocor5K7T8JtxpT1). Sur l'adresse de test, le premier chargement direct d'une fiche est vide à cause de la protection Vercel (pas en production).
+
+## 2026-12-25 — Lignes Dem Dikk relevées par Mabanza (base seule, pas de déploiement)
+- Ajout R01A et R01B (source : vidéo Dem Dikk 16/05/2024). TO1 retracée depuis le terminus Ouakam.
+- 233 corrigée : demdikk.sn recopie le trajet de la 232 ; arrêts repris de Moovit.
+- Positions corrigées : Marché Sandaga (avant 14.6725,-17.435), Monument de la Renaissance (avant 14.723,-17.49).
+- highlights « Bus Dem Dikk… » sur 5 fiches. T05KO, T010, T050 introuvables : photo demandée.
+- À décider : doublon mal placé gare-petersen-3d4a.
