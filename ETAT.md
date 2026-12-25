@@ -493,3 +493,5 @@ data/seed/sante-2026-11-15.csv OK. Autres thèmes fait (18-19/11, dpl_ELmDC1iC7M
 - Suite (Chrome reconnecté) : 58 brouillons confirmés et publiés → 220 fiches publiées, 37 brouillons restants ; 18 positions ajoutées, 2 fiches encore sans GPS (Esculape 2000, Sunu Dentiste) ; centres de radiologie déplacés dans « Laboratoires et imagerie ». Contrôle visuel fait en production.
 - Fermés d'après Google (gardés en brouillon) : Plateau médical Le Nil, Pharmacie Ndingala.
 - Piège Maps : une requête contenant « et » peut ouvrir le mode itinéraire et bloquer la boucle.
+- Mentions « Agréé … » dans `highlights` (392 fiches publiées + 37 brouillons) : Ascoma 336 (02/2026), TransVie 152 (annuaire 2026), GGA Sénégal 178 (05/2025), IPM Ridwan 200 (2023). Croisement par numéro de téléphone, sinon nom exact + adresse. Recherche possible : « dentiste ascoma ».
+- À corriger si accord : Pharmacie de l'aéroport (téléphone et adresse de la Pharmacie de l'Islam) ; Pharmacie de la Corniche (numéro de Saint-Louis).
