@@ -490,3 +490,6 @@ data/seed/sante-2026-11-15.csv OK. Autres thèmes fait (18-19/11, dpl_ELmDC1iC7M
 - Non créées, « définitivement fermé » sur Google : Clinique Kelebana, cabinet dentaire Noël Akondé, laboratoire Balab.
 - À faire quand Chrome est reconnecté : seconde recherche Google Maps des 95 brouillons, GPS manquants, contrôle visuel du site.
 - Astuce Maps : après une recherche, attendre que le nom de l'URL /maps/place/ corresponde au titre du panneau (sinon fiche précédente).
+- Suite (Chrome reconnecté) : 58 brouillons confirmés et publiés → 220 fiches publiées, 37 brouillons restants ; 18 positions ajoutées, 2 fiches encore sans GPS (Esculape 2000, Sunu Dentiste) ; centres de radiologie déplacés dans « Laboratoires et imagerie ». Contrôle visuel fait en production.
+- Fermés d'après Google (gardés en brouillon) : Plateau médical Le Nil, Pharmacie Ndingala.
+- Piège Maps : une requête contenant « et » peut ouvrir le mode itinéraire et bloquer la boucle.
