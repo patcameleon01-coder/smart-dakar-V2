@@ -505,4 +505,4 @@ data/seed/sante-2026-11-15.csv OK. Autres thèmes fait (18-19/11, dpl_ELmDC1iC7M
 - Doublon gare-petersen-3d4a archivé (accord de Mabanza). Aucun code à déployer : prod = 75bf4d4.
 - À proposer : la recherche classe la proximité avant le nom (« petersen » ne montre pas la gare en tête).
 - Recherche : Mabanza a refusé la modification du classement (25/12) — ne pas y toucher.
-- Politique de confidentialité rédigée (doc Claude Q1tXiBhPNrLNHddTHn2uKe) d'après un audit du code. Pas intégrée au site : identité éditeur, e-mail et récépissé CDP manquent.
+- Politique de confidentialité FR/EN EN PRODUCTION (main 8651d5e, dpl_HFcTLYyFq5fc8wHQHzkowuh7mYAW), texte dans src/pages/privacyContent.ts. Restent à fournir par Mabanza : nom, adresse, e-mail éditeur, récépissé CDP. Tout nouveau service ou donnée = mettre à jour ce fichier.
