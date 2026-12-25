@@ -502,4 +502,5 @@ data/seed/sante-2026-11-15.csv OK. Autres thèmes fait (18-19/11, dpl_ELmDC1iC7M
 - 233 corrigée : demdikk.sn recopie le trajet de la 232 ; arrêts repris de Moovit.
 - Positions corrigées : Marché Sandaga (avant 14.6725,-17.435), Monument de la Renaissance (avant 14.723,-17.49).
 - highlights « Bus Dem Dikk… » sur 5 fiches. T05KO, T010, T050 introuvables : photo demandée.
-- À décider : doublon mal placé gare-petersen-3d4a.
+- Doublon gare-petersen-3d4a archivé (accord de Mabanza). Aucun code à déployer : prod = 75bf4d4.
+- À proposer : la recherche classe la proximité avant le nom (« petersen » ne montre pas la gare en tête).
