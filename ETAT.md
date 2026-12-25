@@ -482,3 +482,11 @@ data/seed/sante-2026-11-15.csv OK. Autres thèmes fait (18-19/11, dpl_ELmDC1iC7M
 
 ## 2026-12-24 — Vœux de fête sur l'accueil
 - src/lib/festive.ts (calendrier : fêtes fixes, Pâques calculé, fêtes musulmanes via calendrier Umm al-Qura, vœu sur 3 jours), FestiveBanner.tsx, textes festive.* dans lotg.*.json. Décor guirlande (SeasonArt.tsx, choix n° 1 de Mabanza) du 20/12 au 31/01. Décors 2 (nuit) et 3 (baobab) : commit 2b1b7de.
+
+## 25/12/2026 — Liste réseau Ascoma (PDF du 02/02/2026), région de Dakar
+- 391 prestataires uniques après dédoublonnage. 162 fiches créées et publiées, 62 fiches existantes complétées, 95 brouillons « à confirmer ».
+- Règle : liste + Google Maps ou annuaire public = `community` ; lieu trouvé mais numéro/adresse différents = `to_check` ; liste seule = `draft`.
+- 20 fiches publiées sans position GPS (aucune inventée).
+- Non créées, « définitivement fermé » sur Google : Clinique Kelebana, cabinet dentaire Noël Akondé, laboratoire Balab.
+- À faire quand Chrome est reconnecté : seconde recherche Google Maps des 95 brouillons, GPS manquants, contrôle visuel du site.
+- Astuce Maps : après une recherche, attendre que le nom de l'URL /maps/place/ corresponde au titre du panneau (sinon fiche précédente).
