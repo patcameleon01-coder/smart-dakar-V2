@@ -548,3 +548,5 @@ data/seed/sante-2026-11-15.csv OK. Autres thèmes fait (18-19/11, dpl_ELmDC1iC7M
 - Migration supabase/migrations/20261227000068_search_exact_names.sql ; copie de test lab.se_new (schéma lab non exposé, à supprimer après publication : drop schema lab cascade).
 - 24 recherches comparées avant/après : sigles corrigés, recherches courantes sans régression. Aucun déploiement Vercel requis (base seulement).
 - Constat : une recherche prend environ 2,2 s côté base (avant comme après) ; piste : texte normalisé précalculé.
+- 27/12 : migration 068 (noms exacts) APPLIQUÉE en production (accord de Mabanza), « isti » vérifié.
+- Vitesse : cause = texte de fiche recalculé à chaque comparaison ; « offset 0 » dans la sous-requête h le calcule une fois. lab.se_fast : ~310 ms au lieu de ~2 400 ms, résultats identiques sur 5 recherches. PAS ENCORE EN LIGNE : dernière vérification (rubriques, ouvert maintenant, autour de moi) bloquée par une confirmation Supabase restée sans réponse. Ensuite : appliquer, écrire la migration 069, drop schema lab cascade.
