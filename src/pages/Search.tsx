@@ -1,7 +1,7 @@
 import { splitQuartier } from '../lib/format'
 import { useHomePointState } from '../lib/homePoint'
 import { hasPlaces, useCategoryCounts } from '../lib/categoryCounts'
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, Navigate, useParams, useSearchParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { EstablishmentCard } from '../components/EstablishmentCard'
@@ -31,7 +31,9 @@ export function SearchPage() {
   const { home, pending: homePending } = useHomePointState()
   const neighborhood = sp.get('quartier') ?? ''
   const dnb = useDebounced(neighborhood)
-  const dq = useDebounced(q)
+  const dq = useDebounced(q, 220)
+  const running = useRef<AbortController | null>(null)
+  const [filtersOpen, setFiltersOpen] = useState(false)
 
   const [page, setPage] = useState(0)
   const [acc, setAcc] = useState<OpenResult[]>([])
@@ -40,13 +42,18 @@ export function SearchPage() {
 
   const quartiers = useLoaded(listQuartiers, [])
   // « pharmacie Ouest Foire » : le quartier tapé dans la recherche sert de filtre géographique.
-  const split = useMemo(() => (dnb ? { q: dq, quartier: null } : splitQuartier(dq, (quartiers.data ?? []).map((x) => x.name))), [dq, dnb, quartiers.data])
+  const quartierNames = useMemo(() => (quartiers.data ?? []).map((x) => x.name), [quartiers.data])
+  const split = useMemo(() => (dnb ? { q: dq, quartier: null } : splitQuartier(dq, quartierNames)), [dq, dnb, quartierNames])
   const res = useLoaded(
     // Tant que le point « chez moi » se calcule, on attend : sinon la première liste arrive sans tri par distance.
     () => {
       if (homePending) return new Promise<never>(() => undefined)
       const params = { q: split.q, category, commune, neighborhood: dnb || split.quartier || '', radiusM: radius, maxPrice, onlyOpen, lat: home?.lat, lng: home?.lng, page, pageSize: PAGE }
-      return split.quartier ? searchQuarterAware(params, dq) : searchWithOpen(params)
+      // La recherche précédente ne sert plus : on l'arrête pour ne pas faire attendre la nouvelle.
+      running.current?.abort()
+      const ctl = new AbortController()
+      running.current = ctl
+      return split.quartier ? searchQuarterAware(params, dq, ctl.signal) : searchWithOpen(params, ctl.signal)
     },
     [key, page, split.quartier],
   )
@@ -54,6 +61,9 @@ export function SearchPage() {
     const seen = new Set(acc.map((r) => r.id))
     return [...acc, ...(res.data ?? []).filter((r) => !seen.has(r.id))]
   }, [acc, res.data])
+
+  // eslint-disable-next-line react-hooks/exhaustive-deps -- le libellé ne dépend que de la langue et des catégories
+  const cards = useMemo(() => rows.map((e) => <EstablishmentCard key={e.id} e={e} categoryLabel={label(e.category_slug)} />), [rows, categories, i18n.language])
 
   function setParam(k: string, v: string) {
     const n = new URLSearchParams(sp)
@@ -67,6 +77,12 @@ export function SearchPage() {
     const all = quartiers.data ?? []
     return commune ? all.filter((x) => !x.commune || x.commune === commune) : all
   }, [quartiers.data, commune])
+  // Environ 1 500 quartiers : dessinés seulement quand les filtres sont ouverts, et pas à chaque lettre tapée.
+  const quartierOptions = useMemo(() => (
+    <datalist id="quartiers-list">
+      {filtersOpen && quartierList.map((x) => <option key={x.name} value={x.name}>{x.commune ?? ''}</option>)}
+    </datalist>
+  ), [filtersOpen, quartierList])
   const communeList = communes.data ?? []
   const byDepartment = useMemo(() => {
     const m = new Map<string, typeof communeList>()
@@ -110,7 +126,7 @@ export function SearchPage() {
         </div>
       )}
 
-      <details className="card">
+      <details className="card" onToggle={(e) => setFiltersOpen(e.currentTarget.open)}>
         <summary>{t('search.filters')}</summary>
         <div className="stack" style={{ marginTop: '0.75rem' }}>
           <Field id="f-cat" label={t('search.category')}>
@@ -132,9 +148,7 @@ export function SearchPage() {
           </Field>
           <Field id="f-nb" label={t('search.neighborhood')}>
             <input id="f-nb" type="search" list="quartiers-list" autoComplete="off" value={neighborhood} onChange={(e) => setParam('quartier', e.target.value)} placeholder={t('search.neighborhoodHint')} />
-            <datalist id="quartiers-list">
-              {quartierList.map((x) => <option key={x.name} value={x.name}>{x.commune ?? ''}</option>)}
-            </datalist>
+            {quartierOptions}
           </Field>
           <Field id="f-radius" label={t('search.distance')} hint={pos.pos ? undefined : t('search.distanceNeedsPosition')}>
             <select id="f-radius" value={radius ?? ''} onChange={(e) => setParam('radius', e.target.value)} disabled={!pos.pos}>
@@ -161,7 +175,7 @@ export function SearchPage() {
       {res.error && <ErrorBox error={res.error} onRetry={res.reload} />}
       {rows.length > 0 && (
         <ul className="list" aria-live="polite">
-          {rows.map((e) => <EstablishmentCard key={e.id} e={e} categoryLabel={label(e.category_slug)} />)}
+          {cards}
         </ul>
       )}
       {res.loading && <Loading />}

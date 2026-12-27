@@ -10,14 +10,17 @@ import type { Category, SearchResult } from './types'
 export type OpenResult = SearchResult & { is_open?: boolean | null }
 
 /** Recherche avec état « ouvert maintenant » (fuseau Africa/Dakar). Repli sur la recherche classique si la base ne le propose pas. */
-export async function searchWithOpen(p: SearchParams & { onlyOpen?: boolean }) {
+/** Recherche identique refaite dans les 2 minutes (retour arrière, lettre effacée) : réponse immédiate, sans réseau. */
+const REPEAT_MS = 120_000
+
+export async function searchWithOpen(p: SearchParams & { onlyOpen?: boolean }, signal?: AbortSignal) {
   if (!supabase && config.demoData) return searchEstablishments(p)
   const sb = requireSupabase()
   const pageSize = p.pageSize ?? 20
   const page = p.page ?? 0
   const key = `searchopen:${JSON.stringify({ ...p, lat: p.lat?.toFixed(3), lng: p.lng?.toFixed(3) })}`
   try {
-    return await fetchOpen(sb, key, p, pageSize, page)
+    return await fetchOpen(sb, key, p, pageSize, page, signal)
   } catch (err) {
     // Hors ligne : copie des lieux autour de chez moi (sans état « ouvert », inconnu sans réseau ; impossible de filtrer « ouvert maintenant »).
     const near = readNearPack()
@@ -28,9 +31,9 @@ export async function searchWithOpen(p: SearchParams & { onlyOpen?: boolean }) {
   }
 }
 
-async function fetchOpen(sb: ReturnType<typeof requireSupabase>, key: string, p: SearchParams & { onlyOpen?: boolean }, pageSize: number, page: number) {
+async function fetchOpen(sb: ReturnType<typeof requireSupabase>, key: string, p: SearchParams & { onlyOpen?: boolean }, pageSize: number, page: number, signal?: AbortSignal) {
   return withCache(key, async () => {
-    const { data, error } = await sb.rpc('search_establishments', {
+    const call = sb.rpc('search_establishments', {
       q: p.q || null,
       cat_slug: p.category || null,
       in_commune: p.commune || null,
@@ -43,9 +46,10 @@ async function fetchOpen(sb: ReturnType<typeof requireSupabase>, key: string, p:
       page_size: pageSize,
       page_offset: page * pageSize,
     })
+    const { data, error } = await (signal ? call.abortSignal(signal) : call)
     if (error) throw error
     return data as OpenResult[]
-  })
+  }, { shareMs: REPEAT_MS })
 }
 
 /** Vrai si tous les mots tapés figurent dans le nom du lieu (accents, casse et ponctuation ignorés). */
@@ -69,11 +73,11 @@ export function mergeNameFirst(inQuarter: OpenResult[], full: OpenResult[], type
  * Recherche dont un quartier a été reconnu (« petersen », « ipg keur massar ») : le quartier filtre toujours,
  * mais ne doit jamais cacher un lieu qui porte ce nom ni vider la recherche.
  */
-export async function searchQuarterAware(p: SearchParams & { onlyOpen?: boolean }, typed: string) {
-  if ((p.page ?? 0) > 0) return searchWithOpen(p)
+export async function searchQuarterAware(p: SearchParams & { onlyOpen?: boolean }, typed: string, signal?: AbortSignal) {
+  if ((p.page ?? 0) > 0) return searchWithOpen(p, signal)
   const [inQuarter, full] = await Promise.all([
-    searchWithOpen(p),
-    searchWithOpen({ ...p, q: typed, neighborhood: '', pageSize: 50 }).catch(() => null),
+    searchWithOpen(p, signal),
+    searchWithOpen({ ...p, q: typed, neighborhood: '', pageSize: 50 }, signal).catch(() => null),
   ])
   return full ? { ...inQuarter, data: mergeNameFirst(inQuarter.data, full.data, typed) } : inQuarter
 }

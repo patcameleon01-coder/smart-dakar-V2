@@ -82,13 +82,22 @@ export function foldText(v: string): string {
   return v.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, ' ').trim()
 }
 
+/** Noms de quartiers normalisés et triés (le plus long d'abord) : calculés une seule fois par liste, pas à chaque lettre tapée. */
+const quarterIndex = new WeakMap<string[], { n: string; fn: string }[]>()
+function indexQuartiers(names: string[]) {
+  let idx = quarterIndex.get(names)
+  if (!idx) {
+    idx = [...new Set(names)].map((n) => ({ n, fn: foldText(n) })).filter((x) => x.fn.length >= 5).sort((a, b) => b.fn.length - a.fn.length)
+    quarterIndex.set(names, idx)
+  }
+  return idx
+}
+
 export function splitQuartier(q: string, names: string[]): { q: string; quartier: string | null } {
   const fold = foldText
   const fq = fold(q)
   if (!fq) return { q, quartier: null }
-  const cands = [...new Set(names)].filter((n) => fold(n).length >= 5).sort((a, b) => fold(b).length - fold(a).length)
-  for (const n of cands) {
-    const fn = fold(n)
+  for (const { n, fn } of indexQuartiers(names)) {
     if (fq === fn) return { q: '', quartier: n }
     if (fq.endsWith(' ' + fn)) return { q: fq.slice(0, -fn.length).trim(), quartier: n }
     if (fq.startsWith(fn + ' ')) return { q: fq.slice(fn.length).trim(), quartier: n }
