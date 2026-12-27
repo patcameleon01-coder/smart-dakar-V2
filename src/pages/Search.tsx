@@ -9,7 +9,7 @@ import { useCategoryLabel } from '../components/CategoryGrid'
 import { BackendMissing, Empty, ErrorBox, Field, Loading, StaleNotice } from '../components/Ui'
 import { Icon } from '../components/Icon'
 import { listCommunes, listQuartiers } from '../lib/api'
-import { searchWithOpen, type OpenResult } from '../lib/openSearch'
+import { searchQuarterAware, searchWithOpen, type OpenResult } from '../lib/openSearch'
 import { useDebounced, useLoaded } from '../lib/hooks'
 import { usePosition } from '../lib/position'
 
@@ -43,7 +43,11 @@ export function SearchPage() {
   const split = useMemo(() => (dnb ? { q: dq, quartier: null } : splitQuartier(dq, (quartiers.data ?? []).map((x) => x.name))), [dq, dnb, quartiers.data])
   const res = useLoaded(
     // Tant que le point « chez moi » se calcule, on attend : sinon la première liste arrive sans tri par distance.
-    () => homePending ? new Promise<never>(() => undefined) : searchWithOpen({ q: split.q, category, commune, neighborhood: dnb || split.quartier || '', radiusM: radius, maxPrice, onlyOpen, lat: home?.lat, lng: home?.lng, page, pageSize: PAGE }),
+    () => {
+      if (homePending) return new Promise<never>(() => undefined)
+      const params = { q: split.q, category, commune, neighborhood: dnb || split.quartier || '', radiusM: radius, maxPrice, onlyOpen, lat: home?.lat, lng: home?.lng, page, pageSize: PAGE }
+      return split.quartier ? searchQuarterAware(params, dq) : searchWithOpen(params)
+    },
     [key, page, split.quartier],
   )
   const rows = useMemo(() => {
@@ -76,7 +80,7 @@ export function SearchPage() {
   const children = categories.filter((c) => top && (c.parent_id === top.slug || c.parent_id === top.id) && (c.slug === current?.slug || hasPlaces(counts, c.slug)))
   const emptyCategory = !!current && counts != null && counts.get(current.slug) === 0
   const tops = categories.filter((c) => !c.parent_id)
-  const hasMore = (res.data?.length ?? 0) === PAGE
+  const hasMore = (res.data?.length ?? 0) >= PAGE
 
   // « pharmacie de garde » : la seule réponse fiable est la liste officielle de la semaine, pas toutes les pharmacies.
   if (/\bgarde\b/i.test(dq) && (/pharma/i.test(dq) || dq.trim().toLowerCase() === 'garde')) return <Navigate to="/pharmacies-de-garde" replace />

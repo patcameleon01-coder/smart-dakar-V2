@@ -1,3 +1,4 @@
+import { foldText } from './format'
 import { requireSupabase, supabase } from './supabase'
 import { readCache, withCache } from './cache'
 import { readNearPack, searchNearPack } from './nearPack'
@@ -45,4 +46,34 @@ async function fetchOpen(sb: ReturnType<typeof requireSupabase>, key: string, p:
     if (error) throw error
     return data as OpenResult[]
   })
+}
+
+/** Vrai si tous les mots tapés figurent dans le nom du lieu (accents, casse et ponctuation ignorés). */
+export function nameMatches(name: string, typed: string): boolean {
+  const words = foldText(typed).split(' ').filter(Boolean)
+  const n = foldText(name)
+  return words.length > 0 && words.every((w) => n.includes(w))
+}
+
+/** Lieux dont le nom correspond d'abord, puis les lieux du quartier. Sans aucun lieu du quartier : la recherche complète. */
+export function mergeNameFirst(inQuarter: OpenResult[], full: OpenResult[], typed: string): OpenResult[] {
+  if (inQuarter.length === 0) return full
+  const named = full.filter((r) => nameMatches(r.name, typed))
+  const ids = new Set(named.map((r) => r.id))
+  const rows = [...named, ...inQuarter.filter((r) => !ids.has(r.id))]
+  const total = Math.max(inQuarter[0].total_count ?? 0, rows.length)
+  return rows.map((r) => ({ ...r, total_count: total }))
+}
+
+/**
+ * Recherche dont un quartier a été reconnu (« petersen », « ipg keur massar ») : le quartier filtre toujours,
+ * mais ne doit jamais cacher un lieu qui porte ce nom ni vider la recherche.
+ */
+export async function searchQuarterAware(p: SearchParams & { onlyOpen?: boolean }, typed: string) {
+  if ((p.page ?? 0) > 0) return searchWithOpen(p)
+  const [inQuarter, full] = await Promise.all([
+    searchWithOpen(p),
+    searchWithOpen({ ...p, q: typed, neighborhood: '', pageSize: 50 }).catch(() => null),
+  ])
+  return full ? { ...inQuarter, data: mergeNameFirst(inQuarter.data, full.data, typed) } : inQuarter
 }
