@@ -509,3 +509,4 @@ data/seed/sante-2026-11-15.csv OK. Autres thèmes fait (18-19/11, dpl_ELmDC1iC7M
 
 ## 2026-12-27 — Marché Barak (base seule)
 - osm-market-a1612236494 renommé « Marché Barak » (avant « Marché Barack »), autres noms dans highlights (cherchables). Fonction de recherche inchangée.
+- Ajout ipg-isti-sacre-coeur et ipg-isti-keur-massar (site officiel ipg-isti.com). Keur Massar placé sur la station Shell (repère officiel) ; le point OSM 14.7749589,-17.3077394 est à ~1 km, non retenu. Position à confirmer sur place.
