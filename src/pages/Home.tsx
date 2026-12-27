@@ -1,6 +1,6 @@
 import { useEffect, useState, type FormEvent } from 'react'
 import { useHomePoint } from '../lib/homePoint'
-import { searchWithOpen } from '../lib/openSearch'
+import { searchKey, searchWithOpen, withoutOpenState } from '../lib/openSearch'
 import { KeyPlacesNear } from '../components/KeyPlacesNear'
 import { WeekendIdeas } from '../components/WeekendIdeas'
 import { Greeting } from '../components/Greeting'
@@ -90,14 +90,15 @@ export function Home() {
   const [q, setQ] = useState('')
   const pos = usePosition()
   const { label } = useCategoryLabel()
-  const featured = useLoaded(listShowcase, [])
-  const tips = useLoaded(listTips, [])
-  const mobility = useLoaded(listMobilityTiles, [])
+  const featured = useLoaded(listShowcase, [], { copy: 'showcase' })
+  const tips = useLoaded(listTips, [], { copy: 'tips' })
+  const mobility = useLoaded(listMobilityTiles, [], { copy: 'home-tiles-mobility' })
   const home = useHomePoint()
   // Ouvert d'abord, puis du plus proche au plus éloigné de chez l'utilisateur (GPS, sinon son quartier).
   const nearby = useLoaded(
     () => (home ? searchWithOpen({ lat: home.lat, lng: home.lng, pageSize: 6 }) : Promise.resolve({ data: [], stale: false })),
     [home?.lat, home?.lng],
+    { copy: home ? searchKey({ lat: home.lat, lng: home.lng, pageSize: 6 }) : null, clean: withoutOpenState },
   )
 
   function submit(e: FormEvent) {

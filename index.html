@@ -21,9 +21,20 @@
     <meta property="og:image:alt" content="Smart Dakar" />
     <meta name="twitter:card" content="summary_large_image" />
     <title>Smart Dakar</title>
+    <style>
+      /* Écran d'ouverture : visible tout de suite, remplacé par l'application dès qu'elle est prête. */
+      .boot { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; background: #fff; color: #12211a; font: 700 22px system-ui, sans-serif; }
+      .boot svg { border-radius: 8px; }
+      .boot i { width: 26px; height: 26px; border: 3px solid #d5e2da; border-top-color: #00853f; border-radius: 50%; animation: boot 0.8s linear infinite; }
+      @keyframes boot { to { transform: rotate(1turn); } }
+      @media (prefers-reduced-motion: reduce) { .boot i { animation: none; } }
+    </style>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root"><div class="boot" role="status" aria-label="Smart Dakar">
+      <svg width="72" height="48" viewBox="0 0 60 40" aria-hidden="true"><path fill="#00853f" d="M0 0h20v40H0z"/><path fill="#fdef42" d="M20 0h20v40H20z"/><path fill="#e31b23" d="M40 0h20v40H40z"/><path fill="#00853f" d="M30 9.500l2.360 7.260h7.630l-6.180 4.480 2.360 7.250L30 24.010l-6.170 4.480 2.360-7.250-6.180-4.480h7.630z"/></svg>
+      <strong>Smart Dakar</strong><i></i>
+    </div></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

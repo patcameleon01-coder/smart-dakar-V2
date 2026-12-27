@@ -320,14 +320,13 @@ section > h2::before { }
 .reflexes { margin: 0; padding-left: 1.1rem; display: grid; gap: .5rem; line-height: 1.45; }
 
 /* Vœux de fête (accueil) : fond vert profond, liseré aux couleurs du drapeau */
-.festive { position: relative; display: flex; align-items: center; gap: .85rem; padding: .9rem 3rem .9rem 1.1rem; overflow: hidden;
+.festive { position: relative; display: flex; align-items: center; gap: .85rem; padding: .9rem 1.1rem; overflow: hidden;
   border-radius: var(--radius); background: #064e27; color: #fff; }
 .festive::before { content: ''; position: absolute; inset: 0 auto 0 0; width: 5px; background: linear-gradient(#00853f 33.3%, #fdef42 0 66.6%, #e31b23 0); }
 .festive-art { flex: none; }
 .festive p { margin: 0; display: grid; gap: .1rem; line-height: 1.35; }
 .festive strong { font-size: 1.15rem; }
 .festive span { font-size: .95rem; color: #dcefe2; }
-.festive button { position: absolute; top: 0; right: 0; width: 44px; height: 44px; border: 0; background: none; color: #fff; font-size: 1.5rem; line-height: 1; cursor: pointer; }
 /* Décors de Noël et du Nouvel An */
 .season-svg { flex: none; }
 .season p { position: relative; }
@@ -335,8 +334,7 @@ section > h2::before { }
 .season-lights { flex-direction: column; gap: .3rem; padding: 0 0 .4rem; background: none; color: var(--ink); text-align: center; overflow: visible; }
 .season-lights::before { content: none; }
 .season-lights .season-svg { width: calc(100% + 2rem); margin: .1rem -1rem 0; }
-.season-lights p { padding: 0 2.700rem; } .season-lights strong { color: var(--green-ink); } .season-lights span { color: var(--ink-2); }
-.season-lights button { top: auto; bottom: 0; color: var(--ink-2); }
+.season-lights p { padding: 0 1rem; } .season-lights strong { color: var(--green-ink); } .season-lights span { color: var(--ink-2); }
 @media (prefers-reduced-motion: no-preference) {
   .tw { animation: tw 3.2s ease-in-out infinite; } .tw1 { animation-delay: 1.05s; } .tw2 { animation-delay: 2.1s; }
   @keyframes tw { 50% { opacity: .45; } }

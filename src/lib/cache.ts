@@ -70,10 +70,15 @@ const inflight = new Map<string, Promise<unknown>>()
 /** Référentiels qui changent rarement (catégories, quartiers…) : réponse récente gardée en mémoire quelques minutes. */
 const recent = new Map<string, { at: number; data: unknown }>()
 
-export async function withCache<T>(key: string, fetcher: () => Promise<T>, opts?: { shareMs?: number }): Promise<Loaded<T>> {
+export async function withCache<T>(key: string, fetcher: () => Promise<T>, opts?: { shareMs?: number; diskMs?: number }): Promise<Loaded<T>> {
   const shareMs = opts?.shareMs ?? 0
   const hot = recent.get(key)
   if (shareMs > 0 && hot && Date.now() - hot.at < shareMs) return { data: hot.data as T, stale: false }
+  // Référentiel presque fixe (quartiers…) : la copie du téléphone suffit tant qu'elle a moins de `diskMs`.
+  if (opts?.diskMs) {
+    const disk = readCache<T>(key)
+    if (disk && Date.now() - disk.savedAt < opts.diskMs) return { data: disk.data, stale: false }
+  }
   const pending = inflight.get(key) as Promise<Loaded<T>> | undefined
   if (pending) return pending
   const run = (async (): Promise<Loaded<T>> => {

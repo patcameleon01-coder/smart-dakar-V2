@@ -9,6 +9,14 @@ import type { Category, SearchResult } from './types'
 /** Résultat de recherche enrichi : is_open = null quand les horaires de la fiche sont inconnus. */
 export type OpenResult = SearchResult & { is_open?: boolean | null }
 
+/** Clé de la copie locale d'une recherche. */
+export function searchKey(p: SearchParams & { onlyOpen?: boolean }): string {
+  return `searchopen:${JSON.stringify({ ...p, lat: p.lat?.toFixed(3), lng: p.lng?.toFixed(3) })}`
+}
+
+/** Copie d'une liste montrée avant la réponse du serveur : l'état « ouvert / fermé » est retiré, il a pu changer. */
+export const withoutOpenState = (rows: OpenResult[]): OpenResult[] => rows.map((r) => ({ ...r, is_open: null }))
+
 /** Recherche avec état « ouvert maintenant » (fuseau Africa/Dakar). Repli sur la recherche classique si la base ne le propose pas. */
 /** Recherche identique refaite dans les 2 minutes (retour arrière, lettre effacée) : réponse immédiate, sans réseau. */
 const REPEAT_MS = 120_000
@@ -18,7 +26,7 @@ export async function searchWithOpen(p: SearchParams & { onlyOpen?: boolean }, s
   const sb = requireSupabase()
   const pageSize = p.pageSize ?? 20
   const page = p.page ?? 0
-  const key = `searchopen:${JSON.stringify({ ...p, lat: p.lat?.toFixed(3), lng: p.lng?.toFixed(3) })}`
+  const key = searchKey(p)
   try {
     return await fetchOpen(sb, key, p, pageSize, page, signal)
   } catch (err) {

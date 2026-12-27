@@ -557,3 +557,10 @@ data/seed/sante-2026-11-15.csv OK. Autres thèmes fait (18-19/11, dpl_ELmDC1iC7M
 - Application (PAS DÉPLOYÉ, attend l'accord) : délai de frappe 300 -> 220 ms (150 ms = 9 appels au lieu d'1, rejeté), recherche précédente arrêtée (AbortController), même recherche gardée 2 min en mémoire, liste des 1 500 quartiers dessinée seulement filtres ouverts, index des quartiers calculé une fois, preconnect Supabase.
 - Chrome d'ici, CPU /6, réseau simulé 200 ms : dernière lettre -> résultats 1 030 -> 700 ms ; recherche refaite 1 000 -> 320 ms. 277 tests OK.
 - 27/12 04:37 : DÉPLOYÉ en production (accord de Mabanza). main f46c2b0, dpl_8rvRKGVYq2rF522A49KL9SG3tkNJ READY. Retour arrière : 554d73d.
+
+## 2026-12-27 — Ouverture plus rapide + souhait festif fixe (PAS DÉPLOYÉ, attend l'accord)
+- FestiveBanner : bouton × et clé sd:festive-closed retirés ; reste affiché toute la fête (nouvel an jusqu'au 31 janvier).
+- index.html : écran d'ouverture (.boot) au lieu d'une page vide ; clair seulement, comme l'appli par défaut.
+- useLoaded(..., { copy, clean }) : dernière copie du téléphone montrée tout de suite (catégories, à l'affiche, conseils, vignettes, découverte du jour, lieux proches SANS état ouvert/fermé), puis donnée fraîche.
+- withCache diskMs : quartiers et points de communes relus au réseau au plus 1 fois par jour (un nouveau quartier apparaît donc sous 24 h).
+- Chrome d'ici, CPU /6, 1,6 Mb/s, 350 ms par réponse : premier affichage 2,1 -> 0,8 s ; accueil rempli à la réouverture 2,6 -> 1,8 s ; 282 tests OK.

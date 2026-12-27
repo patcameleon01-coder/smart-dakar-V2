@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
+import { readCache } from './cache'
 import type { Loaded } from './types'
 
 export interface AsyncState<T> {
@@ -10,14 +11,23 @@ export interface AsyncState<T> {
   reload: () => void
 }
 
-/** Charge une donnée avec états explicites : chargement, erreur, copie locale périmée. */
-export function useLoaded<T>(fn: () => Promise<Loaded<T>>, deps: unknown[]): AsyncState<T> {
-  const [s, setS] = useState<Omit<AsyncState<T>, 'reload'>>({ data: null, stale: false, loading: true, error: null })
+/** Charge une donnée avec états explicites : chargement, erreur, copie locale périmée.
+ *  `copy` : clé de la dernière copie gardée sur le téléphone, montrée dès l'ouverture pendant que la donnée fraîche arrive.
+ *  À réserver aux données qui ne trompent pas si elles ont un peu vieilli (jamais un état « ouvert / fermé » : voir `clean`). */
+export function useLoaded<T>(fn: () => Promise<Loaded<T>>, deps: unknown[], opts?: { copy?: string | null; clean?: (d: T) => T }): AsyncState<T> {
+  const [s, setS] = useState<Omit<AsyncState<T>, 'reload'>>(() => {
+    const hit = opts?.copy ? readCache<T>(opts.copy) : null
+    return { data: hit ? (opts?.clean ? opts.clean(hit.data) : hit.data) : null, stale: false, loading: !hit, error: null }
+  })
+  const first = useRef(true)
   const [tick, setTick] = useState(0)
   const seq = useRef(0)
   useEffect(() => {
     const id = ++seq.current
-    setS((p) => ({ ...p, loading: true, error: null }))
+    // Première lecture avec une copie déjà à l'écran : pas d'indicateur de chargement.
+    const quiet = first.current
+    first.current = false
+    setS((p) => ({ ...p, loading: !(quiet && p.data != null), error: null }))
     fn().then(
       (r) => { if (id === seq.current) setS({ data: r.data, stale: r.stale, savedAt: r.savedAt, loading: false, error: null }) },
       (e: unknown) => { if (id === seq.current) setS({ data: null, stale: false, loading: false, error: e instanceof Error ? e : new Error(String(e)) }) },

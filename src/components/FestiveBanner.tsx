@@ -1,11 +1,8 @@
-import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useAuth } from '../lib/auth'
 import { festiveOf, type FestiveArt } from '../lib/festive'
 import { pseudoOf } from '../lib/greeting'
 import { SeasonArt } from './SeasonArt'
-
-const SEEN = 'sd:festive-closed'
 
 function Art({ kind }: { kind: FestiveArt }) {
   const star = 'M24 9l4.2 10.2 11 .8-8.4 7.1 2.7 10.7L24 32l-9.500 5.800 2.700-10.700-8.400-7.100 11-.8z'
@@ -19,15 +16,13 @@ function Art({ kind }: { kind: FestiveArt }) {
   )
 }
 
-/** Vœux du moment, selon le calendrier des fêtes du Sénégal. Se ferme pour toute la durée de la fête. */
+/** Vœux du moment, selon le calendrier des fêtes du Sénégal. Reste affiché pendant toute la durée de la fête : il ne peut pas être fermé. */
 export function FestiveBanner() {
   const { t } = useTranslation()
   const { user } = useAuth()
   const f = festiveOf()
-  const [closed, setClosed] = useState(() => { try { return localStorage.getItem(SEEN) } catch { return null } })
-  if (!f || closed === f.key) return null
+  if (!f) return null
   const name = pseudoOf(user)
-  const close = () => { setClosed(f.key); try { localStorage.setItem(SEEN, f.key) } catch { /* ignoré */ } }
   const wish = t(`festive.${f.id}.${f.phase}`, { year: f.year })
   const deco = ['christmas', 'yearEnd', 'newYear'].includes(f.id)
   return (
@@ -37,7 +32,6 @@ export function FestiveBanner() {
         <strong>{f.phase === 'day' && name ? `${wish}, ${name}` : wish}{t('festive.bang')}</strong>
         <span>{f.phase === 'day' ? t(`festive.${f.id}.text`) : t('festive.soonText')}</span>
       </p>
-      <button type="button" onClick={close} aria-label={t('festive.close')}>×</button>
     </aside>
   )
 }

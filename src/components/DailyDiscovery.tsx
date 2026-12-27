@@ -18,7 +18,7 @@ function PromoVisual({ id }: { id: string }) {
 export function DailyDiscovery({ variant = 'list' }: { variant?: 'list' | 'banner' }) {
   const { t } = useTranslation()
   const { label } = useCategoryLabel()
-  const r = useLoaded(listEmblematic, [])
+  const r = useLoaded(listEmblematic, [], { copy: 'emblematic' })
   const list = r.data ?? []
   if (r.loading || r.error || list.length === 0) return null
   // Ordre fixe (par identifiant) : la fiche du jour ne change pas si le tri de la recherche évolue dans la journée.

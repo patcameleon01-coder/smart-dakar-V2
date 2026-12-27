@@ -7,7 +7,7 @@ import type { Category } from '../lib/types'
 
 export function useCategoryLabel() {
   const { i18n } = useTranslation()
-  const cats = useLoaded(listCategories, [])
+  const cats = useLoaded(listCategories, [], { copy: 'categories' })
   const map = new Map<string, Category>((cats.data ?? []).map((c) => [c.slug, c]))
   const label = (slug: string | null | undefined) => {
     if (!slug) return undefined
