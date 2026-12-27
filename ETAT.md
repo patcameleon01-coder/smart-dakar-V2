@@ -541,3 +541,4 @@ data/seed/sante-2026-11-15.csv OK. Autres thèmes fait (18-19/11, dpl_ELmDC1iC7M
 - Restent sans numéro : 30, dont ACEP 11. Enseignes probablement disparues, à vérifier avant archivage : BRS x2, Banque Régionale du Sénégal Thiaroye, ICB x2, BNP Mermoz. FBNBank : numéros contradictoires, laissé vide.
 - Déplacés : Éducation nationale -> Sphère Habib Thiam ; Justice et Télécoms -> Building administratif (lignes de bus recalculées par trigger establishment_transit_auto).
 - Horaires : Baobab Point E seulement. BOA « 16h ou 16h30 » trop flou, non écrit.
+- 27/12, accord de Mabanza : 6 agences de banques disparues archivées (réversible, status -> published) : osm-bank-n2446026466, n2444349347 (BRS), n2444659736 (BRS Thiaroye), n2448014846, n2439171699 (ICB), n2444544715 (BNP Mermoz).
