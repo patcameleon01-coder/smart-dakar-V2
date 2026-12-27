@@ -534,3 +534,10 @@ data/seed/sante-2026-11-15.csv OK. Autres thèmes fait (18-19/11, dpl_ELmDC1iC7M
 - Matlaboul Chifa I : numéro retiré (deux numéros possibles : Rufisque / Diamniadio).
 - Non écrits car le numéro est déjà sur une autre fiche : Pharmacie Cheikh Issa (= HLM Grand Médine ?), Pharmacie Serigne Saliou (doublon probable de Serigne Saliou Mbacke).
 - Rien trouvé : mairies, commissariats. Dimomed est épuisé pour la région. Gros restes : banques 209, stations 152, hébergements 120, supermarchés 52.
+
+## 2026-12-27 — Banques et 3 ministères (base seulement)
+- 179 agences sur 209 ont un numéro : 178 numéros CENTRAUX de la banque (phone_source « Numéro central : … », point clé qui le dit), 1 ligne directe (BOA Paul Holle 33 865 63 13).
+- ACEP (11 fiches) : pas de fixe, service client 201 201 en point clé (source : publication LinkedIn du DG).
+- Restent sans numéro : 30, dont ACEP 11. Enseignes probablement disparues, à vérifier avant archivage : BRS x2, Banque Régionale du Sénégal Thiaroye, ICB x2, BNP Mermoz. FBNBank : numéros contradictoires, laissé vide.
+- Déplacés : Éducation nationale -> Sphère Habib Thiam ; Justice et Télécoms -> Building administratif (lignes de bus recalculées par trigger establishment_transit_auto).
+- Horaires : Baobab Point E seulement. BOA « 16h ou 16h30 » trop flou, non écrit.
