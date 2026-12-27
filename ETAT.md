@@ -542,3 +542,9 @@ data/seed/sante-2026-11-15.csv OK. Autres thèmes fait (18-19/11, dpl_ELmDC1iC7M
 - Déplacés : Éducation nationale -> Sphère Habib Thiam ; Justice et Télécoms -> Building administratif (lignes de bus recalculées par trigger establishment_transit_auto).
 - Horaires : Baobab Point E seulement. BOA « 16h ou 16h30 » trop flou, non écrit.
 - 27/12, accord de Mabanza : 6 agences de banques disparues archivées (réversible, status -> published) : osm-bank-n2446026466, n2444349347 (BRS), n2444659736 (BRS Thiaroye), n2448014846, n2439171699 (ICB), n2444544715 (BNP Mermoz).
+
+## 2026-12-27 — Recherche par sigle : correction PRÊTE, PAS EN LIGNE (attend l'accord)
+- Causes : sous-chaînes (« isti » dans statistique et Christian), noms collés (SUPDECO / « sup de co », SUP'INFO / « supinfo »).
+- Migration supabase/migrations/20261227000068_search_exact_names.sql ; copie de test lab.se_new (schéma lab non exposé, à supprimer après publication : drop schema lab cascade).
+- 24 recherches comparées avant/après : sigles corrigés, recherches courantes sans régression. Aucun déploiement Vercel requis (base seulement).
+- Constat : une recherche prend environ 2,2 s côté base (avant comme après) ; piste : texte normalisé précalculé.
