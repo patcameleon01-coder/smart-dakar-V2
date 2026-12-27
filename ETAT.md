@@ -556,3 +556,4 @@ data/seed/sante-2026-11-15.csv OK. Autres thèmes fait (18-19/11, dpl_ELmDC1iC7M
 - Migration 070 (tx : synonymes préparés une fois) APPLIQUÉE : ~315 -> ~125 ms, 14 appels identiques. Schéma lab supprimé.
 - Application (PAS DÉPLOYÉ, attend l'accord) : délai de frappe 300 -> 220 ms (150 ms = 9 appels au lieu d'1, rejeté), recherche précédente arrêtée (AbortController), même recherche gardée 2 min en mémoire, liste des 1 500 quartiers dessinée seulement filtres ouverts, index des quartiers calculé une fois, preconnect Supabase.
 - Chrome d'ici, CPU /6, réseau simulé 200 ms : dernière lettre -> résultats 1 030 -> 700 ms ; recherche refaite 1 000 -> 320 ms. 277 tests OK.
+- 27/12 04:37 : DÉPLOYÉ en production (accord de Mabanza). main f46c2b0, dpl_8rvRKGVYq2rF522A49KL9SG3tkNJ READY. Retour arrière : 554d73d.
