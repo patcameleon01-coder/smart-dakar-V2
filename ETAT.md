@@ -513,3 +513,9 @@ data/seed/sante-2026-11-15.csv OK. Autres thèmes fait (18-19/11, dpl_ELmDC1iC7M
 - 27/12 : 11 fiches écoles ajoutées (source « Écoles supérieures de Dakar — sites officiels… ») + 6 complétées. Non ajoutées : IPP (siège Almadies Zone 8, pas de position), EC2LT (adresse et OSM discordants). À trancher : fiche ensup-afrique-dakar (Sacré-Cœur) peut-être ancien site.
 - 27/12, lot 2 : 16 écoles supérieures ajoutées (source « Écoles supérieures de Dakar, lot 2 »). Écartées car adresse/carte discordantes : ESTIM, Sup'Management, ESGE, HEC Dakar. Sans adresse sûre : CPFA, Institut Paul Corréa, ENFEFS. ISS : siège Médina non localisé.
 - ESGIB existait déjà (esgib-sup-386e, avant 14.7225,-17.463, catégorie education) : corrigée et gardée ; esgib-dakar archivée. Toujours contrôler les doublons par téléphone/sigle AVANT un ajout.
+
+## 2026-12-27 — Recherche : filtre de quartier corrigé (accord de Mabanza, EN PRODUCTION)
+- main 554d73d, dpl_Fo7MWfjrvnWyUg4AzNCrMKUpVNhf. Cause : splitQuartier transformait « petersen » / « ipg keur massar » en simple filtre. Remplace la note du 25/12 (la cause n'était pas le classement).
+- src/lib/openSearch.ts searchQuarterAware : noms correspondants d'abord, recherche complète si le quartier ne donne rien.
+- Testé avec /usr/bin/google-chrome d'ici + réponses réelles de la base (Chrome de Mabanza non relié ; supabase.co bloqué depuis le shell).
+- Connus : « isti », « sup info », « sup de co » en mots séparés trouvent mal.
