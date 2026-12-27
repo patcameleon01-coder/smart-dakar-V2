@@ -506,3 +506,6 @@ data/seed/sante-2026-11-15.csv OK. Autres thèmes fait (18-19/11, dpl_ELmDC1iC7M
 - À proposer : la recherche classe la proximité avant le nom (« petersen » ne montre pas la gare en tête).
 - Recherche : Mabanza a refusé la modification du classement (25/12) — ne pas y toucher.
 - Politique de confidentialité FR/EN EN PRODUCTION (main 8651d5e, dpl_HFcTLYyFq5fc8wHQHzkowuh7mYAW), texte dans src/pages/privacyContent.ts. Restent à fournir par Mabanza : nom, adresse, e-mail éditeur, récépissé CDP. Tout nouveau service ou donnée = mettre à jour ce fichier.
+
+## 2026-12-27 — Marché Barak (base seule)
+- osm-market-a1612236494 renommé « Marché Barak » (avant « Marché Barack »), autres noms dans highlights (cherchables). Fonction de recherche inchangée.
