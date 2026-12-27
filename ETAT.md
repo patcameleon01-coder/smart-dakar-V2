@@ -526,3 +526,11 @@ data/seed/sante-2026-11-15.csv OK. Autres thèmes fait (18-19/11, dpl_ELmDC1iC7M
 - Institut Pasteur : point OSM à Grand Yoff faux, déplacé avenue Pasteur (14.6600,-17.4361, déduit des n° 24 et 31, precision street).
 - Le Dantec : livraison annoncée avril 2027, radiothérapie rouverte.
 - Laissés vides exprès : polyclinique de Rufisque (nom ambigu), Tawfekh (2 numéros), Ya Salam (Mbao ≠ Fann Hock), Serigne Saliou.
+
+## 2026-12-27 — Suite : 32 autres téléphones (base seulement)
+- 21 pharmacies, Poste de santé Deggo, CS Annette Mbaye d'Erneville, Dr Taha, Sen Dentiste (dimomed.com) ; 4 ministères (primature.sn), Douanes, CSS (sites officiels), Assemblée nationale (Go Africa).
+- Horaires : Douanes lun-ven 8h-17h, CSS lun-ven 7h30-16h (Sénégal Services).
+- Adresses officielles 2026 notées en points clés : Éducation (Diamniadio), Télécoms et Justice (Building administratif). Position des fiches NON déplacée.
+- Matlaboul Chifa I : numéro retiré (deux numéros possibles : Rufisque / Diamniadio).
+- Non écrits car le numéro est déjà sur une autre fiche : Pharmacie Cheikh Issa (= HLM Grand Médine ?), Pharmacie Serigne Saliou (doublon probable de Serigne Saliou Mbacke).
+- Rien trouvé : mairies, commissariats. Dimomed est épuisé pour la région. Gros restes : banques 209, stations 152, hébergements 120, supermarchés 52.
