@@ -550,3 +550,4 @@ data/seed/sante-2026-11-15.csv OK. Autres thèmes fait (18-19/11, dpl_ELmDC1iC7M
 - Constat : une recherche prend environ 2,2 s côté base (avant comme après) ; piste : texte normalisé précalculé.
 - 27/12 : migration 068 (noms exacts) APPLIQUÉE en production (accord de Mabanza), « isti » vérifié.
 - Vitesse : cause = texte de fiche recalculé à chaque comparaison ; « offset 0 » dans la sous-requête h le calcule une fois. lab.se_fast : ~310 ms au lieu de ~2 400 ms, résultats identiques sur 5 recherches. PAS ENCORE EN LIGNE : dernière vérification (rubriques, ouvert maintenant, autour de moi) bloquée par une confirmation Supabase restée sans réponse. Ensuite : appliquer, écrire la migration 069, drop schema lab cascade.
+- 27/12 : migration 069 (vitesse) APPLIQUÉE en production. Texte ~2 400 -> ~315 ms ; texte + quartier ~2 990 -> ~80 ms. 20 appels comparés, sortie identique ligne à ligne. Schéma de test lab : à supprimer (drop schema lab cascade).
