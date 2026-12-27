@@ -519,3 +519,10 @@ data/seed/sante-2026-11-15.csv OK. Autres thèmes fait (18-19/11, dpl_ELmDC1iC7M
 - src/lib/openSearch.ts searchQuarterAware : noms correspondants d'abord, recherche complète si le quartier ne donne rien.
 - Testé avec /usr/bin/google-chrome d'ici + réponses réelles de la base (Chrome de Mabanza non relié ; supabase.co bloqué depuis le shell).
 - Connus : « isti », « sup info », « sup de co » en mots séparés trouvent mal.
+
+## 2026-12-27 — Hôpitaux et cliniques complétés (base seulement, pas de déploiement)
+- 16 téléphones ajoutés (surtout annuaire dimomed.com, une seule source ; HLM : 3 sources). Reste sans numéro : 6 hôpitaux, 32 cliniques. Tél : hôpitaux 22/28, cliniques 147/179.
+- Horaires 24h/24 : Principal, Fann, Abass Ndao, Clinique Nest (urgences), USM (centre d'appel). Lignes directes des urgences (liste ambassade d'Allemagne 2023) : Principal, Fann, HOGIP.
+- Institut Pasteur : point OSM à Grand Yoff faux, déplacé avenue Pasteur (14.6600,-17.4361, déduit des n° 24 et 31, precision street).
+- Le Dantec : livraison annoncée avril 2027, radiothérapie rouverte.
+- Laissés vides exprès : polyclinique de Rufisque (nom ambigu), Tawfekh (2 numéros), Ya Salam (Mbao ≠ Fann Hock), Serigne Saliou.
