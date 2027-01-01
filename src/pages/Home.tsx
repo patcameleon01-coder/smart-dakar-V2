@@ -22,6 +22,7 @@ import { fetchWeather, weatherKey, type Weather } from '../lib/weather'
 import { config } from '../lib/config'
 import { AdBanner } from '../components/AdBanner'
 import { DailyDiscovery } from '../components/DailyDiscovery'
+import { SortieDuJour } from '../components/SortieDuJour'
 import { InstallButton, IosInstallBanner } from '../components/InstallButton'
 import { PROFILE_SHORTCUTS, countVisit, usePrefs } from '../lib/prefs'
 
@@ -128,6 +129,8 @@ export function Home() {
       <IosInstallBanner />
 
       <DailyDiscovery variant="banner" />
+
+      <SortieDuJour />
 
       <section aria-labelledby="h-cats" className="stack">
         <div className="section-head"><h2 id="h-cats">{t('home.categories')}</h2><Link to="/recherche">{t('ui.seeAll')} ›</Link></div>
