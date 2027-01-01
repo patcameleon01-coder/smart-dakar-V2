@@ -1,8 +1,9 @@
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 
-/** Sorties proposées pour le 1er janvier 2027 (jour férié). Liste fixe, affichée uniquement ce jour-là. */
-export const SORTIE_DU_JOUR_DATE = { year: 2027, month: 0, day: 1 } as const
+/** Sorties proposées du 1er au 3 janvier 2027 (jour férié et week-end). Liste fixe, affichée uniquement pendant ces jours. */
+export const SORTIE_DU_JOUR_DEBUT = new Date(2027, 0, 1)
+export const SORTIE_DU_JOUR_FIN = new Date(2027, 0, 3, 23, 59, 59)
 
 export const SORTIES_DU_JOUR: { slug: string; name: string; commune: string }[] = [
   { slug: 'parc-forestier-et-zoologique-de-hann', name: 'Parc forestier et zoologique de Hann', commune: 'Hann-Bel Air' },
@@ -18,9 +19,9 @@ export const SORTIES_DU_JOUR: { slug: string; name: string; commune: string }[] 
   { slug: 'cinema-liberte-bc90d', name: 'Cinéma Liberté', commune: 'Grand Dakar' },
 ]
 
-/** Vrai si la date locale est le 1er janvier 2027. */
+/** Vrai si la date locale est entre le 1er et le 3 janvier 2027 inclus. */
 export function isSortieDuJour(now: Date = new Date()): boolean {
-  return now.getFullYear() === SORTIE_DU_JOUR_DATE.year && now.getMonth() === SORTIE_DU_JOUR_DATE.month && now.getDate() === SORTIE_DU_JOUR_DATE.day
+  return now >= SORTIE_DU_JOUR_DEBUT && now <= SORTIE_DU_JOUR_FIN
 }
 
 export function SortieDuJour() {
@@ -32,8 +33,8 @@ export function SortieDuJour() {
       <h2 id="h-sortie">{en ? 'Going out today' : 'Sorties du jour'}</h2>
       <p className="muted">
         {en
-          ? 'Public holiday: many places change their hours. Check with each place before you go.'
-          : 'Jour férié : beaucoup de lieux changent leurs horaires. Vérifiez auprès de chaque lieu avant de vous déplacer.'}
+          ? 'Public holiday and weekend: many places change their hours. Check with each place before you go.'
+          : 'Jour férié et week-end : beaucoup de lieux changent leurs horaires. Vérifiez auprès de chaque lieu avant de vous déplacer.'}
       </p>
       <ul className="list">
         {SORTIES_DU_JOUR.map((s) => (

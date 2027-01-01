@@ -566,3 +566,4 @@ data/seed/sante-2026-11-15.csv OK. Autres thèmes fait (18-19/11, dpl_ELmDC1iC7M
 - Chrome d'ici, CPU /6, 1,6 Mb/s, 350 ms par réponse : premier affichage 2,1 -> 0,8 s ; accueil rempli à la réouverture 2,6 -> 1,8 s ; 282 tests OK.
 - 27/12 05:18 : DÉPLOYÉ en production (accord de Mabanza). main 2f43923, dpl_7eQTx1P5RmtZusNg4viLMyzeZirE, nouvelle page servie vérifiée. Retour arrière : f46c2b0.
 - 01/01 10:45 : section « Sorties du jour » sur l'accueil, uniquement le 1er janvier 2027 (11 lieux fixes, horaires non garantis). Tests : 285 OK, Chrome vérifié. Déploiement demandé par Mabanza (« vas-y »).
+- 01/01 10:49 : section « Sorties du jour » prolongée jusqu'au dimanche 3 janvier 2027 inclus (tests 286 OK). Déploiement accordé par Mabanza (« oui »).
